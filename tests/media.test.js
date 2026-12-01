@@ -257,7 +257,18 @@ async function newPage(browser, viewport, extra) {
     } else {
       await page.click('.hamburger');
       ok(await page.isVisible('#mobileMenu a[href="/media"]') && norm(await page.$eval('#mobileMenu a[href="/media"]', a => a.textContent)) === 'Brand Partnerships', `${w}px home mobile menu: Brand Partnerships`);
-      await page.click('.hamburger');
+      const rows = await page.$$eval('#mobileMenu a', els => els.map(a => [a.textContent.trim(), a.getAttribute('href'), Math.round(a.getBoundingClientRect().height), a.scrollWidth <= a.clientWidth + 1]));
+      ok(rows.length === 9 && rows.every(r => r[2] >= 44 && r[3]), `${w}px home mobile menu: all ${rows.length} links are at least 44px tall and fit (${[...new Set(rows.map(r => r[2]))].join('/')}px)`);
+      ok(J(rows.map(r => r[1])) === J(['#', '#features', '#how', '/media', '#faq', '#contact', 'tel:3127999965', 'sms:3127999965', '#upcoming']), `${w}px home mobile menu: links unchanged (Home, Courses, About, Brand Partnerships, FAQ, Contact, Call, Text, Upcoming Classes)`);
+      await page.click('#mobileMenu a[href="#faq"]');
+      await page.waitForTimeout(900);
+      ok(await page.evaluate(() => { const r = document.getElementById('faq').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), `${w}px home mobile menu: tapping FAQ scrolls to the FAQ`);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      if (!(await page.isVisible('#mobileMenu a[href="/media"]'))) await page.click('.hamburger');
+      await page.click('#mobileMenu a[href="/media"]');
+      await page.waitForURL(/\/media$/);
+      ok(/Media & Brand Partnerships/.test(await page.textContent('h1')), `${w}px home mobile menu: tapping Brand Partnerships opens /media`);
+      await page.goto(SITE + '/', { waitUntil: 'load' });
     }
     // Brand Partnerships section: after FAQ, before the contact section and footer
     const order = await page.$$eval('body > section, body > footer', els => els.map(e => e.id || e.tagName.toLowerCase()));

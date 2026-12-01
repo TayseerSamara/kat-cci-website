@@ -191,6 +191,11 @@
       border-bottom: 1px solid #f3f4f6;
       color: var(--navy);
       font-weight: 500;
+      /* comfortable tap targets: the header's line-height: 0 (logo alignment) otherwise collapses these rows */
+      line-height: 1.4;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
     }
 
     .mobile-menu.open { display: flex; }
