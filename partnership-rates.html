@@ -107,6 +107,23 @@
     .foot .note { font-weight: 700; color: var(--white); }
     .foot .note span { color: var(--rose); padding: 0 .4em; }
 
+    /* actions + contact */
+    .actions { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: .86rem; letter-spacing: .9px; text-transform: uppercase; transition: background .2s, border-color .2s, color .2s; }
+    .btn-rose { background: var(--rose-deep); color: var(--white); box-shadow: 0 8px 24px rgba(176,106,117,.3); }
+    .btn-rose:hover { background: #a35f6a; }
+    .btn-line { border: 1.5px solid rgba(220,220,226,.55); color: var(--white); }
+    .btn-line:hover { border-color: var(--white); background: rgba(255,255,255,.06); }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; color: #c9c9cf; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(196,136,143,.6); text-underline-offset: 4px; }
+    .text-link span { color: var(--rose); }
+    .text-link:hover { color: var(--white); }
+    .contact-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); }
+    .contact-card .name { font-family: var(--display); font-size: 1.9rem; font-weight: 600; color: var(--white); line-height: 1.1; }
+    .contact-card .title { margin-top: 6px; font-size: .8rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: #c9c9cf; white-space: nowrap; }
+    .contact-card .bar { color: var(--rose); padding: 0 .25em; }
+    .contact-card .label { font-size: .72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+    .contact-card .mail { display: inline-flex; align-items: center; min-height: 44px; color: var(--rose); font-size: 1.2rem; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(196,136,143,.55); text-underline-offset: 5px; }
+
     @media (max-width: 860px) {
       .pkgs { grid-template-columns: 1fr; }
       .terms { grid-template-columns: 1fr; }
@@ -126,10 +143,32 @@
       .pkg { padding: 26px 22px 24px; }
       .pkg .amt { font-size: 2.4rem; }
       .foot { flex-direction: column; align-items: flex-start; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .actions .btn { width: 100%; text-align: center; font-size: .8rem; letter-spacing: .5px; padding: 12px 14px; }
+      .actions .text-link { justify-content: center; }
+      .contact-card { padding: 22px 20px; }
     }
     @media print {
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .pkg, .rates, .terms li { break-inside: avoid; }
+      @page { size: Letter; margin: 0; }
+      html, body { background: var(--bg) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { font-size: 13px; }
+      .wrap { max-width: none; padding: 0 0.55in; }
+      .no-print { display: none !important; }
+      .head { padding: 40px 0 30px; }
+      .actions { margin-top: 20px; }
+      section { padding: 16px 0; }
+      .rates li { padding: 13px 22px; }
+      .pkg, .rates, .terms li, .contact-card { break-inside: avoid; }
+      /* print layout: desktop grids, flat fills (PDF renderers turn shadows/gradients into visible boxes) */
+      .pkgs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .terms { grid-template-columns: 1fr; gap: 10px; }   /* one column: each term reads as one clean line in the PDF text layer */
+      .terms li { padding: 13px 20px; }
+      .btn-rose, .pkg, .contact-card { box-shadow: none; }
+      .pkg, .contact-card { background: #1a1a1d; }
+      .pkg::before { background: var(--rose-deep); }
+      body { background: var(--bg) !important; }
+      section[aria-labelledby="pkgTitle"] { break-before: page; padding-top: 0.5in; }
+      footer { margin-top: 10px; padding: 20px 0 0.35in; }
     }
   </style>
 </head>
@@ -145,6 +184,11 @@
         <p class="eyebrow" id="cardLabel">2027 / Private Rate Card</p>
         <h1>Brand Partnerships</h1>
         <p class="cats" id="cats">Lifestyle <span aria-hidden="true">/</span> Apparel <span aria-hidden="true">/</span> Outdoor <span aria-hidden="true">/</span> Safety Education</p>
+        <div class="actions">
+          <a class="btn btn-rose" id="inquire" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Partnership%20Inquiry">Inquire About a Partnership</a>
+          <a class="btn btn-line no-print" id="downloadPdf" href="/partnership-rates.pdf" download="KAT-CCI-2027-Rate-Card.pdf">Download Rate Card PDF</a>
+          <a class="text-link" id="viewMediaKit" href="/media">View Media Kit <span aria-hidden="true">→</span></a>
+        </div>
       </div>
 
       <!-- Approved 2027 rates: do not change without Tony's instruction. -->
@@ -190,6 +234,20 @@
           <li>Paid advertising rights, exclusivity, travel and accommodation quoted separately.</li>
           <li>All campaigns subject to applicable laws, disclosure rules and platform policies.</li>
         </ul>
+      </section>
+
+      <section class="contact" aria-labelledby="contactTitle">
+        <h2 id="contactTitle">Partnership Contact</h2>
+        <div class="contact-card">
+          <div class="who">
+            <p class="name" id="contactName">Nora</p>
+            <p class="title" id="contactTitle2">Founder &amp; CEO <span class="bar">|</span> KAT CCI</p>
+          </div>
+          <div class="reach">
+            <p class="label">Partnership Inquiries</p>
+            <a class="mail" id="contactMail" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Partnership%20Inquiry">nora@katcci.com</a>
+          </div>
+        </div>
       </section>
     </main>
 
