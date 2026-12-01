@@ -352,6 +352,12 @@
       .kpis { grid-template-columns: 1fr; }
     }
   </style>
+  <script>
+    /* Turn on scroll animation before the first paint, so nothing is drawn in its final state and then
+       hidden again. Same conditions as the main script; with reduced motion nothing is hidden. */
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window && window.requestAnimationFrame)
+      document.documentElement.classList.add('anim');
+  </script>
 </head>
 <body>
 

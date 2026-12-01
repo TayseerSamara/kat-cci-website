@@ -151,6 +151,7 @@ async function newPage(browser, viewport, extra) {
     await page.goto(SITE + '/media', { waitUntil: 'load' });
     await page.waitForTimeout(150);
     ok(await page.evaluate(() => document.documentElement.classList.contains('anim')), 'animation enabled (html.anim)');
+    ok(/<\/style>\s*<script>[\s\S]*?classList\.add\('anim'\)[\s\S]*?<\/script>\s*<\/head>/.test(await (await page.request.get(SITE + '/media')).text()), 'animation mode is switched on in <head>, before the first paint (no flash of final values)');
     ok(J(await shown(page, '.rc .count')) === J(FEATURED.map(() => '0K')) && await page.$eval('.rc', e => getComputedStyle(e).opacity) === '0' && !(await page.$eval('#featured [data-anim]', e => e.classList.contains('in'))), 'below the fold: Reel cards wait hidden with counters at 0');
     ok(J(await shown(page, '.kpi .count')) === J(KPIS.map(() => '0')) || J(await shown(page, '.kpi .count')) === J(KPIS.map((k, i) => i === 3 ? '0+' : '0')), 'headline KPIs wait at 0 below Meet the Founder');
     await scrollTo(page, '.kpis');
