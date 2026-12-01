@@ -42,9 +42,12 @@
     .founder { display: grid; grid-template-columns: 2.25in 1fr; gap: 0.38in; align-items: center; margin-top: 0.3in; }
     .founder figure { aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; }
     .founder img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
-    .founder .role { margin-top: 6px; color: var(--rose-ink); font-weight: 700; font-size: 11.5pt; }
-    .founder p { margin-top: 9px; }
-    .founder .values { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--display); color: var(--ink); font-size: 12.5pt; }
+    .founder .fname { margin-top: 6px; font-family: var(--display); font-size: 17pt; font-weight: 600; color: var(--ink); line-height: 1.15; }
+    .founder .ftitle { margin-top: 2px !important; font-size: 7.8pt; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); }
+    .founder .ftitle .bar { color: var(--rose); padding: 0 .2em; }
+    .founder .role { margin-top: 5px !important; color: var(--rose-ink); font-weight: 700; font-size: 10.5pt; }
+    .founder p { margin-top: 7px; }
+    .founder .values { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line); font-family: var(--display); color: var(--ink); font-size: 12.5pt; }
 
     /* page 2 */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; }
@@ -116,6 +119,13 @@
     .cta p { margin-top: 6px; font-size: 9.5pt; }
     .cta p.rates { color: #fff; font-weight: 700; }
     .cta dl { display: grid; gap: 7px; }
+    .cta .nora .nn { font-family: var(--display); font-size: 16pt; font-weight: 600; color: #fff; line-height: 1.1; margin: 0; }
+    .cta .nora .nt { margin-top: 2px; font-size: 7.2pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #c9c9cf; }
+    .cta .nora .nt .bar { color: var(--rose-light); padding: 0 .2em; }
+    .cta .nora .nl { margin-top: 8px; font-size: 6.8pt; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,.55); }
+    .cta .nora .nm { display: inline-block; margin-top: 2px; color: var(--rose-light); font-weight: 700; font-size: 11pt; text-decoration: underline; text-decoration-color: rgba(196,136,143,.6); text-underline-offset: 3px; }
+    .cta dl.cta-links { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.14); grid-template-columns: auto auto; gap: 4px 22px; justify-content: start; }
+    .cta dl.cta-links dd { font-size: 9.5pt; }
     .cta dt { font-size: 7pt; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,.55); font-weight: 800; }
     .cta dd { color: #fff; font-weight: 700; font-size: 10.5pt; }
     .cta dd.mail { color: var(--rose-light); }
@@ -154,11 +164,13 @@
         <div class="stat"><p class="v num">6.5% <span class="up">▲</span></p><p class="l">Monthly Follower Growth</p></div>
       </div>
       <div class="founder">
-        <figure><img src="img/founder-classroom.jpg" alt="KAT, founder of KAT CCI, in the classroom"></figure>
+        <figure><img src="img/founder-classroom.jpg" alt="Nora, founder of KAT CCI, in the classroom"></figure>
         <div>
           <span class="kicker">KAT CCI</span>
           <h2>Meet the Founder</h2>
-          <p class="role">Certified Instructor &amp; Lifestyle Creator</p>
+          <p class="fname">Nora</p>
+          <p class="ftitle">Founder &amp; CEO <span class="bar">|</span> KAT CCI</p>
+          <p class="role">Certified Firearm Instructor &amp; Lifestyle Content Creator</p>
           <p>KAT CCI combines professional firearms education with authentic lifestyle content, confidence, personality and community engagement.</p>
           <p>Through hands-on instruction and a growing digital platform, KAT CCI has developed a distinctive voice that connects professional education with lifestyle storytelling and brand partnership opportunities.</p>
           <p class="values">Education. Confidence. Authenticity. Empowerment.</p>
@@ -255,7 +267,7 @@
   <section class="page">
     <div class="pad" style="padding-top: 0.55in; padding-bottom: 0.4in; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
       <div class="presence">
-        <figure><img src="img/range-target.jpg" alt="KAT at the range"></figure>
+        <figure><img src="img/range-target.jpg" alt="Nora at the range"></figure>
         <div>
           <span class="kicker">Positioning</span>
           <h2>Digital Presence</h2>
@@ -277,7 +289,7 @@
             <li><span>07</span>Long-Term Creative Partnerships</li>
             <li><span>08</span>Custom Brand Campaigns</li>
           </ul>
-          <figure><img src="img/lifestyle-wall.jpg" alt="KAT lifestyle portrait"></figure>
+          <figure><img src="img/lifestyle-wall.jpg" alt="Nora lifestyle portrait"></figure>
         </div>
       </div>
 
@@ -288,11 +300,18 @@
           <p>KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships.</p>
           <p class="rates">Customized collaboration packages and professional rates are available upon request.</p>
         </div>
-        <dl>
+        <div class="cta-right">
+        <div class="nora" id="pdfNora">
+          <p class="nn">Nora</p>
+          <p class="nt">Founder &amp; CEO <span class="bar">|</span> KAT CCI</p>
+          <p class="nl">Media &amp; Partnership Inquiries</p>
+          <a class="nm" id="pdfMail" href="mailto:nora@katcci.com">nora@katcci.com</a>
+        </div>
+        <dl class="cta-links">
           <div><dt>Website</dt><dd><a id="pdfSite" href="https://www.katcci.com">www.katcci.com</a></dd></div>
           <div><dt>Instagram</dt><dd><a id="pdfIg" href="https://www.instagram.com/katcci_">@katcci_</a></dd></div>
-          <div><dt>Media &amp; Partnership Inquiries</dt><dd class="mail"><a id="pdfMail" href="mailto:nora@katcci.com">nora@katcci.com</a></dd></div>
         </dl>
+        </div>
       </div>
       <a class="kit-web" id="pdfMedia" href="https://www.katcci.com/media"><span>View the interactive Media Kit</span><b>https://www.katcci.com/media</b><i aria-hidden="true">→</i></a>
       <p class="attrib" id="attribution">Analytics sourced from Instagram Professional Dashboard and individual Reel view counts. Updated November 2026. Monthly reporting period: October 31–November 29, 2026.</p>

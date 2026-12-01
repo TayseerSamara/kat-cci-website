@@ -163,7 +163,11 @@
     .founder { padding-top: 24px; }
     .founder-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
     .founder-copy p { margin-top: 16px; font-size: 1.06rem; color: var(--text); max-width: 560px; }
-    .founder-copy .role { margin-top: 12px; font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 700; color: var(--gold-ink); }
+    .founder-copy .founder-name { margin-top: 14px; font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 600; color: var(--ink); line-height: 1.15; }
+    .founder-copy .founder-title { margin-top: 4px; font-size: .9rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+    .founder-copy .founder-title .bar { color: var(--gold); padding: 0 .2em; }
+    .founder-copy .role { margin-top: 10px; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 700; color: var(--gold-ink); }
+    .nw { white-space: nowrap; }
     .founder-copy .values { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-family: var(--display); font-size: clamp(1.15rem, 2vw, 1.4rem); color: var(--ink); }
 
     /* KPIs */
@@ -266,7 +270,13 @@
     .contact .intro { margin: 16px auto 0; max-width: 780px; text-wrap: balance; }
     .contact .intro.rates { color: var(--white); font-weight: 600; }
     .contact .btns { justify-content: center; margin-top: 30px; }
-    .contact-list { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 8px 48px; margin: 40px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.12); max-width: 860px; }
+    .contact-nora { margin: 40px auto 0; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.12); max-width: 860px; }
+    .contact-nora .cn-name { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.1rem); font-weight: 600; color: var(--white); line-height: 1.1; }
+    .contact-nora .cn-title { margin-top: 6px; font-size: .86rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #c9c9cf; }
+    .contact-nora .cn-title .bar { color: var(--gold-light); padding: 0 .2em; }
+    .contact-nora .cn-label { margin-top: 18px; font-size: .74rem; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,.6); font-weight: 700; }
+    .contact-nora .ce { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-light); font-weight: 700; font-size: 1.2rem; text-decoration: underline; text-decoration-color: rgba(196,136,143,.7); text-underline-offset: 5px; }
+    .contact-list { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 8px 48px; margin: 22px auto 0; padding-top: 0; border-top: 0 solid rgba(255,255,255,.12); max-width: 860px; }
     .contact-list dt { font-size: .74rem; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,.6); font-weight: 700; }
     .contact-list dd { margin: 0; }
     .contact-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 700; font-size: 1.05rem; text-decoration: underline; text-decoration-color: rgba(196,136,143,.7); text-underline-offset: 5px; }
@@ -341,7 +351,7 @@
       .opps-wrap { grid-template-columns: 1fr; }
       .photo-wall { width: 100%; max-width: 300px; margin: 0 auto; }
       .founder { padding-top: 8px; }
-      .contact-list { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
+      .contact-list { grid-template-columns: 1fr; gap: 6px; margin-top: 16px; }
       .opp { min-height: 0; flex-direction: row; align-items: baseline; gap: 14px; padding: 18px; }
       .quick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(17,17,19,.96); border-top: 1px solid rgba(255,255,255,.1); transform: translateY(110%); transition: transform .25s; }
       .quick.show { transform: none; }
@@ -434,12 +444,14 @@
     <section class="sec founder" id="founder" aria-labelledby="founderTitle">
       <div class="wrap founder-grid">
         <figure class="photo photo-founder">
-          <img src="media-assets/founder-classroom-1080.webp" srcset="media-assets/founder-classroom-640.webp 640w, media-assets/founder-classroom-1080.webp 1080w" sizes="(max-width: 700px) 100vw, 460px" width="1080" height="1920" alt="KAT, founder of KAT CCI, at the classroom desk in front of a whiteboard listing firearm safety rules and a USCCA shooting-grip poster" fetchpriority="high">
+          <img src="media-assets/founder-classroom-1080.webp" srcset="media-assets/founder-classroom-640.webp 640w, media-assets/founder-classroom-1080.webp 1080w" sizes="(max-width: 700px) 100vw, 460px" width="1080" height="1920" alt="Nora, founder of KAT CCI, at the classroom desk in front of a whiteboard listing firearm safety rules and a USCCA shooting-grip poster" fetchpriority="high">
         </figure>
         <div class="founder-copy">
           <span class="kicker">KAT CCI</span>
           <h2 class="h" id="founderTitle">Meet the Founder</h2>
-          <p class="role">Certified Instructor &amp; Lifestyle Creator</p>
+          <p class="founder-name" id="founderName">Nora</p>
+          <p class="founder-title" id="founderTitle2"><span class="nw">Founder &amp; CEO</span> <span class="bar">|</span> <span class="nw">KAT CCI</span></p>
+          <p class="role"><span class="nw">Certified Firearm Instructor &amp;</span> <span class="nw">Lifestyle Content Creator</span></p>
           <p>KAT CCI combines professional firearms education with authentic lifestyle content, confidence, personality and community engagement.</p>
           <p>Through hands-on instruction and a growing digital platform, KAT CCI has developed a distinctive voice that connects professional education with lifestyle storytelling and brand partnership opportunities.</p>
           <p class="values">Education. Confidence. Authenticity. Empowerment.</p>
@@ -586,7 +598,7 @@
     <section class="sec" id="presence" aria-labelledby="presenceTitle">
       <div class="wrap presence">
         <figure class="photo photo-range">
-          <img src="media-assets/range-target-1080.webp" srcset="media-assets/range-target-640.webp 640w, media-assets/range-target-1080.webp 1080w" sizes="(max-width: 1000px) 100vw, 420px" width="1080" height="1920" alt="KAT hanging a practice target in a shooting-range lane" loading="lazy" decoding="async">
+          <img src="media-assets/range-target-1080.webp" srcset="media-assets/range-target-640.webp 640w, media-assets/range-target-1080.webp 1080w" sizes="(max-width: 1000px) 100vw, 420px" width="1080" height="1920" alt="Nora hanging a practice target in a shooting-range lane" loading="lazy" decoding="async">
         </figure>
         <div>
           <span class="kicker">Positioning</span>
@@ -615,7 +627,7 @@
           <li class="opp"><span class="opp-n">08</span><span class="opp-t">Custom Brand Campaigns</span></li>
           </ul>
           <figure class="photo photo-wall">
-            <img src="media-assets/lifestyle-wall-1080.webp" srcset="media-assets/lifestyle-wall-640.webp 640w, media-assets/lifestyle-wall-1080.webp 1080w" sizes="(max-width: 700px) 300px, 340px" width="1080" height="1920" alt="KAT in a black tank top and light jeans with a holster, posing against a dark wall" loading="lazy" decoding="async">
+            <img src="media-assets/lifestyle-wall-1080.webp" srcset="media-assets/lifestyle-wall-640.webp 640w, media-assets/lifestyle-wall-1080.webp 1080w" sizes="(max-width: 700px) 300px, 340px" width="1080" height="1920" alt="Nora in a black tank top and light jeans with a holster, posing against a dark wall" loading="lazy" decoding="async">
           </figure>
         </div>
       </div>
@@ -632,10 +644,15 @@
           <a class="btn btn-brand" id="contactDiscuss" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">Discuss a Partnership</a>
         </div>
         <p class="kit-link"><a id="contactKit" href="/media-kit.pdf" download="KAT-CCI-Media-Kit.pdf">Download the Media Kit (PDF)</a></p>
+        <div class="contact-nora" id="contactNora">
+          <p class="cn-name">Nora</p>
+          <p class="cn-title"><span class="nw">Founder &amp; CEO</span> <span class="bar">|</span> <span class="nw">KAT CCI</span></p>
+          <p class="cn-label">Media &amp; Partnership Inquiries</p>
+          <a class="ce" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">nora@katcci.com</a>
+        </div>
         <dl class="contact-list">
           <div><dt>Website</dt><dd><a href="/">www.katcci.com</a></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">@katcci_<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
-          <div><dt>Media &amp; Partnership Inquiries</dt><dd><a class="ce" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">nora@katcci.com</a></dd></div>
         </dl>
       </div>
     </section>

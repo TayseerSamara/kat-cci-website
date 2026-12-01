@@ -59,11 +59,11 @@ async function newPage(browser, viewport, extra) {
     const h2 = await page.$$eval('main h2', els => els.filter(e => e.offsetParent).map(e => e.textContent.trim()));
     ok(J(h2) === J(['Meet the Founder', 'Headline Metrics', 'Featured Content', 'Audience Demographics', 'Global Audience', 'Audience Languages', 'Digital Presence', 'Partnership Opportunities', 'Let’s Work Together']), 'sections in order: ' + h2.join(' · '));
 
-    ok(norm(await page.textContent('#founder .role')) === 'Certified Instructor & Lifestyle Creator' &&
-       J(await page.$$eval('#founder .founder-copy p:not(.role):not(.values)', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()))) === J([
+    ok(norm(await page.textContent('#founderName')) === 'Nora' && norm(await page.textContent('#founderTitle2')) === 'Founder & CEO | KAT CCI' && norm(await page.textContent('#founder .role')) === 'Certified Firearm Instructor & Lifestyle Content Creator' &&
+       J(await page.$$eval('#founder .founder-copy p:not(.role):not(.values):not(.founder-name):not(.founder-title)', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()))) === J([
          'KAT CCI combines professional firearms education with authentic lifestyle content, confidence, personality and community engagement.',
          'Through hands-on instruction and a growing digital platform, KAT CCI has developed a distinctive voice that connects professional education with lifestyle storytelling and brand partnership opportunities.']) &&
-       norm(await page.textContent('#founder .values')) === 'Education. Confidence. Authenticity. Empowerment.', 'Meet the Founder: title, role, two paragraphs and values line match');
+       norm(await page.textContent('#founder .values')) === 'Education. Confidence. Authenticity. Empowerment.', 'Meet the Founder: Nora · Founder & CEO | KAT CCI · Certified Firearm Instructor & Lifestyle Content Creator, then the existing copy');
     const order = await page.$$eval('main > section', els => els.map(e => e.id || e.className.split(' ')[0]));
     ok(order.indexOf('founder') === 1 && order.indexOf('metrics') === 2, 'Meet the Founder sits right after the hero, before the headline metrics');
     const photos = await page.$$eval('main img:not(.rc-logo):not([src*="/reel-"]):not([src^="media-assets/reel-"])', els => els.map(i => ({ src: i.getAttribute('src'), sec: i.closest('section').id, alt: i.alt, lazy: i.loading, srcset: i.getAttribute('srcset') || '' })));
@@ -123,7 +123,8 @@ async function newPage(browser, viewport, extra) {
     // CTA + contact
     ok(norm(await page.textContent('#contact')).includes('KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships. Customized collaboration packages and professional rates are available upon request.'), 'Let’s Work Together copy matches');
     ok(norm(await page.textContent('#contactDiscuss')) === 'Discuss a Partnership' && await page.getAttribute('#contactDiscuss', 'href') === MAILTO && await page.$$eval('#contact .btn', e => e.length) === 1, 'CTA button: DISCUSS A PARTNERSHIP → nora@katcci.com');
-    ok(J(await page.$$eval('.contact-list > div', e => e.map(x => x.querySelector('dt').textContent + ': ' + x.querySelector('dd').textContent.replace(/\s+/g, ' ').trim()))) === J(['Website: www.katcci.com', 'Instagram: @katcci_ (opens in a new tab)', 'Media & Partnership Inquiries: nora@katcci.com']) && await page.getAttribute('.contact-list a[href="/"]', 'href') === '/', 'shows Website www.katcci.com · Instagram @katcci_ · Media & Partnership Inquiries nora@katcci.com');
+    ok(J(await page.$$eval('#contactNora > *', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()))) === J(['Nora', 'Founder & CEO | KAT CCI', 'Media & Partnership Inquiries', 'nora@katcci.com']) && await page.getAttribute('#contactNora a.ce', 'href') === MAILTO, 'contact: Nora · Founder & CEO | KAT CCI · Media & Partnership Inquiries · nora@katcci.com (clickable)');
+    ok(J(await page.$$eval('.contact-list > div', e => e.map(x => x.querySelector('dt').textContent + ': ' + x.querySelector('dd').textContent.replace(/\s+/g, ' ').trim()))) === J(['Website: www.katcci.com', 'Instagram: @katcci_ (opens in a new tab)']) && await page.getAttribute('.contact-list a[href="/"]', 'href') === '/', 'Website www.katcci.com and Instagram @katcci_ kept below');
     ok(!/partnership-rates|rate card|\$\s?\d/i.test(await page.content()), 'the private rate card is not linked or exposed (no /partnership-rates link, no prices)');
     const mails = await page.$$eval('a[href^="mailto:"]', els => els.map(a => a.getAttribute('href')));
     ok(mails.length >= 4 && mails.every(m => m === MAILTO), `all ${mails.length} email links go to nora@katcci.com with subject “KAT CCI Media & Partnership Inquiry”`);
@@ -216,10 +217,10 @@ async function newPage(browser, viewport, extra) {
     else {
       const flat = text.replace(/\s+/g, '');
       ok(pages === 3, `media-kit.pdf has 3 pages (${pages})`);
-      const must = ['KATCCI|Media&BrandPartnerships', 'DigitalReach&AudienceGrowth', 'MeettheFounder', 'CertifiedInstructor&LifestyleCreator', 'Education.Confidence.Authenticity.Empowerment.',
+      const must = ['KATCCI|Media&BrandPartnerships', 'DigitalReach&AudienceGrowth', 'MeettheFounder', 'Nora', 'Founder&CEO|KATCCI', 'CertifiedFirearmInstructor&LifestyleContentCreator', 'Media&PartnershipInquiries', 'Education.Confidence.Authenticity.Empowerment.',
         ...KPIS.flat(), ...SECONDARY.flat(), '1.39M+', ...FEATURED.map(f => f[0] + 'views'), 'FeaturedContent', '1.39M+combinedlifetimeviewsacrosseighttop-performingReels.', 'Male96.4%', 'Female3.6%', ...AGE.flat(), '62.7%oftheaudienceisbetweentheagesof35and54.',
         ...MARKETS.flat(), ...LANGS.flat(), ...OPPS, 'Let’sWorkTogether', 'Customizedcollaborationpackagesandprofessionalratesareavailableuponrequest.', 'www.katcci.com', '@katcci_', 'nora@katcci.com', ATTRIB];
-      const missing = must.map(m => m.replace(/\s+/g, '')).filter(m => !flat.includes(m));
+      const missing = must.map(m => m.replace(/\s+/g, '')).filter(m => !flat.toLowerCase().includes(m.toLowerCase()));   // some labels are set in capitals
       ok(missing.length === 0, 'PDF carries the same figures and copy as /media ' + missing.join(' · '));
       ok(!/\$|ratecard|partnership-rates|perday|\/day|deposit|Essential|Signature|Premium/i.test(flat), 'PDF contains no rates, prices, packages or link to the private rate card');
       ok(!/166K|145K|142K|110K|100K|Reel[1-8]|Top-PerformingContent/.test(flat), 'PDF shows only the three featured Reels (old eight-Reel chart removed)');
@@ -273,10 +274,16 @@ async function newPage(browser, viewport, extra) {
     ok(clipped.length === 0, `${w}px: no number or label is cut off ${clipped.join(', ')}`);
     const ratios = await page.$$eval('.photo', els => els.map(f => { const r = f.getBoundingClientRect(), i = f.querySelector('img'); return [f.className.split(' ')[1], +(r.width / r.height).toFixed(3), getComputedStyle(i).objectPosition, r.right <= innerWidth + 0.5]; }));
     ok(J(ratios) === J([['photo-founder', 0.8, '50% 38%', true], ['photo-range', 0.8, '60% 30%', true], ['photo-wall', 0.563, '50% 50%', true]]), `${w}px: photos keep the same framing (founder 4:5, range 4:5, lifestyle wall uncropped 9:16)`);
+    const wrap = await page.evaluate(() => {
+      const lines = e => { const r = e.getClientRects(); return new Set([...r].map(x => Math.round(x.top))).size; };
+      const one = sel => [...document.querySelectorAll(sel)].every(e => e.getBoundingClientRect().height < parseFloat(getComputedStyle(e).fontSize) * 2);
+      return { title: one('#founderTitle2') && one('#contactNora .cn-title') && one('#founderName'), groups: [...document.querySelectorAll('#founder .nw, #contactNora .nw')].every(n => lines(n) === 1), fits: [...document.querySelectorAll('#founder .nw')].every(n => n.getBoundingClientRect().right <= innerWidth) };
+    });
+    ok(wrap.title && wrap.groups && wrap.fits, `${w}px: “Nora” and “Founder & CEO | KAT CCI” stay on one line; the credential line only breaks after “&”`);
     const fl = await page.evaluate(() => { const ul = document.querySelector('.reel-cards'), c = [...ul.querySelectorAll('.reel-card')].map(a => a.getBoundingClientRect()); return { disp: getComputedStyle(ul).display, scrolls: ul.scrollWidth > ul.clientWidth + 1, w0: c[0].width / ul.clientWidth, sameRow: c.every(r => Math.abs(r.top - c[0].top) < 1), ratio: +(c[0].width / c[0].height).toFixed(3) }; });
     ok(w <= 700 ? (fl.disp === 'flex' && fl.scrolls && fl.w0 > 0.6 && fl.w0 < 0.9 && fl.ratio === 0.563) : (fl.disp === 'grid' && !fl.scrolls && fl.sameRow && fl.ratio === 0.563), `${w}px: ${w <= 700 ? 'Reel cards in a swipeable row (next card peeks in)' : '3 Reel cards across'}, 9:16 covers`);
     if (w < 700) {
-      const small = await page.$$eval('.btn, #menuBtn, .contact-list a, #igMore', els => els.filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent.trim()));
+      const small = await page.$$eval('.btn, #menuBtn, .contact-list a, #contactNora a, #igMore', els => els.filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent.trim()));
       ok(small.length === 0, `${w}px: every button and contact link at least 44px high ${small.join(', ')}`);
       const h1 = await page.$eval('h1', e => parseFloat(getComputedStyle(e).fontSize));
       const p = await page.$eval('.hero .lede', e => parseFloat(getComputedStyle(e).fontSize));
