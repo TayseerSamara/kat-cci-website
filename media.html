@@ -184,17 +184,32 @@
     /* bars (reels + percentages) */
     .hb-t { display: block; height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; }
     .hb-t i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: var(--bar); transition: width 1.3s var(--ease) calc(var(--i, 0) * 70ms); }
-    .reels { list-style: none; display: grid; gap: 16px; }
-    .reel { display: grid; grid-template-columns: 76px minmax(0, 1fr) 118px; align-items: center; gap: 18px; }
-    .reel .rk { font-size: .85rem; font-weight: 600; color: var(--muted); }
-    .reel .rv { order: 3; text-align: right; font-weight: 600; color: var(--text); white-space: nowrap; }
-    .reel .rv .count { font-weight: 700; color: var(--ink); }
-    .reel .hb-t { order: 2; }
-    .reel.top .hb-t { height: 16px; }
-    .reel.top .hb-t i { background: linear-gradient(90deg, var(--gold-ink), var(--gold)); }
-    .reel.top .rk { color: var(--gold-ink); font-weight: 800; }
-    .reel.top .rv { font-size: 1.12rem; }
-    .reel.top .rv .count { color: var(--gold-ink); }
+    /* featured Reel cards: black / silver / pink */
+    .reel-cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .reel-card { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #121214; border: 1px solid rgba(22,22,24,.9); box-shadow: 0 18px 40px rgba(22,22,24,.16); transition: transform .35s var(--ease), box-shadow .35s var(--ease); isolation: isolate; }
+    .reel-card:hover { transform: translateY(-4px); box-shadow: 0 26px 54px rgba(22,22,24,.22); }
+    .reel-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .rc-cover { position: absolute; inset: 0; z-index: -1; }
+    .rc-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .reel-card:hover .rc-cover img { transform: scale(1.03); }
+    .rc-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 35%, rgba(0,0,0,.78) 100%); }
+    .rc-pending .rc-cover { background: radial-gradient(420px 320px at 50% 30%, rgba(176,106,117,.35), transparent 70%), linear-gradient(160deg, #1d1d21, #0d0d0f); display: flex; align-items: flex-start; justify-content: center; padding-top: 18%; }
+    .rc-pending .rc-cover img.rc-logo { width: 30%; height: auto; opacity: .5; filter: grayscale(1) brightness(1.4); }
+    .rc-pending .reel-card:hover .rc-cover img { transform: none; }
+    .rc-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.14); border: 1.5px solid rgba(220,220,226,.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .25s, border-color .25s, transform .25s; }
+    .rc-play svg { width: 24px; height: 24px; fill: #fff; margin-left: 3px; }
+    .reel-card:hover .rc-play { background: var(--gold); border-color: var(--gold); transform: scale(1.06); }
+    .rc-meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 4px; }
+    .rc-views { color: #fff; font-size: 1.55rem; font-weight: 700; letter-spacing: -.3px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .rc-cta { color: #c9c9cf; font-size: .82rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+    .rc-cta span[aria-hidden] { color: var(--gold-light); }
+    .featured-foot { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+    .ig-more { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: .95rem; transition: background .2s; }
+    .ig-more .arrow { color: var(--gold-light); transition: transform .2s; }
+    .ig-more .handle { color: #c9c9cf; }
+    .ig-more:hover { background: #000; }
+    .ig-more:hover .arrow { transform: translateX(3px); }
+    .featured-foot .note { margin: 0; }
     .hbars { list-style: none; display: grid; gap: 14px; }
     .hbars li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
     .hbars .hb-l { font-weight: 600; color: var(--ink); }
@@ -259,11 +274,6 @@
     .kit-link { margin-top: 6px; }
     .kit-link a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255,255,255,.82); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
     .kit-link a:hover { color: var(--white); }
-    /* clickable Reel bars (only once real URLs are added to REEL_URLS) */
-    .reel { position: relative; }
-    .reel-link { position: absolute; inset: -7px -12px; border-radius: 10px; z-index: 1; }
-    .reel-link:hover { background: rgba(176,106,117,.07); }
-    .reel.linked .rv::after { content: " ↗"; color: var(--gold-ink); font-weight: 700; }
     .attrib { background: var(--cream); border-top: 1px solid var(--line); padding: 22px 0; }
     .attrib p { font-size: .82rem; color: var(--muted); text-align: center; }
 
@@ -275,6 +285,8 @@
     .anim [data-anim] .kpi, .anim [data-anim].stats .stat { transition: opacity .7s ease calc(var(--i, 0) * 80ms), transform .7s var(--ease) calc(var(--i, 0) * 80ms); }
     .anim [data-anim]:not(.in) .kpi, .anim [data-anim]:not(.in).stats .stat { opacity: 0; transform: translateY(10px); }
     .anim [data-anim]:not(.in) .hb-t i { width: 0; }
+    .anim [data-anim].reel-cards .rc { transition: opacity .7s ease calc(var(--i, 0) * 110ms), transform .7s var(--ease) calc(var(--i, 0) * 110ms); }
+    .anim [data-anim]:not(.in).reel-cards .rc { opacity: 0; transform: translateY(14px); }
     .anim [data-anim]:not(.in) .seg-m { stroke-dasharray: 0 400; }
     .anim [data-anim]:not(.in) .seg-f, .anim [data-anim]:not(.in) .donut-c { opacity: 0; }
     .donut-c { transition: opacity .6s ease .9s; }
@@ -316,9 +328,13 @@
       .stat-v { font-size: 1.25rem; }
       .panel-card { padding: 22px 18px 20px; }
       /* stacked bars: label + value on one line, bar underneath */
-      .reel { grid-template-columns: 1fr auto; gap: 6px 12px; }
-      .reel .rv { order: 0; }
-      .reel .hb-t { order: 0; grid-column: 1 / -1; }
+      /* featured Reels: a swipeable row, next card peeking in */
+      .reel-cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin: 0 -16px; padding: 4px 16px 18px; scroll-padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .reel-cards::-webkit-scrollbar { display: none; }
+      .reel-cards .rc { flex: 0 0 76%; scroll-snap-align: start; }
+      .rc-views { font-size: 1.4rem; }
+      .featured-foot { margin-top: 14px; flex-direction: column; align-items: stretch; }
+      .ig-more { justify-content: center; }
       .donut-wrap { justify-content: center; }
       .donut-box { width: 180px; height: 180px; }
       .legend { width: 100%; }
@@ -448,26 +464,40 @@
       </div>
     </section>
 
-    <!-- ═══════════════ TOP-PERFORMING CONTENT ═══════════════ -->
-    <section class="sec tint" id="top-content" aria-labelledby="topTitle">
+    <!-- ═══════════════ FEATURED CONTENT (3 Reels supplied by Tony) ═══════════════ -->
+    <section class="sec tint" id="featured" aria-labelledby="featuredTitle">
       <div class="wrap">
         <div class="sec-head">
           <span class="kicker">Content</span>
-          <h2 class="h" id="topTitle">Top-Performing Content</h2>
-          <p class="intro" id="topLine"><strong>1.39M+</strong> combined lifetime views across eight top-performing Reels.</p>
+          <h2 class="h" id="featuredTitle">Featured Content</h2>
+          <p class="intro">Explore some of KAT CCI’s highest-performing content.</p>
         </div>
-        <div class="panel-card" data-anim>
-          <ol class="reels" aria-label="Lifetime views of the eight top-performing Reels">
-            <li class="reel top" style="--i:0"><span class="rk">Reel 1</span><span class="rv"><span class="count" aria-hidden="true" data-to="341" data-dec="0" data-suffix="K" data-prefix="">341K</span><span class="sr-only">341K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:100.00%"></i></span></li>
-            <li class="reel" style="--i:1"><span class="rk">Reel 2</span><span class="rv"><span class="count" aria-hidden="true" data-to="215" data-dec="0" data-suffix="K" data-prefix="">215K</span><span class="sr-only">215K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:63.05%"></i></span></li>
-            <li class="reel" style="--i:2"><span class="rk">Reel 3</span><span class="rv"><span class="count" aria-hidden="true" data-to="176" data-dec="0" data-suffix="K" data-prefix="">176K</span><span class="sr-only">176K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:51.61%"></i></span></li>
-            <li class="reel" style="--i:3"><span class="rk">Reel 4</span><span class="rv"><span class="count" aria-hidden="true" data-to="166" data-dec="0" data-suffix="K" data-prefix="">166K</span><span class="sr-only">166K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:48.68%"></i></span></li>
-            <li class="reel" style="--i:4"><span class="rk">Reel 5</span><span class="rv"><span class="count" aria-hidden="true" data-to="145" data-dec="0" data-suffix="K" data-prefix="">145K</span><span class="sr-only">145K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:42.52%"></i></span></li>
-            <li class="reel" style="--i:5"><span class="rk">Reel 6</span><span class="rv"><span class="count" aria-hidden="true" data-to="142" data-dec="0" data-suffix="K" data-prefix="">142K</span><span class="sr-only">142K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:41.64%"></i></span></li>
-            <li class="reel" style="--i:6"><span class="rk">Reel 7</span><span class="rv"><span class="count" aria-hidden="true" data-to="110" data-dec="0" data-suffix="K" data-prefix="">110K</span><span class="sr-only">110K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:32.26%"></i></span></li>
-            <li class="reel" style="--i:7"><span class="rk">Reel 8</span><span class="rv"><span class="count" aria-hidden="true" data-to="100" data-dec="0" data-suffix="K" data-prefix="">100K</span><span class="sr-only">100K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:29.33%"></i></span></li>
-          </ol>
-          <p class="note">Lifetime views per Reel, from individual Reel view counts.</p>
+        <ul class="reel-cards" data-anim aria-label="Featured Reels">
+          <li class="rc rc-pending" style="--i:0">
+            <a class="reel-card" href="https://www.instagram.com/reel/Dakz872u4Xf/" target="_blank" rel="noopener">
+              <span class="rc-cover"><img class="rc-logo" src="kat-cci-logo.png" alt="" width="200" height="200" loading="lazy"></span>
+              <span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+              <span class="rc-meta"><span class="rc-views"><span class="count" aria-hidden="true" data-to="341" data-dec="0" data-suffix="K" data-prefix="">341K</span><span class="sr-only">341K</span> views</span><span class="rc-cta">Watch on Instagram <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span></span>
+            </a>
+          </li>
+          <li class="rc rc-pending" style="--i:1">
+            <a class="reel-card" href="https://www.instagram.com/reel/DdrdW3PJkgC/" target="_blank" rel="noopener">
+              <span class="rc-cover"><img class="rc-logo" src="kat-cci-logo.png" alt="" width="200" height="200" loading="lazy"></span>
+              <span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+              <span class="rc-meta"><span class="rc-views"><span class="count" aria-hidden="true" data-to="215" data-dec="0" data-suffix="K" data-prefix="">215K</span><span class="sr-only">215K</span> views</span><span class="rc-cta">Watch on Instagram <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span></span>
+            </a>
+          </li>
+          <li class="rc rc-pending" style="--i:2">
+            <a class="reel-card" href="https://www.instagram.com/reel/DcbqE5UJdch/" target="_blank" rel="noopener">
+              <span class="rc-cover"><img class="rc-logo" src="kat-cci-logo.png" alt="" width="200" height="200" loading="lazy"></span>
+              <span class="rc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+              <span class="rc-meta"><span class="rc-views"><span class="count" aria-hidden="true" data-to="176" data-dec="0" data-suffix="K" data-prefix="">176K</span><span class="sr-only">176K</span> views</span><span class="rc-cta">Watch on Instagram <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span></span>
+            </a>
+          </li>
+        </ul>
+        <div class="featured-foot">
+          <a class="ig-more" id="igMore" href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">View More on Instagram <span class="arrow" aria-hidden="true">→</span> <span class="handle">@katcci_</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <p class="note" id="topLine"><strong>1.39M+</strong> combined lifetime views across eight top-performing Reels.</p>
         </div>
       </div>
     </section>
@@ -651,23 +681,6 @@
       });
       menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 
-      /* ── Top-Performing Reels: paste each Reel's Instagram URL in the same order as the bars
-         (341K, 215K, 176K, 166K, 145K, 142K, 110K, 100K). Empty entries stay non-clickable. ── */
-      const REEL_URLS = ['', '', '', '', '', '', '', ''];
-      function linkReels(urls) {
-        document.querySelectorAll('.reel').forEach((li, i) => {
-          const old = li.querySelector('.reel-link'); if (old) old.remove();
-          li.classList.remove('linked');
-          const u = (urls || [])[i];
-          if (typeof u !== 'string' || !/^https:\/\/(www\.)?instagram\.com\/(reel|reels|p)\/[\w-]+\/?(\?[\w=&-]*)?$/.test(u.trim())) return;
-          const a = document.createElement('a');
-          a.className = 'reel-link'; a.href = u.trim(); a.target = '_blank'; a.rel = 'noopener';
-          a.setAttribute('aria-label', 'Watch ' + li.querySelector('.rk').textContent + ' on Instagram (' + li.querySelector('.rv .sr-only').textContent + ' views, opens in a new tab)');
-          li.appendChild(a); li.classList.add('linked');
-        });
-      }
-      linkReels(REEL_URLS);
-      window.KAT_MEDIA = { linkReels };
 
       const hasIO = 'IntersectionObserver' in window;
 

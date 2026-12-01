@@ -32,7 +32,8 @@ async function newPage(browser, viewport, extra) {
   // ── the figures exactly as supplied (Instagram Professional Dashboard, Oct 31–Nov 29, 2026, + Reel view counts) ──
   const KPIS = [['28,201', 'Instagram Followers'], ['467,666', 'Views in the Last 30 Days'], ['203,506', 'Monthly Viewers'], ['35,600+', 'Monthly Content Interactions']];
   const SECONDARY = [['428,000', 'Monthly Reel Views'], ['39,000', 'Monthly Story Views'], ['13,000', 'Monthly Profile Visits'], ['517', 'Monthly Bio Link Taps'], ['1,717', 'Net New Monthly Followers'], ['6.5%', 'Monthly Follower Growth']];
-  const REELS = [341, 215, 176, 166, 145, 142, 110, 100];
+  const REELS = [341, 215, 176, 166, 145, 142, 110, 100];   // all eight, for the 1.39M+ total and the PDF
+  const FEATURED = [['341K', 'https://www.instagram.com/reel/Dakz872u4Xf/'], ['215K', 'https://www.instagram.com/reel/DdrdW3PJkgC/'], ['176K', 'https://www.instagram.com/reel/DcbqE5UJdch/']];
   const AGE = [['18–24', '3.6%'], ['25–34', '17.7%'], ['35–44', '33.6%'], ['45–54', '29.1%'], ['55–64', '12.5%'], ['65+', '3.5%']];
   const MARKETS = [['United States', '52.3%'], ['Brazil', '14.1%'], ['Argentina', '2.3%'], ['France', '2.1%'], ['Mexico', '2.1%']];
   const LANGS = [['English', '57%'], ['Spanish', '15.4%'], ['Portuguese', '14.6%'], ['French', '2.8%'], ['Arabic', '1.9%']];
@@ -56,7 +57,7 @@ async function newPage(browser, viewport, extra) {
     ok(norm(await page.textContent('.hero .sub')) === 'Digital Reach & Audience Growth', 'hero subheading: Digital Reach & Audience Growth');
     ok(norm(await page.textContent('.hero .lede')) === 'KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content with a growing domestic and international digital audience.', 'hero supporting copy matches');
     const h2 = await page.$$eval('main h2', els => els.filter(e => e.offsetParent).map(e => e.textContent.trim()));
-    ok(J(h2) === J(['Meet the Founder', 'Headline Metrics', 'Top-Performing Content', 'Audience Demographics', 'Global Audience', 'Audience Languages', 'Digital Presence', 'Partnership Opportunities', 'Let’s Work Together']), 'sections in order: ' + h2.join(' · '));
+    ok(J(h2) === J(['Meet the Founder', 'Headline Metrics', 'Featured Content', 'Audience Demographics', 'Global Audience', 'Audience Languages', 'Digital Presence', 'Partnership Opportunities', 'Let’s Work Together']), 'sections in order: ' + h2.join(' · '));
 
     ok(norm(await page.textContent('#founder .role')) === 'Certified Instructor & Lifestyle Creator' &&
        J(await page.$$eval('#founder .founder-copy p:not(.role):not(.values)', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()))) === J([
@@ -65,7 +66,7 @@ async function newPage(browser, viewport, extra) {
        norm(await page.textContent('#founder .values')) === 'Education. Confidence. Authenticity. Empowerment.', 'Meet the Founder: title, role, two paragraphs and values line match');
     const order = await page.$$eval('main > section', els => els.map(e => e.id || e.className.split(' ')[0]));
     ok(order.indexOf('founder') === 1 && order.indexOf('metrics') === 2, 'Meet the Founder sits right after the hero, before the headline metrics');
-    const photos = await page.$$eval('main img', els => els.map(i => ({ src: i.getAttribute('src'), sec: i.closest('section').id, alt: i.alt, lazy: i.loading, srcset: i.getAttribute('srcset') || '' })));
+    const photos = await page.$$eval('main img:not(.rc-logo):not([src*="/reel-"]):not([src^="media-assets/reel-"])', els => els.map(i => ({ src: i.getAttribute('src'), sec: i.closest('section').id, alt: i.alt, lazy: i.loading, srcset: i.getAttribute('srcset') || '' })));
     ok(J(photos.map(p => [p.sec, p.src])) === J([['founder', 'media-assets/founder-classroom-1080.webp'], ['presence', 'media-assets/range-target-1080.webp'], ['opportunities', 'media-assets/lifestyle-wall-1080.webp']]), 'photos: classroom → Meet the Founder, range/target → Digital Presence, lifestyle wall → Partnership Opportunities');
     ok(photos.every(p => p.alt.length > 20 && /640w/.test(p.srcset) && /1080w/.test(p.srcset)) && photos[0].lazy !== 'lazy' && photos.slice(1).every(p => p.lazy === 'lazy'), 'photos have descriptive alt text and responsive sizes; founder photo loads first, the others lazily');
     ok(await page.$eval('#founder img', i => i.complete && i.naturalWidth > 0 && /founder-classroom-(640|1080)\.webp$/.test(i.currentSrc)), 'founder photo loads with the page (responsive size)');
@@ -73,17 +74,19 @@ async function newPage(browser, viewport, extra) {
     const pdf = await page.request.get(SITE + '/media-kit.pdf');
     const pdfBody = await pdf.body();
     ok(pdf.status() === 200 && /application\/pdf/.test(pdf.headers()['content-type'] || '') && pdfBody.slice(0, 5).toString() === '%PDF-' && pdfBody.length < 2.5e6, `/media-kit.pdf is served as a PDF (${Math.round(pdfBody.length / 1024)} KB)`);
-    ok(await page.$$eval('.reel a, .reel-link', e => e.length) === 0 && await page.$$eval('.reel.linked', e => e.length) === 0, 'Reel bars are not clickable yet (no Reel URLs provided)');
 
     ok(J(await page.$$eval('.kpi', els => els.map(e => [e.querySelector('.kpi-v .sr-only').textContent, e.querySelector('.kpi-l').textContent]))) === J(KPIS), 'four headline KPIs: 28,201 · 467,666 · 203,506 · 35,600+ with their labels');
     ok(J(await page.$$eval('.stat', els => els.map(e => [e.querySelector('.stat-v .sr-only').textContent, e.querySelector('.stat-l').textContent]))) === J(SECONDARY), 'six secondary metrics: 428,000 · 39,000 · 13,000 · 517 · 1,717 · 6.5%');
     ok(J(await page.$$eval('.stat', els => els.map(e => !!e.querySelector('.trend')))) === J([false, false, false, false, false, true]), 'upward trend indicator only beside follower growth');
 
-    ok(norm(await page.textContent('#topLine')) === '1.39M+ combined lifetime views across eight top-performing Reels.' && REELS.reduce((a, b) => a + b) === 1395, 'Top-Performing Content: “1.39M+ combined lifetime views across eight top-performing Reels.” (sum = 1,395K)');
-    const reels = await page.$$eval('.reel', els => els.map(e => ({ rk: e.querySelector('.rk').textContent, v: e.querySelector('.rv .sr-only').textContent + e.querySelector('.rv').lastChild.textContent, top: e.classList.contains('top'), w: e.querySelector('.hb-t i').getBoundingClientRect().width, tw: e.querySelector('.hb-t').getBoundingClientRect().width })));
-    ok(J(reels.map(r => r.v)) === J(REELS.map(v => v + 'K views')) && J(reels.map(r => r.rk)) === J(REELS.map((_, i) => 'Reel ' + (i + 1))), 'eight Reels: 341K … 100K views, labelled by rank only (no invented titles or images)');
-    ok(reels.every((r, i) => Math.abs(r.w / r.tw - REELS[i] / 341) < 0.01), 'Reel bar lengths are proportional to their view counts');
-    ok(J(reels.map(r => r.top)) === J([true, false, false, false, false, false, false, false]), 'the 341K Reel is visually emphasised');
+    ok(norm(await page.textContent('#featured .intro')) === 'Explore some of KAT CCI’s highest-performing content.', 'Featured Content: “Explore some of KAT CCI’s highest-performing content.”');
+    const cards = await page.$$eval('#featured .rc', els => els.map(li => { const a = li.querySelector('a.reel-card'); return { href: a.getAttribute('href'), target: a.target, rel: a.rel, views: a.querySelector('.rc-views .sr-only').textContent, name: a.innerText.replace(/\s+/g, ' ').trim(), play: !!a.querySelector('.rc-play svg'), cover: (a.querySelector('.rc-cover img') || {}).getAttribute ? a.querySelector('.rc-cover img').getAttribute('src') : null, pending: li.classList.contains('rc-pending') }; }));
+    ok(cards.length === 3 && J(cards.map(c => [c.views, c.href])) === J(FEATURED), 'exactly 3 Reel cards: 341K, 215K, 176K, each linked to its exact Reel');
+    ok(cards.every(c => c.target === '_blank' && /noopener/.test(c.rel) && c.play), 'each card opens Instagram in a new tab and shows a play icon');
+    ok(cards.every((c, i) => c.pending ? c.cover === 'kat-cci-logo.png' : c.cover === `media-assets/reel-${FEATURED[i][1].split('/')[4]}-640.webp`), 'covers: the real Reel cover when its file is in media-assets/, otherwise a branded cover (never a stand-in photo) — ' + cards.map(c => c.pending ? 'branded' : 'real').join(', '));
+    ok(await page.$$eval('#featured a.reel-card', els => els.every(a => a.querySelector('.rc-views').innerText.includes('views') && /Watch on Instagram/.test(a.textContent))) && await page.$$eval('.reel, .reels, .hb-t', e => e.filter(x => x.closest('#featured')).length) === 0, 'cards show the view count; no performance bars left in this section');
+    ok(norm(await page.textContent('#igMore')) === 'View More on Instagram → @katcci_ (opens in a new tab)' && await page.getAttribute('#igMore', 'href') === IG, 'View More on Instagram → @katcci_ links to the profile');
+    ok(norm(await page.textContent('#topLine')) === '1.39M+ combined lifetime views across eight top-performing Reels.' && REELS.reduce((a, b) => a + b) === 1395, 'keeps the verified “1.39M+ combined lifetime views across eight top-performing Reels.” (sum = 1,395K)');
 
     const bars = sel => page.$$eval(sel + ' .hbars li', els => els.map(li => [li.querySelector('.hb-l').textContent, li.querySelector('.hb-v .sr-only').textContent, li.querySelector('.hb-t i').style.getPropertyValue('--w'), li.classList.contains('focus')]));
     const check = (rows, exp) => J(rows.map(r => [r[0], r[1]])) === J(exp) && rows.every(r => r[2] === r[1]);
@@ -107,12 +110,12 @@ async function newPage(browser, viewport, extra) {
       const parts = []; while (w.nextNode()) parts.push(w.currentNode.nodeValue);
       return [...new Set((parts.join(' ').match(/\d[\d,.]*/g) || []).map(x => x.replace(/[.,]$/, '')))].sort();
     });
-    const allowed = ['28,201', '467,666', '203,506', '35,600', '30', '428,000', '39,000', '13,000', '517', '1,717', '6.5', '1.39', '341', '215', '176', '166', '145', '142', '110', '100', '1', '2', '3', '4', '5', '6', '7', '8',
+    const allowed = ['28,201', '467,666', '203,506', '35,600', '30', '428,000', '39,000', '13,000', '517', '1,717', '6.5', '1.39', '341', '215', '176',
       '96.4', '3.6', '18', '24', '17.7', '25', '34', '33.6', '35', '44', '29.1', '45', '54', '12.5', '55', '64', '3.5', '65', '62.7', '52.3', '14.1', '2.3', '2.1', '57', '15.4', '14.6', '2.8', '1.9', '2026', '31', '29', '01', '02', '03', '04', '05', '06', '07', '08'];
     const extra = nums.filter(n => !allowed.includes(n));
     ok(extra.length === 0, 'every number shown is one of the supplied figures ' + extra.join(', '));
     ok(await page.$$eval('main canvas, main video, main iframe', e => e.length) === 0 && J(await page.$$eval('script[src]', e => e.map(x => new URL(x.src).hostname))) === J(['www.googletagmanager.com']), 'no charting library, canvas, video or embeds (plain HTML/CSS/SVG + a small script)');
-    ok(await page.$$eval('img', els => els.every(i => /kat-cci-logo\.png$|\/media-assets\/(founder-classroom|range-target|lifestyle-wall)-1080\.webp$/.test(i.src))), 'only the KAT CCI logo and the three approved KAT photos are used (no stock images or third-party logos)');
+    ok(await page.$$eval('img', els => els.every(i => /kat-cci-logo\.png$|\/media-assets\/(founder-classroom|range-target|lifestyle-wall)-1080\.webp$|\/media-assets\/reel-[\w-]+-(640|1080)\.webp$/.test(i.src))), 'only the KAT CCI logo, the three approved KAT photos and real Reel covers are used (no stock images or third-party logos)');
 
     // CTA + contact
     ok(norm(await page.textContent('#contact')).includes('KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships. Customized collaboration packages and professional rates are available upon request.'), 'Let’s Work Together copy matches');
@@ -125,7 +128,7 @@ async function newPage(browser, viewport, extra) {
     ok(J(emails) === J(['nora@katcci.com']), 'no other email address anywhere on the page');
     ok(!/reserve your spot|book now/i.test(await page.textContent('main')), 'booking is not a call-to-action on this page');
     const ext = await page.$$eval('a[href^="http"]', els => [...new Set(els.map(a => a.href))].sort());
-    ok(J(ext) === J(['https://maps.google.com/?q=4604+W+137th+Street+Unit+D+Crestwood+IL+60445', IG, 'https://www.snapchat.com/add/katcci_1']), 'external links: only the approved Instagram, Snapchat and map links');
+    ok(J(ext) === J(['https://maps.google.com/?q=4604+W+137th+Street+Unit+D+Crestwood+IL+60445', IG, ...FEATURED.map(f => f[1]), 'https://www.snapchat.com/add/katcci_1'].sort()), 'external links: only Instagram (profile + the 3 Reels), Snapchat and the map');
     ok(await page.$$eval('a[target="_blank"]', els => els.every(a => /noopener/.test(a.rel))), 'every new-tab link has rel="noopener"');
     const src = (await page.content()).replace(/<!--[\s\S]*?-->/g, '');
     ok(!/stripe|firestore|firebase|emailjs|formspree|booking\.js|registration\.js|promos\.js|session_id|conversion/i.test(src), 'no Stripe / Firestore / EmailJS / booking / conversion code');
@@ -134,7 +137,7 @@ async function newPage(browser, viewport, extra) {
     ok(await page.$$eval('h1', e => e.length) === 1, 'one h1');
     ok(await page.$$eval('.count', els => els.every(n => n.getAttribute('aria-hidden') === 'true' && n.nextElementSibling && n.nextElementSibling.classList.contains('sr-only') && n.nextElementSibling.textContent === n.textContent)), 'every animated number is hidden from screen readers, which read the final value instead');
     ok(await page.$$eval('.donut', e => e.every(x => x.getAttribute('aria-hidden') === 'true')), 'chart graphics are decorative; every value is also written out as text');
-    ok(await page.$$eval('img', els => els.every(i => i.alt.trim())) && await page.$$eval('a, button', els => els.every(e => e.textContent.trim() || e.getAttribute('aria-label'))), 'images have alt text; links and buttons have names');
+    ok(await page.$$eval('img', els => els.every(i => i.alt.trim() || (i.getAttribute('alt') === '' && i.closest('.rc-cover')))) && await page.$$eval('a, button', els => els.every(e => e.textContent.trim() || e.getAttribute('aria-label'))), 'images have alt text (Reel covers are decorative: the card link names the Reel); links and buttons have names');
     const nav = await page.$$eval('header nav a', els => els.map(a => [a.innerText.trim(), a.getAttribute('aria-current')]));
     ok(J(nav.map(n => n[0])) === J(['Home', 'Courses', 'About', 'Media & Partnerships', 'FAQ', 'Contact', '📅 Upcoming Classes']) && nav[3][1] === 'page', 'nav: … About, Media & Partnerships (current), FAQ …');
     ok(norm(await page.$eval('#mobileMenu a[aria-current="page"]', a => a.textContent)) === 'Media & Partnerships', 'mobile menu: Media & Partnerships');
@@ -148,7 +151,7 @@ async function newPage(browser, viewport, extra) {
     await page.goto(SITE + '/media', { waitUntil: 'load' });
     await page.waitForTimeout(150);
     ok(await page.evaluate(() => document.documentElement.classList.contains('anim')), 'animation enabled (html.anim)');
-    ok(J(await shown(page, '.reel .count')) === J(REELS.map(() => '0K')) && await page.$eval('.reel .hb-t i', i => i.getBoundingClientRect().width) === 0 && !(await page.$eval('#top-content [data-anim]', e => e.classList.contains('in'))), 'below the fold: Reel counters wait at 0 and bars at zero width');
+    ok(J(await shown(page, '.rc .count')) === J(FEATURED.map(() => '0K')) && await page.$eval('.rc', e => getComputedStyle(e).opacity) === '0' && !(await page.$eval('#featured [data-anim]', e => e.classList.contains('in'))), 'below the fold: Reel cards wait hidden with counters at 0');
     ok(J(await shown(page, '.kpi .count')) === J(KPIS.map(() => '0')) || J(await shown(page, '.kpi .count')) === J(KPIS.map((k, i) => i === 3 ? '0+' : '0')), 'headline KPIs wait at 0 below Meet the Founder');
     await scrollTo(page, '.kpis');
     await page.waitForTimeout(450);
@@ -162,14 +165,12 @@ async function newPage(browser, viewport, extra) {
 
     ok(J(await shown(page, '.stat .count')) === J(SECONDARY.map(s => s[0])), 'secondary metrics finish exactly on 428,000 · 39,000 · 13,000 · 517 · 1,717 · 6.5%');
 
-    await scrollTo(page, '.reels');
-    await page.waitForTimeout(500);
-    const w1 = await page.$eval('.reel .hb-t i', i => i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width);
-    ok(w1 > 0.05 && w1 < 0.995, `Reel bars grow from zero (${Math.round(w1 * 100)}% of the way at 0.5 s)`);
+    await scrollTo(page, '.reel-cards');
+    await page.waitForTimeout(450);
+    const rmid = await shown(page, '.rc .count');
+    ok(/^\d+K$/.test(rmid[0]) && +rmid[0].slice(0, -1) > 0 && +rmid[0].slice(0, -1) < 341, `Reel view counts count up from 0 (341K at ${rmid[0]} after 0.45 s)`);
     await page.waitForTimeout(1800);
-    const rv = await shown(page, '.reel .count');
-    const rw = await page.$$eval('.reel .hb-t i', els => els.map(i => i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width));
-    ok(J(rv) === J(REELS.map(v => v + 'K')) && rw.every((w, i) => Math.abs(w - REELS[i] / 341) < 0.01), 'Reel counters and bars land on 341K … 100K');
+    ok(J(await shown(page, '.rc .count')) === J(FEATURED.map(f => f[0])) && await page.$$eval('.rc', els => els.every(e => getComputedStyle(e).opacity === '1')), 'Reel cards fade in and land on 341K · 215K · 176K');
 
     await scrollTo(page, '#gender');
     await page.waitForTimeout(2200);
@@ -180,8 +181,8 @@ async function newPage(browser, viewport, extra) {
 
     // once only: leave and come back — nothing resets or replays
     await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
-    await scrollTo(page, '.reels'); await page.waitForTimeout(120);
-    ok(J(await shown(page, '.reel .count')) === J(REELS.map(v => v + 'K')) && J(await shown(page, '.kpi .count')) === J(KPIS.map(k => k[0])), 'animations run once: scrolling back shows the final values (no replay)');
+    await scrollTo(page, '.reel-cards'); await page.waitForTimeout(120);
+    ok(J(await shown(page, '.rc .count')) === J(FEATURED.map(f => f[0])) && J(await shown(page, '.kpi .count')) === J(KPIS.map(k => k[0])), 'animations run once: scrolling back shows the final values (no replay)');
     ok(await page.$$eval('[data-anim]', els => els.every(e => e.classList.contains('in'))), 'every animated block has finished');
     ok(st.errors.length === 0, 'no JavaScript errors ' + st.errors.join(' | '));
     await ctx.close();
@@ -192,25 +193,8 @@ async function newPage(browser, viewport, extra) {
     const { ctx, page, st } = await newPage(browser, { width: 390, height: 844 }, { reducedMotion: 'reduce' });
     await page.goto(SITE + '/media', { waitUntil: 'load' });
     ok(!(await page.evaluate(() => document.documentElement.classList.contains('anim'))), 'no animation class when reduced motion is requested');
-    ok(J(await shown(page, '.reel .count')) === J(REELS.map(v => v + 'K')) && J(await shown(page, '.stat .count')) === J(SECONDARY.map(s => s[0])), 'final values shown immediately, without scrolling');
-    ok(await page.$eval('.reel .hb-t i', i => Math.abs(i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width - 1) < 0.01) && await page.$eval('.seg-f', e => getComputedStyle(e).opacity) === '1', 'bars and ring are drawn in full immediately');
-    ok(st.errors.length === 0, 'no JavaScript errors ' + st.errors.join(' | '));
-    await ctx.close();
-  }
-
-  console.log('Clickable Reel bars (sample URLs, test browser only)');
-  {
-    const { ctx, page, st } = await newPage(browser, { width: 1366, height: 900 }, { reducedMotion: 'reduce' });
-    await page.goto(SITE + '/media', { waitUntil: 'load' });
-    const sample = ['https://www.instagram.com/reel/TESTONE1/', 'https://www.instagram.com/reel/TESTTWO2/', 'javascript:alert(1)', 'https://evil.example.com/reel/x/', '', 'https://www.instagram.com/p/TESTSIX6/', 'https://instagram.com/reel/TEST7/?igsh=abc', 'http://www.instagram.com/reel/INSECURE/'];
-    await page.evaluate(u => window.KAT_MEDIA.linkReels(u), sample);
-    const links = await page.$$eval('.reel', els => els.map(li => { const a = li.querySelector('a.reel-link'); return a ? [a.getAttribute('href'), a.target, a.rel, a.getAttribute('aria-label')] : null; }));
-    ok(J(links.map(l => l && l[0])) === J([sample[0], sample[1], null, null, null, sample[5], sample[6], null]), 'only real https Instagram Reel/post URLs become links; unsafe, foreign, empty or http entries stay plain');
-    ok(links.filter(Boolean).every(l => l[1] === '_blank' && /noopener/.test(l[2])) && links[0][3] === 'Watch Reel 1 on Instagram (341K views, opens in a new tab)', 'links open Instagram in a new tab with a descriptive label');
-    const box = await page.$eval('.reel', li => { const r = li.getBoundingClientRect(), a = li.querySelector('.reel-link').getBoundingClientRect(); return a.width >= r.width && a.height >= r.height; });
-    ok(box && await page.$$eval('.reel.linked', e => e.length) === 4, 'the whole bar row is the click target; linked rows are marked');
-    await page.evaluate(() => window.KAT_MEDIA.linkReels([]));
-    ok(await page.$$eval('.reel-link', e => e.length) === 0, 'clearing the list makes the bars non-clickable again');
+    ok(J(await shown(page, '.rc .count')) === J(FEATURED.map(f => f[0])) && J(await shown(page, '.stat .count')) === J(SECONDARY.map(s => s[0])), 'final values shown immediately, without scrolling');
+    ok(await page.$eval('#markets .hb-t i', i => Math.abs(i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width - 0.523) < 0.01) && await page.$eval('.rc', e => getComputedStyle(e).opacity) === '1' && await page.$eval('.seg-f', e => getComputedStyle(e).opacity) === '1', 'cards, bars and ring are shown in full immediately');
     ok(st.errors.length === 0, 'no JavaScript errors ' + st.errors.join(' | '));
     await ctx.close();
   }
@@ -266,14 +250,14 @@ async function newPage(browser, viewport, extra) {
     ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, `${w}px: no horizontal scrolling`);
     const k = await cols('.kpis'), s = await cols('.stats'), o = await cols('.opps');
     ok(k === (w < 360 ? 1 : w <= 1000 ? 2 : 4) && s === (w <= 700 ? 2 : w <= 1000 ? 3 : 6) && o === (w <= 1000 ? 1 : 2), `${w}px: KPIs in ${k}, metrics in ${s}, opportunities in ${o} column(s)`);
-    const clipped = await page.$$eval('.kpi-v, .stat-v, .hbars li, .reel, .legend li', els => els.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim().slice(0, 20)));
+    const clipped = await page.$$eval('.kpi-v, .stat-v, .hbars li, .rc-meta, .legend li', els => els.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim().slice(0, 20)));
     ok(clipped.length === 0, `${w}px: no number or label is cut off ${clipped.join(', ')}`);
     const ratios = await page.$$eval('.photo', els => els.map(f => { const r = f.getBoundingClientRect(), i = f.querySelector('img'); return [f.className.split(' ')[1], +(r.width / r.height).toFixed(3), getComputedStyle(i).objectPosition, r.right <= innerWidth + 0.5]; }));
     ok(J(ratios) === J([['photo-founder', 0.8, '50% 38%', true], ['photo-range', 0.8, '60% 30%', true], ['photo-wall', 0.563, '50% 50%', true]]), `${w}px: photos keep the same framing (founder 4:5, range 4:5, lifestyle wall uncropped 9:16)`);
-    const stacked = await page.$eval('.reel', r => r.querySelector('.hb-t').getBoundingClientRect().top >= r.querySelector('.rk').getBoundingClientRect().bottom - 1);
-    ok(stacked === (w <= 700), `${w}px: Reel bars ${w <= 700 ? 'stacked under label + value' : 'inline between rank and value'}`);
+    const fl = await page.evaluate(() => { const ul = document.querySelector('.reel-cards'), c = [...ul.querySelectorAll('.reel-card')].map(a => a.getBoundingClientRect()); return { disp: getComputedStyle(ul).display, scrolls: ul.scrollWidth > ul.clientWidth + 1, w0: c[0].width / ul.clientWidth, sameRow: c.every(r => Math.abs(r.top - c[0].top) < 1), ratio: +(c[0].width / c[0].height).toFixed(3) }; });
+    ok(w <= 700 ? (fl.disp === 'flex' && fl.scrolls && fl.w0 > 0.6 && fl.w0 < 0.9 && fl.ratio === 0.563) : (fl.disp === 'grid' && !fl.scrolls && fl.sameRow && fl.ratio === 0.563), `${w}px: ${w <= 700 ? 'Reel cards in a swipeable row (next card peeks in)' : '3 Reel cards across'}, 9:16 covers`);
     if (w < 700) {
-      const small = await page.$$eval('.btn, #menuBtn, .contact-list a', els => els.filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent.trim()));
+      const small = await page.$$eval('.btn, #menuBtn, .contact-list a, #igMore', els => els.filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent.trim()));
       ok(small.length === 0, `${w}px: every button and contact link at least 44px high ${small.join(', ')}`);
       const h1 = await page.$eval('h1', e => parseFloat(getComputedStyle(e).fontSize));
       const p = await page.$eval('.hero .lede', e => parseFloat(getComputedStyle(e).fontSize));
