@@ -86,6 +86,8 @@ async function newPage(browser, viewport, extra) {
     ok(cards.every((c, i) => !c.pending && c.cover === `media-assets/reel-${FEATURED[i][1].split('/')[4]}.webp`), 'covers: Tony’s official covers on all three cards (341K → first, 215K → second, 176K → third screenshot)');
     ok(await page.$$eval('#featured .rc-cover img', els => els.every(i => +i.getAttribute('width') === 464 && +i.getAttribute('height') === 825)), 'covers are cropped to 9:16 (464 × 825, not upscaled)');
     ok(await page.$$eval('#featured a.reel-card', els => els.every(a => a.querySelector('.rc-views').innerText.includes('views') && /Watch on Instagram/.test(a.textContent))) && await page.$$eval('.reel, .reels, .hb-t', e => e.filter(x => x.closest('#featured')).length) === 0, 'cards show the view count; no performance bars left in this section');
+    const raw = await (await page.request.get(SITE + '/media')).text();
+    ok(J([...new Set(raw.match(/\b\d{3}K\b/g) || [])].sort()) === J(['176K', '215K', '341K']) && !/Top-Performing Content|>Reel [1-8]<|class="reels?[ "]|REEL_URLS|linkReels/.test(raw) && (raw.match(/\beight\b/gi) || []).length === 1, 'raw served HTML lists only the three featured Reels (no leftover eight-Reel markup; “eight” only in the 1.39M+ line)');
     ok(norm(await page.textContent('#igMore')) === 'View More on Instagram → @katcci_ (opens in a new tab)' && await page.getAttribute('#igMore', 'href') === IG, 'View More on Instagram → @katcci_ links to the profile');
     ok(norm(await page.textContent('#topLine')) === '1.39M+ combined lifetime views across eight top-performing Reels.' && REELS.reduce((a, b) => a + b) === 1395, 'keeps the verified “1.39M+ combined lifetime views across eight top-performing Reels.” (sum = 1,395K)');
 
