@@ -143,8 +143,9 @@ async function newPage(browser, viewport, extra) {
     ok(await page.$$eval('.donut', e => e.every(x => x.getAttribute('aria-hidden') === 'true')), 'chart graphics are decorative; every value is also written out as text');
     ok(await page.$$eval('img', els => els.every(i => i.alt.trim() || (i.getAttribute('alt') === '' && i.closest('.rc-cover')))) && await page.$$eval('a, button', els => els.every(e => e.textContent.trim() || e.getAttribute('aria-label'))), 'images have alt text (Reel covers are decorative: the card link names the Reel); links and buttons have names');
     const nav = await page.$$eval('header nav a', els => els.map(a => [a.innerText.trim(), a.getAttribute('aria-current')]));
-    ok(J(nav.map(n => n[0])) === J(['Home', 'Courses', 'About', 'Media & Partnerships', 'FAQ', 'Contact', '📅 Upcoming Classes']) && nav[3][1] === 'page', 'nav: … About, Media & Partnerships (current), FAQ …');
-    ok(norm(await page.$eval('#mobileMenu a[aria-current="page"]', a => a.textContent)) === 'Media & Partnerships', 'mobile menu: Media & Partnerships');
+    ok(J(nav.map(n => n[0])) === J(['Home', 'Courses', 'About', 'Brand Partnerships', 'FAQ', 'Contact', '📅 Upcoming Classes']) && nav[3][1] === 'page', 'nav: … About, Brand Partnerships (current), FAQ …');
+    ok(norm(await page.$eval('#mobileMenu a[aria-current="page"]', a => a.textContent)) === 'Brand Partnerships', 'mobile menu: Brand Partnerships');
+    ok(norm(await page.$eval('footer a[href="/media"]', a => a.textContent)) === 'Media Kit', 'footer: Media Kit');
     ok(st.forbidden.length === 0 && st.errors.length === 0, 'no Stripe / EmailJS / Formspree / Firestore-write requests; no JavaScript errors ' + st.errors.join(' | '));
     await ctx.close();
   }
@@ -244,19 +245,33 @@ async function newPage(browser, viewport, extra) {
     ok(J((src.match(/src="img\/reel-([\w-]+)\.jpg"/g) || []).map(m => m.match(/reel-([\w-]+)\.jpg/)[1])) === J(FEATURED.map(f => f[1].split('/')[4])) && !/class="rp"/.test(src.replace(/\.rp[^}]*}/g, '')), 'PDF uses the same three covers, in order, with no second play icon');
   }
 
-  console.log('Home page navigation');
-  for (const [w, label] of [[1366, 'Media & Partnerships'], [820, 'Media']]) {
-    const { ctx, page, st } = await newPage(browser, { width: w, height: 900 });
+  console.log('Home page: navigation, Brand Partnerships section, footer');
+  for (const [w, h] of [[1440, 900], [1024, 768], [820, 1000], [701, 900], [390, 844], [320, 640]]) {
+    const { ctx, page, st } = await newPage(browser, { width: w, height: h });
     await page.goto(SITE + '/', { waitUntil: 'load' });
-    const navText = await page.$$eval('header nav a', els => els.map(a => a.innerText.trim()));
-    ok(navText[navText.indexOf('About') + 1] === label, `${w}px home nav: About, ${label}, FAQ`);
-    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}px home: header fits (no horizontal scroll)`);
-    if (w > 1000) {
-      ok(norm(await page.$eval('#mobileMenu a[href="/media"]', a => a.textContent)) === 'Media & Partnerships' && norm(await page.$eval('footer a[href="/media"]', a => a.textContent)) === 'Media & Partnerships', 'home mobile menu + footer: Media & Partnerships');
-      await page.click('header nav a[href="/media"]');
-      await page.waitForURL(/\/media$/);
-      ok(/Media & Brand Partnerships/.test(await page.textContent('h1')), 'clicking it opens the Media & Brand Partnerships page');
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}px home: no horizontal scrolling`);
+    if (w > 700) {
+      const navText = await page.$$eval('header nav a', els => els.map(a => a.innerText.trim()));
+      const fit = await page.evaluate(() => { const nav = document.querySelector('header nav'), a = nav.querySelector('a[href="/media"]'); return a.getBoundingClientRect().height < 48 && nav.getBoundingClientRect().right <= document.querySelector('.nav-wrap').getBoundingClientRect().right; });
+      ok(navText[navText.indexOf('About') + 1] === 'Brand Partnerships' && navText[navText.indexOf('About') + 2] === 'FAQ' && fit, `${w}px home nav: About, Brand Partnerships, FAQ (one line, fits)`);
+    } else {
+      await page.click('.hamburger');
+      ok(await page.isVisible('#mobileMenu a[href="/media"]') && norm(await page.$eval('#mobileMenu a[href="/media"]', a => a.textContent)) === 'Brand Partnerships', `${w}px home mobile menu: Brand Partnerships`);
+      await page.click('.hamburger');
     }
+    // Brand Partnerships section: after FAQ, before the contact section and footer
+    const order = await page.$$eval('body > section, body > footer', els => els.map(e => e.id || e.tagName.toLowerCase()));
+    ok(order.indexOf('partnerships') === order.indexOf('faq') + 1 && order.indexOf('contact') === order.indexOf('partnerships') + 1, `${w}px: Let’s Work Together sits after FAQ, before Contact and the footer`);
+    const sec = await page.evaluate(() => { const s = document.getElementById('partnerships'); return { h2: s.querySelector('h2').textContent.trim(), ps: [...s.querySelectorAll('p')].map(p => p.textContent.replace(/\s+/g, ' ').trim()), btn: s.querySelector('#viewMediaKit').textContent.replace(/\s+/g, ' ').trim(), href: s.querySelector('#viewMediaKit').getAttribute('href'), mail: s.querySelector('.partners-mail a').getAttribute('href'), bh: s.querySelector('#viewMediaKit').getBoundingClientRect().height, bw: s.querySelector('#viewMediaKit').getBoundingClientRect().width / s.querySelector('.partners-inner').getBoundingClientRect().width, mh: s.querySelector('.partners-mail a').getBoundingClientRect().height }; });
+    if (w === 1440) {
+      ok(sec.h2 === 'Let’s Work Together' && J(sec.ps) === J(['KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships.', 'Explore audience insights, social media performance, featured content and partnership opportunities in the KAT CCI Media & Brand Partnerships Kit.', 'For media and partnership inquiries: nora@katcci.com']), 'home section: approved headline, copy and inquiry line');
+      ok(sec.btn === 'View Media Kit →' && sec.href === '/media' && sec.mail === MAILTO, 'home section: VIEW MEDIA KIT → /media; nora@katcci.com is a clickable mailto');
+      ok(norm(await page.$eval('footer a[href="/media"]', a => a.textContent)) === 'Media Kit' && J(await page.$$eval('a[href="/media"]', els => els.map(a => a.closest('nav') ? 'nav' : a.closest('#mobileMenu') ? 'menu' : a.closest('#partnerships') ? 'section' : a.closest('footer') ? 'footer' : 'other'))) === J(['nav', 'menu', 'section', 'footer']), 'home links to /media from the nav, mobile menu, the new section and the footer (Media Kit)');
+      await page.click('#viewMediaKit');
+      await page.waitForURL(/\/media$/);
+      ok(/Media & Brand Partnerships/.test(await page.textContent('h1')), 'VIEW MEDIA KIT opens the Media & Brand Partnerships page');
+    }
+    if (w < 700) ok(sec.bh >= 48 && sec.bw > 0.95 && sec.mh >= 44 && await page.$eval('footer a[href="/media"]', a => a.getBoundingClientRect().height >= 44), `${w}px: View Media Kit is full-width (${Math.round(sec.bh)}px tall); email and footer Media Kit links are at least 44px tall`);
     ok(st.errors.length === 0, `${w}px: no JavaScript errors ` + st.errors.join(' | '));
     await ctx.close();
   }

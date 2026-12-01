@@ -103,9 +103,6 @@
 
     nav a:hover { background: var(--gray-bg); color: var(--gold); }
 
-    /* Media & Partnerships label: shortened to "Media" where the desktop nav is tight */
-    .nav-short { display: none; }
-    @media (max-width: 900px) { .nav-long { display: none; } .nav-short { display: inline; } }
     @media (max-width: 760px) { nav a { padding: 8px 9px; } }
 
     .nav-cta {
@@ -1022,6 +1019,23 @@
     }
 
     /* ───────── FAQ / QUESTIONS ───────── */
+    .partners-cta {
+      background: radial-gradient(700px 320px at 50% 0%, rgba(176,106,117,.22), transparent 70%), var(--navy-900);
+      padding: 84px 24px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .partners-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+    .partners-cta .section-eyebrow { color: var(--gold-light); }
+    .partners-cta h2 { color: var(--white); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 18px; }
+    .partners-cta p { color: rgba(255,255,255,.78); font-size: 1.05rem; line-height: 1.7; margin: 0 auto 12px; max-width: 640px; }
+    .partners-btn { margin-top: 18px; text-decoration: none; min-height: 52px; justify-content: center; }
+    .partners-cta .partners-mail { margin-top: 22px; font-size: .95rem; color: rgba(255,255,255,.62); }
+    .partners-mail a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-light); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-kit { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 700px) {
+      .partners-cta { padding: 64px 20px; }
+      .partners-btn { width: 100%; }
+    }
     .faq-cta {
       background: var(--white);
       padding: 80px 24px;
@@ -2162,7 +2176,7 @@ header {
         <a href="#">Home</a>
         <a href="#features">Courses</a>
         <a href="#how">About</a>
-        <a href="/media"><span class="nav-long">Media &amp; Partnerships</span><span class="nav-short">Media</span></a>
+        <a href="/media">Brand Partnerships</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <a href="#upcoming" class="nav-cta" onclick="scrollToUpcoming(); return false;">📅 Upcoming Classes</a>
@@ -2192,7 +2206,7 @@ header {
       <a href="#">Home</a>
       <a href="#features">Courses</a>
       <a href="#how">About</a>
-      <a href="/media">Media &amp; Partnerships</a>
+      <a href="/media">Brand Partnerships</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a href="tel:3127999965">📞 Call (312) 799-9965</a>
@@ -2468,6 +2482,18 @@ header {
     </div>
   </section>
 
+  <!-- ═══════════════ BRAND PARTNERSHIPS (links to the public /media page only) ═══════════════ -->
+  <section class="partners-cta" id="partnerships" aria-labelledby="partnersTitle">
+    <div class="partners-inner">
+      <span class="section-eyebrow">Brand Partnerships</span>
+      <h2 id="partnersTitle">Let’s Work Together</h2>
+      <p>KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships.</p>
+      <p>Explore audience insights, social media performance, featured content and partnership opportunities in the KAT CCI Media &amp; Brand Partnerships Kit.</p>
+      <a href="/media" class="btn-gold partners-btn" id="viewMediaKit">View Media Kit <span aria-hidden="true">→</span></a>
+      <p class="partners-mail">For media and partnership inquiries: <a href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">nora@katcci.com</a></p>
+    </div>
+  </section>
+
   <!-- ═══════════════ CONTACT CTA ═══════════════ -->
   <section class="faq-cta" id="contact">
     <div class="faq-inner">
@@ -2508,7 +2534,7 @@ header {
     </div>
     <div style="border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:16px 20px 90px;">
       <p style="color:rgba(255,255,255,.4);font-size:0.8rem;margin:0 0 6px;">© 2026 KAT CCI. All rights reserved.</p>
-      <p style="font-size:0.8rem;margin:0;"><a href="/media" style="color:rgba(255,255,255,.55);text-decoration:underline;">Media &amp; Partnerships</a> &nbsp;·&nbsp; <a href="/terms" style="color:rgba(255,255,255,.55);text-decoration:underline;">Terms &amp; Conditions</a></p>
+      <p style="font-size:0.8rem;margin:0;"><a href="/media" class="footer-kit" style="color:rgba(255,255,255,.55);text-decoration:underline;">Media Kit</a> &nbsp;·&nbsp; <a href="/terms" style="color:rgba(255,255,255,.55);text-decoration:underline;">Terms &amp; Conditions</a></p>
     </div>
   </footer>
 
