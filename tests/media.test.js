@@ -1,7 +1,7 @@
-// /media — Media & Brand Partnerships page: metadata, copy, contact (nora@katcci.com only), no invented
-// statistics / partners / media, hidden sections, navigation, mobile layout, accessibility, and no contact
-// with Stripe / Firestore writes / EmailJS / Formspree. Google and EmailJS are stubbed (google-stub.js).
-// Sample metrics / media / partners are rendered only inside the test browser (window.KAT_MEDIA).
+// /media — KAT CCI Social Media Performance dashboard (Media & Brand Partnerships): exact supplied figures only,
+// scroll-triggered count-up / bar / ring animation that runs once, prefers-reduced-motion, contact
+// (nora@katcci.com only), navigation, mobile layout, accessibility, and no contact with Stripe /
+// Firestore writes / EmailJS / Formspree. Google is stubbed (google-stub.js).
 const { chromium } = require('playwright-core');
 const fs = require('fs');
 const path = require('path');
@@ -16,8 +16,8 @@ let fails = 0;
 const ok = (c, l) => { console.log((c ? '  ✔ ' : '  ✘ ') + l); if (!c) fails++; };
 const norm = s => (s || '').replace(/\s+/g, ' ').trim();
 
-async function newPage(browser, viewport) {
-  const ctx = await browser.newContext(viewport ? { viewport, isMobile: viewport.width < 700, hasTouch: viewport.width < 700 } : {});
+async function newPage(browser, viewport, extra) {
+  const ctx = await browser.newContext(Object.assign(viewport ? { viewport, isMobile: viewport.width < 700, hasTouch: viewport.width < 700 } : {}, extra || {}));
   await stubGoogle(ctx);
   const st = { errors: [], forbidden: [], assets: [] };
   await ctx.route(/^https:\/\/([a-z0-9-]+\.)*(stripe\.com|emailjs\.com|formspree\.io)\/|Firestore\/Write/, r => { st.forbidden.push(r.request().url()); r.abort(); });
@@ -34,64 +34,151 @@ async function newPage(browser, viewport) {
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 
-  console.log('Metadata, structure & copy (' + SITE + '/media)');
+  // ── the figures exactly as supplied (Instagram Professional Dashboard, Oct 31–Nov 29, 2026, + Reel view counts) ──
+  const KPIS = [['28,201', 'Instagram Followers'], ['467,666', 'Views in the Last 30 Days'], ['203,506', 'Monthly Viewers'], ['35,600+', 'Monthly Content Interactions']];
+  const SECONDARY = [['428,000', 'Monthly Reel Views'], ['39,000', 'Monthly Story Views'], ['13,000', 'Monthly Profile Visits'], ['517', 'Monthly Bio Link Taps'], ['1,717', 'Net New Monthly Followers'], ['6.5%', 'Monthly Follower Growth']];
+  const REELS = [341, 215, 176, 166, 145, 142, 110, 100];
+  const AGE = [['18–24', '3.6%'], ['25–34', '17.7%'], ['35–44', '33.6%'], ['45–54', '29.1%'], ['55–64', '12.5%'], ['65+', '3.5%']];
+  const MARKETS = [['United States', '52.3%'], ['Brazil', '14.1%'], ['Argentina', '2.3%'], ['France', '2.1%'], ['Mexico', '2.1%']];
+  const LANGS = [['English', '57%'], ['Spanish', '15.4%'], ['Portuguese', '14.6%'], ['French', '2.8%'], ['Arabic', '1.9%']];
+  const OPPS = ['Sponsored Lifestyle Content', 'Instagram Reel & Story Campaigns', 'Brand Ambassadorships', 'Apparel & Lifestyle Collaborations', 'User-Generated Content (UGC)', 'Event Appearances & Coverage', 'Long-Term Creative Partnerships', 'Custom Brand Campaigns'];
+  const ATTRIB = 'Analytics sourced from Instagram Professional Dashboard and individual Reel view counts. Updated November 2026. Monthly reporting period: October 31–November 29, 2026.';
+  const J = x => JSON.stringify(x);
+  const finals = (page, sel) => page.$$eval(sel, els => els.map(e => e.querySelector('.sr-only').textContent));
+  const shown = (page, sel) => page.$$eval(sel, els => els.map(e => e.textContent));
+  const scrollTo = (page, sel) => page.evaluate(s => document.querySelector(s).scrollIntoView({ behavior: 'instant', block: 'center' }), sel);
+
+  console.log('Content: exact supplied figures (' + SITE + '/media)');
   {
-    const { ctx, page, st } = await newPage(browser, { width: 1366, height: 900 });
+    const { ctx, page, st } = await newPage(browser, { width: 1366, height: 900 }, { reducedMotion: 'reduce' });
     const res = await page.goto(SITE + '/media', { waitUntil: 'load' });
-    await page.waitForTimeout(600);
     ok(res.status() === 200, '/media serves the page (200)');
     ok(await page.title() === 'KAT CCI Media & Brand Partnerships | Firearms Training & Education', 'title: KAT CCI Media & Brand Partnerships | Firearms Training & Education');
-    ok(await page.getAttribute('meta[name="description"]', 'content') === 'Partner with KAT CCI for firearms education, training content, product demonstrations, events and brand collaborations.', 'meta description matches');
+    ok(await page.getAttribute('meta[name="description"]', 'content') === 'Partner with KAT CCI for firearms education, training content, product demonstrations, events and brand collaborations.', 'meta description unchanged');
     ok(await page.getAttribute('link[rel="canonical"]', 'href') === 'https://www.katcci.com/media' && await page.getAttribute('meta[property="og:image"]', 'content') === 'https://www.katcci.com/kat-cci-logo.png', 'canonical + share preview (logo only)');
-    ok(norm(await page.textContent('.hero .label')) === 'KAT CCI — Media & Brand Partnerships', 'brand presentation: KAT CCI — Media & Brand Partnerships');
-    ok(norm(await page.textContent('h1')).replace(/\u00a0/g, ' ') === 'Partner With KAT CCI', 'hero heading: Partner With KAT CCI');
-    ok(norm(await page.textContent('.pillars')) === 'Firearms Education. Training. Safety. Community.', 'pillars: Firearms Education. Training. Safety. Community.');
-    ok(norm(await page.textContent('.lede')) === 'KAT CCI works with brands and organizations that value responsible firearm education, quality products, professional training and authentic community engagement.', 'hero supporting copy matches');
-    ok(norm(await page.textContent('#heroInquiry')) === 'Partnership Inquiries' && await page.getAttribute('#heroInquiry', 'href') === MAILTO, 'PARTNERSHIP INQUIRIES → email nora@katcci.com (subject “KAT CCI Media & Partnership Inquiry”)');
-    ok(norm(await page.textContent('#heroView')) === 'View KAT CCI' && await page.getAttribute('#heroView', 'href') === '#about', 'VIEW KAT CCI → About KAT');
-
+    ok(norm(await page.textContent('h1')).replace(/ /g, ' ') === 'KAT CCI | Social Media Performance', 'hero: KAT CCI | Social Media Performance');
+    ok(norm(await page.textContent('.hero .sub')) === 'Digital Reach & Audience Growth', 'hero subheading: Digital Reach & Audience Growth');
+    ok(norm(await page.textContent('.hero .lede')) === 'KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content with a growing domestic and international digital audience.', 'hero supporting copy matches');
     const h2 = await page.$$eval('main h2', els => els.filter(e => e.offsetParent).map(e => e.textContent.trim()));
-    ok(JSON.stringify(h2) === JSON.stringify(['About KAT', 'Audience & Reach', 'Why Partner With KAT CCI', 'Partnership Opportunities', 'Content & Media Capabilities', 'Brands We Want to Work With', 'Featured Media', 'Media Kit', 'Let’s Work Together']),
-       'visible sections: ' + h2.join(' · '));
-    ok(await page.$$eval('#why .card h3', e => e.map(x => x.textContent).join('|')) === 'Authentic Instructor Credibility|Direct Community Connection|Education-First Content|Beginner & New-Shooter Reach|Real-World Training Environment', 'Why Partner: 5 themes');
-    ok(await page.$$eval('#opportunities .card h3', e => e.length) === 8 && /not standing offers/.test(await page.textContent('#opportunities .fine')), 'Partnership Opportunities: 8 cards + “possibilities, not standing offers” note');
-    ok(await page.$$eval('#capabilities li', e => e.length) === 11 && await page.$$eval('#brands .chips li', e => e.length) === 12, 'Capabilities: 11 content types; Brand fit: 12 categories');
+    ok(J(h2) === J(['Headline Metrics', 'Top-Performing Content', 'Audience Demographics', 'Global Audience', 'Audience Languages', 'Digital Presence', 'Partnership Opportunities', 'Let’s Work Together']), 'sections in order: ' + h2.join(' · '));
 
-    // nothing invented
-    ok(await page.isHidden('#partners') && await page.$$eval('#partnersList li', e => e.length) === 0, 'Partnerships & Features hidden (no partners listed)');
-    ok(await page.isHidden('#metrics') && await page.$$eval('#metrics .metric', e => e.length) === 0, 'no audience statistics shown (none verified yet)');
-    const bodyText = norm(await page.textContent('main'));
-    ok(!/\d[\d,.]*\s*(k|m)\b|\d+\s*\+|%|followers?\s*\d|\d+\s*(followers|views|students trained|graduates|years)/i.test(bodyText), 'no invented numbers (followers, %, “K”, students trained, years)');
-    ok(norm(await page.textContent('#featuredNote')) === 'Selected media, training content and partnership examples will be added here.' && await page.$$eval('#mediaGrid > *', e => e.length) === 0, 'Featured Media: one tasteful note, no placeholder gallery');
-    ok(await page.$$eval('img', els => els.every(i => /kat-cci-logo\.png$/.test(i.src))), 'only the KAT CCI logo is used (no stock or third-party images/logos)');
-    ok(await page.$$eval('main video, main iframe, video[autoplay]', e => e.length) === 0, 'no videos / embeds / autoplay');
+    ok(J(await page.$$eval('.kpi', els => els.map(e => [e.querySelector('.kpi-v .sr-only').textContent, e.querySelector('.kpi-l').textContent]))) === J(KPIS), 'four headline KPIs: 28,201 · 467,666 · 203,506 · 35,600+ with their labels');
+    ok(J(await page.$$eval('.stat', els => els.map(e => [e.querySelector('.stat-v .sr-only').textContent, e.querySelector('.stat-l').textContent]))) === J(SECONDARY), 'six secondary metrics: 428,000 · 39,000 · 13,000 · 517 · 1,717 · 6.5%');
+    ok(J(await page.$$eval('.stat', els => els.map(e => !!e.querySelector('.trend')))) === J([false, false, false, false, false, true]), 'upward trend indicator only beside follower growth');
 
-    // contact
+    ok(norm(await page.textContent('#topLine')) === '1.39M+ combined lifetime views across eight top-performing Reels.' && REELS.reduce((a, b) => a + b) === 1395, 'Top-Performing Content: “1.39M+ combined lifetime views across eight top-performing Reels.” (sum = 1,395K)');
+    const reels = await page.$$eval('.reel', els => els.map(e => ({ rk: e.querySelector('.rk').textContent, v: e.querySelector('.rv .sr-only').textContent + e.querySelector('.rv').lastChild.textContent, top: e.classList.contains('top'), w: e.querySelector('.hb-t i').getBoundingClientRect().width, tw: e.querySelector('.hb-t').getBoundingClientRect().width })));
+    ok(J(reels.map(r => r.v)) === J(REELS.map(v => v + 'K views')) && J(reels.map(r => r.rk)) === J(REELS.map((_, i) => 'Reel ' + (i + 1))), 'eight Reels: 341K … 100K views, labelled by rank only (no invented titles or images)');
+    ok(reels.every((r, i) => Math.abs(r.w / r.tw - REELS[i] / 341) < 0.01), 'Reel bar lengths are proportional to their view counts');
+    ok(J(reels.map(r => r.top)) === J([true, false, false, false, false, false, false, false]), 'the 341K Reel is visually emphasised');
+
+    const bars = sel => page.$$eval(sel + ' .hbars li', els => els.map(li => [li.querySelector('.hb-l').textContent, li.querySelector('.hb-v .sr-only').textContent, li.querySelector('.hb-t i').style.getPropertyValue('--w'), li.classList.contains('focus')]));
+    const check = (rows, exp) => J(rows.map(r => [r[0], r[1]])) === J(exp) && rows.every(r => r[2] === r[1]);
+    const age = await bars('#age'), markets = await bars('#markets'), langs = await bars('#languages');
+    ok(J(await page.$$eval('#gender .legend li', els => els.map(li => li.querySelector('.lg-l').textContent + ' ' + li.querySelector('.lg-v .sr-only').textContent))) === J(['Male 96.4%', 'Female 3.6%']) && await page.$eval('.donut-c', e => e.querySelector('b').textContent + ' ' + e.querySelector('span').textContent) === '96.4% Male', 'Gender ring with Male 96.4% / Female 3.6% shown beside it');
+    const dash = await page.$$eval('.donut .seg', els => els.map(e => parseFloat(getComputedStyle(e).strokeDasharray)));
+    ok(Math.abs((dash[0] + 2) / 314.16 - 0.964) < 0.002 && Math.abs((dash[1] + 2) / 314.16 - 0.036) < 0.002, 'ring segments drawn at 96.4% and 3.6%');
+    ok(check(age, AGE) && J(age.filter(r => r[3]).map(r => r[0])) === J(['35–44', '45–54']), 'Age Distribution: six bands, bars at true percentages, 35–54 highlighted');
+    ok(norm(await page.textContent('#age .callout')) === '62.7% of the audience is between the ages of 35 and 54.', 'callout: 62.7% of the audience is between the ages of 35 and 54.');
+    ok(check(markets, MARKETS) && J(markets.filter(r => r[3]).map(r => r[0])) === J(['United States']), 'Global Audience: five markets; United States dominant');
+    ok(check(langs, LANGS) && J(langs.filter(r => r[3]).map(r => r[0])) === J(['English']), 'Audience Languages: five languages, same visual language');
+    ok(await page.$$eval('main svg path, main svg circle', e => e.length) > 0 && await page.$$eval('svg[class*="map"], .map', e => e.length) === 0, 'percentage bars, no decorative world map');
+
+    ok(norm(await page.textContent('#presence .editorial')) === 'KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content. With a growing international audience and consistent short-form content performance, KAT CCI offers a distinctive voice across education, outdoor lifestyle and personal empowerment.', 'Digital Presence copy matches');
+    ok(J(await page.$$eval('.opp .opp-t', e => e.map(x => x.textContent))) === J(OPPS), 'Partnership Opportunities: the 8 supplied offerings, in order');
+    ok(norm(await page.textContent('#attribution')) === ATTRIB, 'analytics attribution at the bottom');
+
+    // every number on the page is one of the supplied figures (no invented statistics or time series)
+    const nums = await page.evaluate(() => {
+      const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.count') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      const parts = []; while (w.nextNode()) parts.push(w.currentNode.nodeValue);
+      return [...new Set((parts.join(' ').match(/\d[\d,.]*/g) || []).map(x => x.replace(/[.,]$/, '')))].sort();
+    });
+    const allowed = ['28,201', '467,666', '203,506', '35,600', '30', '428,000', '39,000', '13,000', '517', '1,717', '6.5', '1.39', '341', '215', '176', '166', '145', '142', '110', '100', '1', '2', '3', '4', '5', '6', '7', '8',
+      '96.4', '3.6', '18', '24', '17.7', '25', '34', '33.6', '35', '44', '29.1', '45', '54', '12.5', '55', '64', '3.5', '65', '62.7', '52.3', '14.1', '2.3', '2.1', '57', '15.4', '14.6', '2.8', '1.9', '2026', '31', '29', '01', '02', '03', '04', '05', '06', '07', '08'];
+    const extra = nums.filter(n => !allowed.includes(n));
+    ok(extra.length === 0, 'every number shown is one of the supplied figures ' + extra.join(', '));
+    ok(await page.$$eval('main canvas, main video, main iframe', e => e.length) === 0 && J(await page.$$eval('script[src]', e => e.map(x => new URL(x.src).hostname))) === J(['www.googletagmanager.com']), 'no charting library, canvas, video or embeds (plain HTML/CSS/SVG + a small script)');
+    ok(await page.$$eval('img', els => els.every(i => /kat-cci-logo\.png$/.test(i.src))), 'only the KAT CCI logo is used (no stock images or third-party logos)');
+
+    // CTA + contact
+    ok(norm(await page.textContent('#contact')).includes('KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships. Customized collaboration packages and professional rates are available upon request.'), 'Let’s Work Together copy matches');
+    ok(norm(await page.textContent('#contactDiscuss')) === 'Discuss a Partnership' && norm(await page.textContent('#contactEmail')) === 'Email Nora' && await page.getAttribute('#contactDiscuss', 'href') === MAILTO && await page.getAttribute('#contactEmail', 'href') === MAILTO, 'buttons: DISCUSS A PARTNERSHIP + EMAIL NORA → nora@katcci.com');
+    ok(norm(await page.textContent('#contact .ce')) === 'nora@katcci.com' && J(await page.$$eval('.contact-meta > span', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()))) === J(['Website: www.katcci.com', 'Instagram: @katcci_ (opens in a new tab)']) && await page.getAttribute('.contact-meta a[href="/"]', 'href') === '/', 'shows nora@katcci.com · Website www.katcci.com · Instagram @katcci_');
     const mails = await page.$$eval('a[href^="mailto:"]', els => els.map(a => a.getAttribute('href')));
-    ok(mails.length >= 5 && mails.every(m => m === MAILTO), `all ${mails.length} email links go to nora@katcci.com with the inquiry subject`);
+    ok(mails.length >= 4 && mails.every(m => m === MAILTO), `all ${mails.length} email links go to nora@katcci.com with subject “KAT CCI Media & Partnership Inquiry”`);
     const emails = [...new Set((await page.content()).match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])];
-    ok(JSON.stringify(emails) === JSON.stringify(['nora@katcci.com']), 'no other email address anywhere on the page');
-    ok(norm(await page.textContent('#kitBtn')) === 'Request Media Kit' && await page.getAttribute('#kitBtn', 'href') === MAILTO, 'REQUEST MEDIA KIT → email (no PDF)');
-    ok(norm(await page.textContent('#contactEmail')) === 'Email KAT CCI' && norm(await page.textContent('#contactIg')) === 'Visit Instagram (opens in a new tab)' && await page.getAttribute('#contactIg', 'href') === IG, 'Let’s Work Together: EMAIL KAT CCI + VISIT INSTAGRAM');
-    ok(norm(await page.textContent('.contact-card .cl')) === 'Media & Partnerships' && norm(await page.textContent('.contact-card .ce')) === 'nora@katcci.com', 'contact card shows Media & Partnerships — nora@katcci.com');
-    ok(!/reserve your spot/i.test(bodyText) && await page.$$eval('main a[href*="#upcoming"]', e => e.length) === 1, 'booking is not the primary action (one small “See upcoming classes” link only)');
-
+    ok(J(emails) === J(['nora@katcci.com']), 'no other email address anywhere on the page');
+    ok(!/reserve your spot|book now/i.test(await page.textContent('main')), 'booking is not a call-to-action on this page');
     const ext = await page.$$eval('a[href^="http"]', els => [...new Set(els.map(a => a.href))].sort());
-    ok(JSON.stringify(ext) === JSON.stringify(['https://maps.google.com/?q=4604+W+137th+Street+Unit+D+Crestwood+IL+60445', IG, 'https://www.snapchat.com/add/katcci_1']), 'external links: only the approved Instagram, Snapchat and map links');
+    ok(J(ext) === J(['https://maps.google.com/?q=4604+W+137th+Street+Unit+D+Crestwood+IL+60445', IG, 'https://www.snapchat.com/add/katcci_1']), 'external links: only the approved Instagram, Snapchat and map links');
     ok(await page.$$eval('a[target="_blank"]', els => els.every(a => /noopener/.test(a.rel))), 'every new-tab link has rel="noopener"');
     const src = (await page.content()).replace(/<!--[\s\S]*?-->/g, '');
     ok(!/stripe|firestore|firebase|emailjs|formspree|booking\.js|registration\.js|promos\.js|session_id|conversion/i.test(src), 'no Stripe / Firestore / EmailJS / booking / conversion code');
 
-    // accessibility basics
+    // accessibility
     ok(await page.$$eval('h1', e => e.length) === 1, 'one h1');
-    ok(await page.$$eval('img', els => els.every(i => i.alt.trim())), 'every image has alt text');
-    ok(await page.$$eval('a, button', els => els.every(e => e.textContent.trim() || e.getAttribute('aria-label'))), 'every link / button has an accessible name');
-
-    // navigation on this page
-    const nav = await page.$$eval('header nav a', els => els.map(a => [a.innerText.trim(), a.getAttribute('href'), a.getAttribute('aria-current')]));
-    ok(JSON.stringify(nav.map(n => n[0])) === JSON.stringify(['Home', 'Courses', 'About', 'Media & Partnerships', 'FAQ', 'Contact', '📅 Upcoming Classes']) && nav[3][2] === 'page', 'nav: … About, Media & Partnerships (current), FAQ …');
+    ok(await page.$$eval('.count', els => els.every(n => n.getAttribute('aria-hidden') === 'true' && n.nextElementSibling && n.nextElementSibling.classList.contains('sr-only') && n.nextElementSibling.textContent === n.textContent)), 'every animated number is hidden from screen readers, which read the final value instead');
+    ok(await page.$$eval('.donut', e => e.every(x => x.getAttribute('aria-hidden') === 'true')), 'chart graphics are decorative; every value is also written out as text');
+    ok(await page.$$eval('img', els => els.every(i => i.alt.trim())) && await page.$$eval('a, button', els => els.every(e => e.textContent.trim() || e.getAttribute('aria-label'))), 'images have alt text; links and buttons have names');
+    const nav = await page.$$eval('header nav a', els => els.map(a => [a.innerText.trim(), a.getAttribute('aria-current')]));
+    ok(J(nav.map(n => n[0])) === J(['Home', 'Courses', 'About', 'Media & Partnerships', 'FAQ', 'Contact', '📅 Upcoming Classes']) && nav[3][1] === 'page', 'nav: … About, Media & Partnerships (current), FAQ …');
     ok(norm(await page.$eval('#mobileMenu a[aria-current="page"]', a => a.textContent)) === 'Media & Partnerships', 'mobile menu: Media & Partnerships');
     ok(st.forbidden.length === 0 && st.errors.length === 0, 'no Stripe / EmailJS / Formspree / Firestore-write requests; no JavaScript errors ' + st.errors.join(' | '));
+    await ctx.close();
+  }
+
+  console.log('Scroll animation (motion allowed)');
+  {
+    const { ctx, page, st } = await newPage(browser, { width: 1366, height: 900 });
+    await page.goto(SITE + '/media', { waitUntil: 'load' });
+    await page.waitForTimeout(150);
+    ok(await page.evaluate(() => document.documentElement.classList.contains('anim')), 'animation enabled (html.anim)');
+    ok(J(await shown(page, '.reel .count')) === J(REELS.map(() => '0K')) && await page.$eval('.reel .hb-t i', i => i.getBoundingClientRect().width) === 0 && !(await page.$eval('#top-content [data-anim]', e => e.classList.contains('in'))), 'below the fold: Reel counters wait at 0 and bars at zero width');
+    await page.waitForTimeout(1900);
+    ok(J(await shown(page, '.kpi .count')) === J(KPIS.map(k => k[0])), 'headline KPIs (in view on load) counted up to 28,201 · 467,666 · 203,506 · 35,600+');
+
+    await scrollTo(page, '#secondary');
+    await page.waitForTimeout(450);
+    const mid = await shown(page, '.stat .count');
+    const midN = parseFloat(mid[0].replace(/,/g, ''));
+    ok(/^\d{1,3}(,\d{3})*$/.test(mid[0]) && midN > 0 && midN < 428000 && /^\d\.\d%$/.test(mid[5]), `mid-animation values are comma-formatted (${mid[0]}) and growth counts with one decimal (${mid[5]})`);
+    await page.waitForTimeout(1600);
+    ok(J(await shown(page, '.stat .count')) === J(SECONDARY.map(s => s[0])), 'secondary metrics finish exactly on 428,000 · 39,000 · 13,000 · 517 · 1,717 · 6.5%');
+
+    await scrollTo(page, '.reels');
+    await page.waitForTimeout(500);
+    const w1 = await page.$eval('.reel .hb-t i', i => i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width);
+    ok(w1 > 0.05 && w1 < 0.995, `Reel bars grow from zero (${Math.round(w1 * 100)}% of the way at 0.5 s)`);
+    await page.waitForTimeout(1800);
+    const rv = await shown(page, '.reel .count');
+    const rw = await page.$$eval('.reel .hb-t i', els => els.map(i => i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width));
+    ok(J(rv) === J(REELS.map(v => v + 'K')) && rw.every((w, i) => Math.abs(w - REELS[i] / 341) < 0.01), 'Reel counters and bars land on 341K … 100K');
+
+    await scrollTo(page, '#gender');
+    await page.waitForTimeout(2200);
+    ok(await page.$eval('.seg-m', e => parseFloat(getComputedStyle(e).strokeDasharray)) > 300 && await page.$eval('.seg-f', e => getComputedStyle(e).opacity) === '1', 'gender ring draws in once visible');
+    for (const sel of ['#age', '#markets', '#languages']) { await scrollTo(page, sel); await page.waitForTimeout(150); }
+    await page.waitForTimeout(1900);
+    ok(J(await shown(page, '#markets .count')) === J(MARKETS.map(m => m[1])) && J(await shown(page, '#languages .count')) === J(LANGS.map(m => m[1])) && J(await shown(page, '#age .count')) === J(AGE.map(m => m[1])), 'percentage counters land on the exact values');
+
+    // once only: leave and come back — nothing resets or replays
+    await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+    await scrollTo(page, '.reels'); await page.waitForTimeout(120);
+    ok(J(await shown(page, '.reel .count')) === J(REELS.map(v => v + 'K')) && J(await shown(page, '.kpi .count')) === J(KPIS.map(k => k[0])), 'animations run once: scrolling back shows the final values (no replay)');
+    ok(await page.$$eval('[data-anim]', els => els.every(e => e.classList.contains('in'))), 'every animated block has finished');
+    ok(st.errors.length === 0, 'no JavaScript errors ' + st.errors.join(' | '));
+    await ctx.close();
+  }
+
+  console.log('prefers-reduced-motion');
+  {
+    const { ctx, page, st } = await newPage(browser, { width: 390, height: 844 }, { reducedMotion: 'reduce' });
+    await page.goto(SITE + '/media', { waitUntil: 'load' });
+    ok(!(await page.evaluate(() => document.documentElement.classList.contains('anim'))), 'no animation class when reduced motion is requested');
+    ok(J(await shown(page, '.reel .count')) === J(REELS.map(v => v + 'K')) && J(await shown(page, '.stat .count')) === J(SECONDARY.map(s => s[0])), 'final values shown immediately, without scrolling');
+    ok(await page.$eval('.reel .hb-t i', i => Math.abs(i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width - 1) < 0.01) && await page.$eval('.seg-f', e => getComputedStyle(e).opacity) === '1', 'bars and ring are drawn in full immediately');
+    ok(st.errors.length === 0, 'no JavaScript errors ' + st.errors.join(' | '));
     await ctx.close();
   }
 
@@ -106,75 +193,41 @@ async function newPage(browser, viewport) {
       ok(norm(await page.$eval('#mobileMenu a[href="/media"]', a => a.textContent)) === 'Media & Partnerships' && norm(await page.$eval('footer a[href="/media"]', a => a.textContent)) === 'Media & Partnerships', 'home mobile menu + footer: Media & Partnerships');
       await page.click('header nav a[href="/media"]');
       await page.waitForURL(/\/media$/);
-      ok(/Partner With KAT\sCCI/.test(await page.textContent('h1')), 'clicking it opens the Media & Partnerships page');
+      ok(/Social Media Performance/.test(await page.textContent('h1')), 'clicking it opens the Social Media Performance page');
     }
     ok(st.errors.length === 0, `${w}px: no JavaScript errors ` + st.errors.join(' | '));
     await ctx.close();
   }
 
-  console.log('Mobile-first layout');
+  console.log('Responsive layout');
   for (const [w, h] of [[320, 640], [360, 740], [390, 844], [414, 896], [701, 900], [768, 1024], [1024, 768], [1440, 900]]) {
-    const { ctx, page, st } = await newPage(browser, { width: w, height: h });
+    const { ctx, page, st } = await newPage(browser, { width: w, height: h }, { reducedMotion: 'reduce' });
     await page.goto(SITE + '/media', { waitUntil: 'load' });
-    await page.waitForTimeout(300);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    const cols = await page.evaluate(() => getComputedStyle(document.querySelector('#opportunities .cards')).gridTemplateColumns.split(' ').length);
-    const expect = w <= 700 ? 1 : w <= 1000 ? 2 : 4;
-    ok(overflow <= 0, `${w}px: no horizontal scrolling`);
-    ok(cols === expect, `${w}px: opportunity cards in ${cols} column(s)`);
+    await page.waitForTimeout(200);
+    const cols = sel => page.evaluate(s => getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length, sel);
+    ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, `${w}px: no horizontal scrolling`);
+    const k = await cols('.kpis'), s = await cols('.stats'), o = await cols('.opps');
+    ok(k === (w < 360 ? 1 : w <= 1000 ? 2 : 4) && s === (w <= 700 ? 2 : w <= 1000 ? 3 : 6) && o === (w <= 700 ? 1 : w <= 1000 ? 2 : 4), `${w}px: KPIs in ${k}, metrics in ${s}, opportunities in ${o} column(s)`);
+    const clipped = await page.$$eval('.kpi-v, .stat-v, .hbars li, .reel, .legend li', els => els.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim().slice(0, 20)));
+    ok(clipped.length === 0, `${w}px: no number or label is cut off ${clipped.join(', ')}`);
+    const stacked = await page.$eval('.reel', r => r.querySelector('.hb-t').getBoundingClientRect().top >= r.querySelector('.rk').getBoundingClientRect().bottom - 1);
+    ok(stacked === (w <= 700), `${w}px: Reel bars ${w <= 700 ? 'stacked under label + value' : 'inline between rank and value'}`);
     if (w < 700) {
-      const small = await page.$$eval('.btn, #menuBtn, .contact-card .ce', els => els.filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent.trim()));
-      ok(small.length === 0, `${w}px: every button at least 44px high ${small.join(', ')}`);
+      const small = await page.$$eval('.btn, #menuBtn, #contact .ce, .contact-meta a', els => els.filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent.trim()));
+      ok(small.length === 0, `${w}px: every button and contact link at least 44px high ${small.join(', ')}`);
       const h1 = await page.$eval('h1', e => parseFloat(getComputedStyle(e).fontSize));
-      const p = await page.$eval('.about-copy p:not(.first)', e => parseFloat(getComputedStyle(e).fontSize));
+      const p = await page.$eval('.hero .lede', e => parseFloat(getComputedStyle(e).fontSize));
       ok(h1 >= 36 && p >= 16, `${w}px: large heading (${h1}px) and readable body text (${p}px)`);
       ok(!(await page.evaluate(() => document.getElementById('quick').classList.contains('show'))), `${w}px: quick-contact bar hidden on the hero`);
-      await page.evaluate(() => document.getElementById('why').scrollIntoView({ behavior: 'instant' }));
-      await page.waitForTimeout(500);
+      await scrollTo(page, '#demographics'); await page.waitForTimeout(400);
       const q = await page.$eval('#quick a', a => ({ show: a.parentElement.classList.contains('show'), href: a.getAttribute('href'), h: a.getBoundingClientRect().height, text: a.textContent.trim() }));
-      ok(q.show && q.href === MAILTO && q.h >= 44 && q.text === 'Partnership Inquiries', `${w}px: after the hero, a “Partnership Inquiries” bar gives quick access to the contact`);
-      await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant' }));
-      await page.waitForTimeout(500);
+      ok(q.show && q.href === MAILTO && q.h >= 44 && q.text === 'Discuss a Partnership', `${w}px: after the hero, a “Discuss a Partnership” bar gives quick access to Nora`);
+      await scrollTo(page, '#contact'); await page.waitForTimeout(400);
       ok(!(await page.evaluate(() => document.getElementById('quick').classList.contains('show'))), `${w}px: bar steps aside at the contact section`);
       await page.click('#menuBtn');
       ok(await page.isVisible('#mobileMenu a[href="/media"]') && await page.getAttribute('#menuBtn', 'aria-expanded') === 'true', `${w}px: hamburger opens the menu`);
     }
     ok(st.errors.length === 0, `${w}px: no JavaScript errors ` + st.errors.join(' | '));
-    await ctx.close();
-  }
-
-  console.log('Adding verified content later (sample data, test browser only)');
-  {
-    const { ctx, page, st } = await newPage(browser, { width: 390, height: 844 });
-    await page.goto(SITE + '/media', { waitUntil: 'load' });
-    await page.evaluate(() => window.KAT_MEDIA.renderMetrics([
-      { value: '1,234', label: 'Test metric', source: 'Test source', asOf: 'Test date' },
-      { value: '50K', label: 'Unsourced metric' }
-    ]));
-    const m = await page.$$eval('#metrics .metric', e => e.map(x => x.innerText.replace(/\s+/g, ' ')));
-    ok(await page.isVisible('#metrics') && m.length === 1 && /Test source · Test date/.test(m[0]), 'metrics: only complete entries (value, label, source, date) are shown, with source and date');
-    await page.evaluate(() => window.KAT_MEDIA.renderPartners([{ name: 'Test Partner', type: 'Test type', url: 'javascript:alert(1)' }]));
-    ok(await page.isVisible('#partners') && await page.$$eval('#partnersList a', e => e.length) === 0, 'partners: section appears only once an entry exists; unsafe links dropped');
-    await page.evaluate(() => window.KAT_MEDIA.renderPartners([]));
-    ok(await page.isHidden('#partners'), 'partners: hidden again when the list is empty');
-    await page.evaluate(() => window.KAT_MEDIA.renderMedia([
-      { type: 'link', href: 'https://www.instagram.com/reel/TESTONLY/', thumb: 'media-assets/t1.jpg', alt: 'Test reel thumbnail', title: 'Test reel' },
-      { type: 'photo', thumb: 'media-assets/t2-800.jpg', src: 'media-assets/t2-1600.jpg', alt: 'Test photo' },
-      { type: 'photo', thumb: 'media-assets/t3.jpg', src: 'media-assets/t3.jpg' },
-      { type: 'video', src: 'media-assets/t4.mp4', poster: 'media-assets/t4.jpg', title: 'Test video' }
-    ]));
-    await page.waitForTimeout(300);
-    ok(await page.$$eval('#mediaGrid > *', e => e.length) === 3, 'media: reel, photo and video shown; photo without alt text refused');
-    ok(await page.$$eval('#mediaGrid img', els => els.every(i => i.loading === 'lazy' && i.alt.trim())) && st.assets.every(u => !/1600|\.mp4/.test(u)), 'thumbnails lazy-load with alt text; full-size files load only when opened');
-    const photo = page.locator('#mediaGrid button.tile').first();
-    await photo.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200);
-    ok(await page.evaluate(() => document.getElementById('viewer').open && document.activeElement.id === 'viewerClose'), 'photo opens with the keyboard; focus moves to Close');
-    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
-    ok(await photo.evaluate(e => e === document.activeElement), 'Escape closes; focus returns');
-    await page.click('#mediaGrid button.tile >> nth=1'); await page.waitForTimeout(200);
-    ok(await page.$eval('#viewerMedia video', v => v.controls && !v.autoplay), 'video plays only after a tap, with controls');
-    await page.click('#viewerClose');
-    ok(st.forbidden.length === 0 && st.errors.length === 0, 'no forbidden requests; no JavaScript errors ' + st.errors.join(' | '));
     await ctx.close();
   }
 

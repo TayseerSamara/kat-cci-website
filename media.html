@@ -119,208 +119,187 @@
     .btn-outline:hover { background: var(--ink); color: var(--white); }
     .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* ───────── HERO ───────── */
-    .hero {
-      position: relative;
-      background:
-        radial-gradient(900px 500px at 85% 20%, rgba(176,106,117,.28), transparent 60%),
-        radial-gradient(700px 420px at 0% 100%, rgba(176,106,117,.14), transparent 60%),
-        linear-gradient(180deg, #19191b 0%, #111113 100%);
-      color: var(--white);
-      padding: 104px 0 96px;
-      overflow: hidden;
+
+    /* ───────── DASHBOARD THEME ───────── */
+    :root {
+      --cream: #faf8f6;
+      --track: #eeeae8;
+      --bar: #2b2b30;
+      --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --shadow: 0 1px 2px rgba(22,22,24,.04), 0 14px 34px rgba(22,22,24,.06);
+      --ease: cubic-bezier(.2,.7,.2,1);
     }
-    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(196,136,143,.5), transparent); }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
-    .hero .label { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px; }
-    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.1rem); line-height: 1.05; font-weight: 800; letter-spacing: -1.2px; margin-bottom: 20px; }
-    .hero .pillars { font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 600; color: var(--white); margin-bottom: 18px; letter-spacing: .2px; }
-    .hero .pillars span { color: var(--gold-light); }
-    .hero .lede { color: rgba(255,255,255,.78); font-size: clamp(1rem, 1.7vw, 1.12rem); max-width: 560px; margin-bottom: 34px; }
+    body { background: var(--cream); }
+    .sec { padding: 88px 0; }
+    .sec.tint { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    h2.h { font-family: var(--display); font-weight: 600; letter-spacing: -.3px; }
+    .num-font, .kpi-v, .stat-v, .hb-v, .rv, .lg-v { font-variant-numeric: tabular-nums; }
+    .panel-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px 30px 26px; }
+    .panel-card h3 { font-size: .8rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 20px; }
+    .note { font-size: .82rem; color: var(--muted); margin-top: 18px; }
 
-    .brand-card {
-      position: relative;
-      border-radius: 22px;
-      padding: 40px 32px 30px;
-      background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
-      border: 1px solid rgba(255,255,255,.12);
-      box-shadow: 0 30px 60px rgba(0,0,0,.35);
-      text-align: center;
-    }
-    .brand-card img { width: 150px; height: auto; margin: 0 auto 18px; filter: drop-shadow(0 6px 18px rgba(0,0,0,.4)); }
-    .brand-card .bc-name { font-size: 1.05rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--white); }
-    .brand-card .bc-sub { font-size: .9rem; color: rgba(255,255,255,.7); margin-top: 4px; }
-    .brand-card ul { list-style: none; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); display: grid; gap: 10px; text-align: left; }
-    .brand-card li { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; color: rgba(255,255,255,.86); }
-    .brand-card li a { text-decoration: underline; text-underline-offset: 3px; margin-left: .3em; }
-    .brand-card li svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; stroke: var(--gold-light); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    /* hero */
+    .hero { padding: 92px 0 56px; background: radial-gradient(900px 420px at 88% -10%, rgba(176,106,117,.10), transparent 70%), var(--cream); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-ink); font-size: .78rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 20px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .hero h1 { font-family: var(--display); font-weight: 600; color: var(--ink); font-size: clamp(2.35rem, 5.6vw, 4.1rem); line-height: 1.06; letter-spacing: -1px; max-width: 900px; }
+    .hero h1 .sep { color: var(--gold); font-weight: 400; padding: 0 .08em; }
+    .hero .sub { margin-top: 18px; font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 600; color: var(--ink); letter-spacing: .2px; }
+    .hero .lede { margin-top: 14px; max-width: 640px; font-size: clamp(1.02rem, 1.6vw, 1.12rem); color: var(--muted); }
+    .hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
+    .hero-meta { font-size: .9rem; color: var(--muted); }
+    .hero-meta a { color: var(--gold-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-    /* ───────── ABOUT ───────── */
-    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: start; }
-    .about-copy .body { margin-top: 26px; }
-    .about-copy p { font-size: 1.06rem; margin-bottom: 18px; max-width: 640px; }
-    .about-copy p.first { font-size: clamp(1.15rem, 2vw, 1.3rem); color: var(--ink); font-weight: 500; line-height: 1.55; }
-    .focus { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; list-style: none; }
-    .focus li { font-size: .86rem; font-weight: 600; color: var(--ink); background: var(--mist); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
-    .facts { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; box-shadow: 0 18px 40px rgba(22,22,24,.06); }
-    .facts h3 { font-size: .78rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 8px; }
-    .facts dt { font-size: .8rem; color: var(--muted); font-weight: 600; margin-top: 16px; }
-    .facts dd { font-size: 1rem; color: var(--ink); font-weight: 700; line-height: 1.45; }
-    .facts dd a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+    /* KPIs */
+    .metrics-sec { padding-top: 8px; }
+    .mini-h { font-size: .78rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .kpi { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 24px 24px; position: relative; overflow: hidden; }
+    .kpi::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--gold), rgba(176,106,117,0)); }
+    .kpi-v { font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 700; color: var(--ink); letter-spacing: -1px; line-height: 1.1; white-space: nowrap; }
+    .kpi-l { margin-top: 10px; font-size: .92rem; font-weight: 600; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .stat { padding: 22px 20px; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: 0; }
+    .stat-v { display: flex; align-items: center; gap: 6px; font-size: 1.45rem; font-weight: 700; color: var(--ink); letter-spacing: -.4px; white-space: nowrap; }
+    .stat-l { margin-top: 4px; font-size: .82rem; color: var(--muted); line-height: 1.4; }
+    .trend { width: 16px; height: 16px; fill: var(--gold); flex-shrink: 0; }
 
-    /* ───────── AUDIENCE & REACH ───────── */
-    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.12); border-radius: var(--radius); overflow: hidden; margin-bottom: 28px; }
-    .metrics[hidden] { display: none; }
-    .metric { background: var(--ink-2); padding: 28px 24px; }
-    .metric .mv { display: block; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; color: var(--white); letter-spacing: -1px; line-height: 1.1; }
-    .metric .ml { display: block; font-weight: 700; color: rgba(255,255,255,.9); margin-top: 6px; }
-    .metric .ms { display: block; font-size: .8rem; color: rgba(255,255,255,.6); margin-top: 6px; }
-    .reach-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
-    .panel { border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 28px 26px; background: rgba(255,255,255,.03); }
-    .panel h3 { color: var(--white); font-size: 1.12rem; margin-bottom: 14px; }
-    .panel ul { list-style: none; display: grid; gap: 10px; }
-    .panel .dots li { display: flex; gap: 12px; align-items: flex-start; }
-    .panel .dots li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-light); margin-top: 10px; flex-shrink: 0; }
-    .panel p { font-size: .95rem; }
-    .pending { display: flex !important; flex-wrap: wrap; gap: 8px !important; margin: 16px 0 18px; }
-    .pending li { font-size: .82rem; color: rgba(255,255,255,.8); border: 1px dashed rgba(255,255,255,.3); border-radius: 999px; padding: 5px 12px; }
-    .panel a.inline { color: var(--gold-light); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    /* bars (reels + percentages) */
+    .hb-t { display: block; height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; }
+    .hb-t i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: var(--bar); transition: width 1.3s var(--ease) calc(var(--i, 0) * 70ms); }
+    .reels { list-style: none; display: grid; gap: 16px; }
+    .reel { display: grid; grid-template-columns: 76px minmax(0, 1fr) 118px; align-items: center; gap: 18px; }
+    .reel .rk { font-size: .85rem; font-weight: 600; color: var(--muted); }
+    .reel .rv { order: 3; text-align: right; font-weight: 600; color: var(--text); white-space: nowrap; }
+    .reel .rv .count { font-weight: 700; color: var(--ink); }
+    .reel .hb-t { order: 2; }
+    .reel.top .hb-t { height: 16px; }
+    .reel.top .hb-t i { background: linear-gradient(90deg, var(--gold-ink), var(--gold)); }
+    .reel.top .rk { color: var(--gold-ink); font-weight: 800; }
+    .reel.top .rv { font-size: 1.12rem; }
+    .reel.top .rv .count { color: var(--gold-ink); }
+    .hbars { list-style: none; display: grid; gap: 14px; }
+    .hbars li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+    .hbars .hb-l { font-weight: 600; color: var(--ink); }
+    .hbars .hb-v { font-weight: 700; color: var(--ink); }
+    .hbars .hb-t { grid-column: 1 / -1; }
+    .hbars li.focus .hb-t i { background: var(--gold); }
+    .hbars li.focus .hb-v { color: var(--gold-ink); }
+    .hbars.lead li.focus .hb-l, .hbars.lead li.focus .hb-v { font-size: 1.15rem; }
+    .hbars.lead li.focus .hb-t { height: 16px; }
 
-    /* ───────── CARDS ───────── */
-    .cards { display: grid; gap: 20px; }
-    .cards.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .cards.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; transition: border-color .2s, box-shadow .2s, transform .2s; }
-    .card:hover { border-color: rgba(176,106,117,.45); box-shadow: 0 16px 34px rgba(22,22,24,.07); transform: translateY(-2px); }
-    .card .num { display: block; font-size: .78rem; font-weight: 800; letter-spacing: 1.5px; color: var(--gold-ink); margin-bottom: 14px; }
-    .card .ic { width: 44px; height: 44px; border-radius: 12px; background: rgba(176,106,117,.1); display: grid; place-items: center; margin-bottom: 16px; }
-    .card .ic svg { width: 22px; height: 22px; stroke: var(--gold-ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .card h3 { font-size: 1.1rem; line-height: 1.3; color: var(--ink); margin-bottom: 8px; }
-    .card p { font-size: .96rem; color: var(--muted); }
-    .why .card:first-child { grid-column: span 2; background: var(--ink); border-color: var(--ink); }
-    .why .card:first-child h3 { color: var(--white); font-size: 1.3rem; }
-    .why .card:first-child p { color: rgba(255,255,255,.78); font-size: 1.02rem; max-width: 520px; }
-    .why .card:first-child .ic { background: rgba(196,136,143,.18); }
-    .why .card:first-child .ic svg { stroke: var(--gold-light); }
-    .fine { font-size: .88rem; color: var(--muted); margin-top: 26px; max-width: 760px; }
+    /* demographics */
+    .demo-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
+    #gender { display: flex; flex-direction: column; }
+    .donut-wrap { flex: 1; display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
+    .donut-box { position: relative; width: 210px; height: 210px; flex-shrink: 0; }
+    .donut { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .donut-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .donut-c b { font-family: var(--display); font-size: 2.1rem; font-weight: 600; color: var(--ink); line-height: 1; }
+    .donut-c span { margin-top: 6px; font-size: .74rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .donut circle { fill: none; stroke-width: 14; }
+    .donut .trk { stroke: var(--track); }
+    .donut .seg { stroke-linecap: butt; transition: stroke-dasharray 1.5s var(--ease), opacity .5s ease 1.2s; }
+    .donut .seg-m { stroke: var(--ink); stroke-dasharray: 300.85 400; }
+    .donut .seg-f { stroke: var(--gold); stroke-dasharray: 9.31 400; stroke-dashoffset: -302.85; }
+    .legend { list-style: none; display: grid; gap: 14px; min-width: 150px; }
+    .legend li { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 10px; }
+    .sw { width: 14px; height: 14px; border-radius: 4px; }
+    .sw-m { background: var(--ink); }
+    .sw-f { background: var(--gold); }
+    .lg-l { font-weight: 600; color: var(--ink); }
+    .lg-v { font-weight: 700; font-size: 1.35rem; color: var(--ink); }
+    .callout { margin-top: 24px; padding: 18px 20px; border-left: 3px solid var(--gold); background: #fbf5f6; border-radius: 0 10px 10px 0; color: var(--ink); font-size: 1.02rem; }
+    .callout strong { font-family: var(--display); font-size: 1.6rem; color: var(--gold-ink); margin-right: 4px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .two-col .sec-head { margin-bottom: 24px; }
 
-    /* ───────── CAPABILITIES ───────── */
-    .cap-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
-    .cap-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
-    .cap-list li { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: .98rem; }
-    .cap-list li svg { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--gold-ink); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    /* digital presence */
+    .presence { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+    .editorial { font-family: var(--display); font-size: clamp(1.25rem, 2.3vw, 1.6rem); line-height: 1.5; color: var(--ink); }
 
-    /* ───────── BRAND FIT ───────── */
-    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-    .fit-statement { font-size: clamp(1.15rem, 2.2vw, 1.4rem); color: var(--ink); line-height: 1.5; font-weight: 500; margin-top: 22px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
-    .chips li { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font-weight: 600; color: var(--ink); font-size: .95rem; }
-    .standards { margin-top: 26px; padding: 18px 20px; border-left: 3px solid var(--gold); background: var(--paper); border-radius: 0 12px 12px 0; font-size: .96rem; }
-    .standards strong { color: var(--ink); }
+    /* opportunities */
+    .opps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .opp { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 124px; transition: border-color .2s, box-shadow .2s; }
+    .opp:hover { border-color: rgba(176,106,117,.45); box-shadow: var(--shadow); }
+    .opp-n { font-size: .78rem; font-weight: 700; letter-spacing: 1.2px; color: var(--gold-ink); }
+    .opp-t { font-weight: 700; color: var(--ink); font-size: 1.02rem; line-height: 1.35; }
 
-    /* ───────── FEATURED MEDIA (supporting) ───────── */
-    .fm { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 32px; background: var(--paper); }
-    .fm h2.h { font-size: clamp(1.5rem, 3vw, 2rem); }
-    .fm .intro { margin-top: 10px; }
-    .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; grid-column: 1 / -1; }
-    .media-grid:empty { display: none; }
-    .tile { position: relative; display: flex; flex-direction: column; width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; transition: box-shadow .18s, transform .18s; }
-    .tile:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.1); }
-    .thumb { position: relative; aspect-ratio: 16 / 10; background: #e9e7e6; overflow: hidden; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(17,17,17,.72); border: 2px solid rgba(255,255,255,.85); display: grid; place-items: center; }
-    .play svg { width: 22px; height: 22px; fill: var(--white); margin-left: 3px; }
-    .tile-body { padding: 12px 14px 14px; }
-    .tile-title { display: block; font-weight: 700; color: var(--ink); font-size: .95rem; line-height: 1.35; }
-    .tile-cap { display: block; color: var(--muted); font-size: .86rem; margin-top: 3px; }
-    .tile-src { display: inline-block; margin-top: 6px; font-size: .8rem; font-weight: 700; color: var(--gold-ink); }
-
-    /* ───────── PARTNERSHIPS & FEATURES (hidden until real entries exist) ───────── */
-    .partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; list-style: none; }
-    .partners li { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--paper); }
-    .partners img { max-height: 48px; width: auto; margin-bottom: 12px; }
-    .partners .pn { display: block; font-weight: 800; color: var(--ink); }
-    .partners .pt { display: block; font-size: .86rem; color: var(--muted); }
-    .partners a { color: var(--gold-ink); font-size: .86rem; font-weight: 700; }
-
-    /* ───────── MEDIA KIT ───────── */
-    .kit { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; background: linear-gradient(135deg, #1b1b1d, #111113); border-radius: 22px; padding: 52px 48px; color: rgba(255,255,255,.8); position: relative; overflow: hidden; }
-    .kit::before { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(176,106,117,.35), transparent 70%); }
-    .kit > * { position: relative; }
-    .kit .kicker { color: var(--gold-light); }
-    .kit h2.h { color: var(--white); }
-    .kit p { font-size: 1.08rem; margin-top: 14px; max-width: 520px; }
-    .kit .kit-act { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-    .kit .kit-note { font-size: .86rem; color: rgba(255,255,255,.65); }
-
-    /* ───────── CONTACT ───────── */
+    /* CTA */
     .contact { text-align: center; }
     .contact .kicker::before { display: none; }
     .contact h2.h { margin: 0 auto; }
-    .contact .intro { margin: 16px auto 0; }
-    .contact-card { max-width: 560px; margin: 36px auto 0; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 30px 26px; background: rgba(255,255,255,.04); }
-    .contact-card .cl { font-size: .78rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold-light); font-weight: 700; }
-    .contact-card .ce { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.3rem, 4vw, 1.75rem); font-weight: 800; color: var(--white); margin: 6px 0 22px; overflow-wrap: anywhere; }
-    .contact-card .ce:hover { color: var(--gold-light); }
-    .contact .btns { justify-content: center; }
-    .classes-link { margin-top: 30px; font-size: .92rem; color: rgba(255,255,255,.65); }
-    .classes-link a { color: rgba(255,255,255,.85); text-decoration: underline; text-underline-offset: 3px; }
+    .contact .intro { margin: 16px auto 0; max-width: 780px; text-wrap: balance; }
+    .contact .intro.rates { color: var(--white); font-weight: 600; }
+    .contact .btns { justify-content: center; margin-top: 30px; }
+    .contact .ce { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-size: 1.15rem; font-weight: 700; color: var(--white); text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 5px; }
+    .contact-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; font-size: .95rem; color: rgba(255,255,255,.72); }
+    .contact-meta a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-light); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .attrib { background: var(--cream); border-top: 1px solid var(--line); padding: 22px 0; }
+    .attrib p { font-size: .82rem; color: var(--muted); text-align: center; }
 
-    /* ───────── FOOTER (same as the home page) ───────── */
+    /* footer (same as the home page) + mobile quick contact */
     .site-footer { background: var(--navy-900); color: var(--white); border-top: 1px solid rgba(255,255,255,.06); }
-
-    /* ───────── MOBILE QUICK CONTACT ───────── */
     .quick { display: none; }
 
-    /* ───────── VIEWER ───────── */
-    dialog.viewer { border: 0; padding: 0; background: transparent; max-width: min(1100px, 100vw); max-height: 100vh; width: 100%; margin: auto; color: var(--white); }
-    dialog.viewer::backdrop { background: rgba(0,0,0,.88); }
-    .viewer-inner { position: relative; padding: 56px 12px 16px; }
-    .viewer-media { display: flex; justify-content: center; }
-    .viewer-media img, .viewer-media video { max-height: calc(100vh - 160px); width: auto; max-width: 100%; border-radius: 10px; background: #000; }
-    .viewer-media video { width: 100%; }
-    .viewer-cap { text-align: center; padding: 12px 8px 0; }
-    .viewer-cap strong { display: block; }
-    .viewer-cap span { color: rgba(255,255,255,.8); font-size: .92rem; }
-    .viewer-close { position: absolute; right: 10px; top: 6px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.4); color: var(--white); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+    /* ───────── SCROLL ANIMATION (only when JS runs and motion is allowed: html.anim) ───────── */
+    .anim [data-anim] .kpi, .anim [data-anim].stats .stat { transition: opacity .7s ease calc(var(--i, 0) * 80ms), transform .7s var(--ease) calc(var(--i, 0) * 80ms); }
+    .anim [data-anim]:not(.in) .kpi, .anim [data-anim]:not(.in).stats .stat { opacity: 0; transform: translateY(10px); }
+    .anim [data-anim]:not(.in) .hb-t i { width: 0; }
+    .anim [data-anim]:not(.in) .seg-m { stroke-dasharray: 0 400; }
+    .anim [data-anim]:not(.in) .seg-f, .anim [data-anim]:not(.in) .donut-c { opacity: 0; }
+    .donut-c { transition: opacity .6s ease .9s; }
 
     /* ───────── RESPONSIVE ───────── */
     @media (max-width: 1000px) {
-      .cards.c4, .cards.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-grid, .cap-grid, .fit-grid { grid-template-columns: 1fr; gap: 40px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
-      .brand-card { max-width: 520px; }
-      .kit { grid-template-columns: 1fr; padding: 44px 32px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat:nth-child(3n+1) { border-left: 0; }
+      .stat:nth-child(n+4) { border-top: 1px solid var(--line); }
+      .demo-grid, .two-col, .presence { grid-template-columns: 1fr; }
+      .presence { gap: 20px; }
+      .opps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 700px) {
       nav { display: none; }
       .hamburger { display: flex; }
       .logo-img { height: 42px; }
       .nav-wrap { padding: 12px 16px; }
       .wrap { padding: 0 16px; }
-      .sec { padding: 64px 0; }
-      .sec-head { margin-bottom: 32px; }
-      .hero { padding: 60px 0 56px; }
-      .hero .btns .btn, .contact .btns .btn, .kit .btn, .fm .btn { width: 100%; }
-      .brand-card { padding: 24px 20px 20px; display: grid; grid-template-columns: 76px 1fr; gap: 4px 16px; text-align: left; align-items: center; }
-      .brand-card img { width: 76px; margin: 0; }
-      .brand-card ul { grid-column: 1 / -1; margin-top: 12px; }
-      .cards.c3, .cards.c4, .reach-grid, .metrics { grid-template-columns: 1fr; }
-      .why .card:first-child { grid-column: auto; }
-      .card { padding: 24px 20px; }
-      .cap-list { grid-template-columns: 1fr; }
-      .fm { grid-template-columns: 1fr; padding: 26px 20px; }
-      .media-grid { grid-template-columns: 1fr; }
-      .kit { padding: 34px 22px; border-radius: 18px; }
-      .kit .kit-act { align-items: stretch; }
-
-      /* quick access to the partnership contact */
+      .sec { padding: 60px 0; }
+      .metrics-sec { padding-top: 4px; }
+      .sec-head { margin-bottom: 28px; }
+      .hero { padding: 56px 0 40px; }
+      .hero-act { flex-direction: column; align-items: stretch; }
+      .hero-act .btn, .contact .btns .btn { width: 100%; }
+      .kpis { gap: 10px; }
+      .kpi { padding: 20px 16px 18px; }
+      .kpi-v { font-size: 1.6rem; letter-spacing: -.5px; }
+      .kpi-l { font-size: .84rem; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat { padding: 18px 16px; border-left: 1px solid var(--line); }
+      .stat:nth-child(3n+1) { border-left: 1px solid var(--line); }
+      .stat:nth-child(odd) { border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .stat-v { font-size: 1.25rem; }
+      .panel-card { padding: 22px 18px 20px; }
+      /* stacked bars: label + value on one line, bar underneath */
+      .reel { grid-template-columns: 1fr auto; gap: 6px 12px; }
+      .reel .rv { order: 0; }
+      .reel .hb-t { order: 0; grid-column: 1 / -1; }
+      .donut-wrap { justify-content: center; }
+      .donut-box { width: 180px; height: 180px; }
+      .legend { width: 100%; }
+      .opps { grid-template-columns: 1fr; }
+      .opp { min-height: 0; flex-direction: row; align-items: baseline; gap: 14px; padding: 18px; }
       .quick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(17,17,19,.96); border-top: 1px solid rgba(255,255,255,.1); transform: translateY(110%); transition: transform .25s; }
       .quick.show { transform: none; }
       .quick .btn { flex: 1; min-height: 46px; padding: 10px 14px; font-size: .84rem; }
       .site-footer { padding-bottom: 72px; }
+    }
+    @media (max-width: 359px) {
+      .kpis { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -382,282 +361,193 @@
 
     <!-- ═══════════════ HERO ═══════════════ -->
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="label">KAT CCI — Media &amp; Brand Partnerships</span>
-          <h1 id="heroTitle">Partner With KAT&nbsp;CCI</h1>
-          <p class="pillars">Firearms Education. Training. Safety. <span>Community.</span></p>
-          <p class="lede">KAT CCI works with brands and organizations that value responsible firearm education, quality products, professional training and authentic community engagement.</p>
-          <div class="btns">
-            <a class="btn btn-brand" id="heroInquiry" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              Partnership Inquiries
-            </a>
-            <a class="btn btn-light" id="heroView" href="#about">View KAT CCI</a>
-          </div>
-        </div>
-        <aside class="brand-card" aria-label="KAT CCI at a glance">
-          <img src="kat-cci-logo.png" alt="KAT CCI logo" width="150" height="150">
-          <div>
-            <div class="bc-name">KAT CCI</div>
-            <div class="bc-sub">Concealed Carry Instructor · Crestwood, Illinois</div>
-          </div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Illinois USCCA Certified Instructor</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Classroom instruction + live-fire range training</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Instagram<a href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">@katcci_</a></span></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ═══════════════ ABOUT KAT ═══════════════ -->
-    <section class="sec" id="about" aria-labelledby="aboutTitle">
-      <div class="wrap about-grid">
-        <div class="about-copy">
-          <span class="kicker">The Instructor</span>
-          <h2 class="h" id="aboutTitle">About KAT</h2>
-          <div class="body">
-            <p class="first">KAT is the instructor behind KAT CCI, an Illinois concealed-carry training company in Crestwood, Illinois, built on a simple belief: confidence comes from good training.</p>
-            <p>She teaches the state-required 16-hour Illinois Concealed Carry License course, with a full day of classroom instruction on Illinois law, legal use of force, safe handling, storage and transportation, followed by a full day of live-fire range training and qualification. She also teaches the 3-hour CCL renewal course and private one-on-one instruction for students who want to learn at their own pace.</p>
-            <p>Classes are limited to 15 students, so every student gets real attention. KAT’s classroom is built to be approachable for first-time learners and useful for experienced owners alike, and her work happens in person, with real students, in the classroom and on the range.</p>
-          </div>
-          <ul class="focus" aria-label="KAT CCI focus areas">
-            <li>Firearms education</li>
-            <li>Illinois concealed-carry instruction</li>
-            <li>Renewal training</li>
-            <li>Private instruction</li>
-            <li>Beginner-friendly education</li>
-            <li>Safe firearm handling</li>
-            <li>Confidence through training</li>
-            <li>Real student community</li>
-          </ul>
-        </div>
-        <div class="facts">
-          <h3>At a glance</h3>
-          <dl>
-            <dt>Credential</dt><dd>Illinois USCCA Certified Instructor</dd>
-            <dt>Based in</dt><dd>Crestwood, Illinois</dd>
-            <dt>Courses</dt><dd>16-hour Illinois CCL · 3-hour CCL renewal · Private 1-on-1</dd>
-            <dt>Format</dt><dd>8 hours classroom + 8 hours live-fire range</dd>
-            <dt>Class size</dt><dd>15 students maximum</dd>
-            <dt>Social</dt><dd><a href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">Instagram @katcci_</a></dd>
-          </dl>
+      <div class="wrap">
+        <p class="eyebrow">Media &amp; Brand Partnerships</p>
+        <h1 id="heroTitle">KAT&nbsp;CCI <span class="sep">|</span> Social Media Performance</h1>
+        <p class="sub">Digital Reach &amp; Audience Growth</p>
+        <p class="lede">KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content with a growing domestic and international digital audience.</p>
+        <div class="hero-act">
+          <a class="btn btn-brand" id="heroInquiry" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">Discuss a Partnership</a>
+          <p class="hero-meta">Instagram <a href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">@katcci_<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">·</span> Updated November 2026</p>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ AUDIENCE & REACH ═══════════════ -->
-    <section class="sec dark" id="reach" aria-labelledby="reachTitle">
+    <!-- ═══════════════ HEADLINE + SECONDARY METRICS ═══════════════
+         Every figure below is supplied by Tony (Instagram Professional Dashboard, Oct 31–Nov 29, 2026,
+         and individual Reel view counts). The final value is in the HTML; the script only animates it. -->
+    <section class="sec metrics-sec" id="metrics" aria-labelledby="metricsTitle">
+      <div class="wrap">
+        <h2 class="mini-h" id="metricsTitle">Headline Metrics</h2>
+        <div class="kpis" data-anim>
+          <article class="kpi" style="--i:0"><p class="kpi-v"><span class="count" aria-hidden="true" data-to="28201" data-dec="0" data-suffix="" data-prefix="">28,201</span><span class="sr-only">28,201</span></p><p class="kpi-l">Instagram Followers</p></article>
+          <article class="kpi" style="--i:1"><p class="kpi-v"><span class="count" aria-hidden="true" data-to="467666" data-dec="0" data-suffix="" data-prefix="">467,666</span><span class="sr-only">467,666</span></p><p class="kpi-l">Views in the Last 30 Days</p></article>
+          <article class="kpi" style="--i:2"><p class="kpi-v"><span class="count" aria-hidden="true" data-to="203506" data-dec="0" data-suffix="" data-prefix="">203,506</span><span class="sr-only">203,506</span></p><p class="kpi-l">Monthly Viewers</p></article>
+          <article class="kpi" style="--i:3"><p class="kpi-v"><span class="count" aria-hidden="true" data-to="35600" data-dec="0" data-suffix="+" data-prefix="">35,600+</span><span class="sr-only">35,600+</span></p><p class="kpi-l">Monthly Content Interactions</p></article>
+        </div>
+        <div class="stats" id="secondary" data-anim aria-label="Performance metrics">
+          <div class="stat" style="--i:0"><p class="stat-v"><span class="count" aria-hidden="true" data-to="428000" data-dec="0" data-suffix="" data-prefix="">428,000</span><span class="sr-only">428,000</span></p><p class="stat-l">Monthly Reel Views</p></div>
+          <div class="stat" style="--i:1"><p class="stat-v"><span class="count" aria-hidden="true" data-to="39000" data-dec="0" data-suffix="" data-prefix="">39,000</span><span class="sr-only">39,000</span></p><p class="stat-l">Monthly Story Views</p></div>
+          <div class="stat" style="--i:2"><p class="stat-v"><span class="count" aria-hidden="true" data-to="13000" data-dec="0" data-suffix="" data-prefix="">13,000</span><span class="sr-only">13,000</span></p><p class="stat-l">Monthly Profile Visits</p></div>
+          <div class="stat" style="--i:3"><p class="stat-v"><span class="count" aria-hidden="true" data-to="517" data-dec="0" data-suffix="" data-prefix="">517</span><span class="sr-only">517</span></p><p class="stat-l">Monthly Bio Link Taps</p></div>
+          <div class="stat" style="--i:4"><p class="stat-v"><span class="count" aria-hidden="true" data-to="1717" data-dec="0" data-suffix="" data-prefix="">1,717</span><span class="sr-only">1,717</span></p><p class="stat-l">Net New Monthly Followers</p></div>
+          <div class="stat" style="--i:5"><p class="stat-v"><span class="count" aria-hidden="true" data-to="6.5" data-dec="1" data-suffix="%" data-prefix="">6.5%</span><span class="sr-only">6.5%</span><svg class="trend" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 13 9H9.6v4H6.4V9H3z"/></svg></p><p class="stat-l">Monthly Follower Growth</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TOP-PERFORMING CONTENT ═══════════════ -->
+    <section class="sec tint" id="top-content" aria-labelledby="topTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">Content</span>
+          <h2 class="h" id="topTitle">Top-Performing Content</h2>
+          <p class="intro" id="topLine"><strong>1.39M+</strong> combined lifetime views across eight top-performing Reels.</p>
+        </div>
+        <div class="panel-card" data-anim>
+          <ol class="reels" aria-label="Lifetime views of the eight top-performing Reels">
+            <li class="reel top" style="--i:0"><span class="rk">Reel 1</span><span class="rv"><span class="count" aria-hidden="true" data-to="341" data-dec="0" data-suffix="K" data-prefix="">341K</span><span class="sr-only">341K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:100.00%"></i></span></li>
+            <li class="reel" style="--i:1"><span class="rk">Reel 2</span><span class="rv"><span class="count" aria-hidden="true" data-to="215" data-dec="0" data-suffix="K" data-prefix="">215K</span><span class="sr-only">215K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:63.05%"></i></span></li>
+            <li class="reel" style="--i:2"><span class="rk">Reel 3</span><span class="rv"><span class="count" aria-hidden="true" data-to="176" data-dec="0" data-suffix="K" data-prefix="">176K</span><span class="sr-only">176K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:51.61%"></i></span></li>
+            <li class="reel" style="--i:3"><span class="rk">Reel 4</span><span class="rv"><span class="count" aria-hidden="true" data-to="166" data-dec="0" data-suffix="K" data-prefix="">166K</span><span class="sr-only">166K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:48.68%"></i></span></li>
+            <li class="reel" style="--i:4"><span class="rk">Reel 5</span><span class="rv"><span class="count" aria-hidden="true" data-to="145" data-dec="0" data-suffix="K" data-prefix="">145K</span><span class="sr-only">145K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:42.52%"></i></span></li>
+            <li class="reel" style="--i:5"><span class="rk">Reel 6</span><span class="rv"><span class="count" aria-hidden="true" data-to="142" data-dec="0" data-suffix="K" data-prefix="">142K</span><span class="sr-only">142K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:41.64%"></i></span></li>
+            <li class="reel" style="--i:6"><span class="rk">Reel 7</span><span class="rv"><span class="count" aria-hidden="true" data-to="110" data-dec="0" data-suffix="K" data-prefix="">110K</span><span class="sr-only">110K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:32.26%"></i></span></li>
+            <li class="reel" style="--i:7"><span class="rk">Reel 8</span><span class="rv"><span class="count" aria-hidden="true" data-to="100" data-dec="0" data-suffix="K" data-prefix="">100K</span><span class="sr-only">100K</span> views</span><span class="hb-t" aria-hidden="true"><i style="--w:29.33%"></i></span></li>
+          </ol>
+          <p class="note">Lifetime views per Reel, from individual Reel view counts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ AUDIENCE DEMOGRAPHICS ═══════════════ -->
+    <section class="sec" id="demographics" aria-labelledby="demoTitle">
       <div class="wrap">
         <div class="sec-head">
           <span class="kicker">Audience</span>
-          <h2 class="h" id="reachTitle">Audience &amp; Reach</h2>
-          <p class="intro">KAT CCI reaches people at the moment they choose to learn: adults taking formal firearms training, renewing their license or seeking personal instruction.</p>
+          <h2 class="h" id="demoTitle">Audience Demographics</h2>
         </div>
-        <!-- Verified figures render here from the METRICS list (nothing is shown until one is added). -->
-        <div class="metrics" id="metrics" hidden></div>
-        <div class="reach-grid">
-          <div class="panel">
-            <h3>Who KAT CCI reaches</h3>
-            <ul class="dots">
-              <li><p>Illinois adults completing the state-required 16-hour concealed-carry training</p></li>
-              <li><p>Concealed-carry license holders renewing through the 3-hour course</p></li>
-              <li><p>Students seeking private, one-on-one firearms instruction</p></li>
-              <li><p>KAT CCI’s Instagram community at <a class="inline" href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">@katcci_</a></p></li>
-            </ul>
+        <div class="demo-grid">
+          <div class="panel-card" id="gender" data-anim>
+            <h3>Gender</h3>
+            <div class="donut-wrap">
+              <div class="donut-box">
+                <svg class="donut" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                  <circle class="trk" cx="60" cy="60" r="50"/>
+                  <circle class="seg seg-m" cx="60" cy="60" r="50"/>
+                  <circle class="seg seg-f" cx="60" cy="60" r="50"/>
+                </svg>
+                <div class="donut-c" aria-hidden="true"><b>96.4%</b><span>Male</span></div>
+              </div>
+              <ul class="legend">
+                <li><span class="sw sw-m" aria-hidden="true"></span><span class="lg-l">Male</span><span class="lg-v"><span class="count" aria-hidden="true" data-to="96.4" data-dec="1" data-suffix="%" data-prefix="">96.4%</span><span class="sr-only">96.4%</span></span></li>
+                <li><span class="sw sw-f" aria-hidden="true"></span><span class="lg-l">Female</span><span class="lg-v"><span class="count" aria-hidden="true" data-to="3.6" data-dec="1" data-suffix="%" data-prefix="">3.6%</span><span class="sr-only">3.6%</span></span></li>
+              </ul>
+            </div>
           </div>
-          <div class="panel" id="reachPending">
-            <h3>Verified figures</h3>
-            <p>KAT CCI publishes audience numbers only once they are verified. These figures will be added here:</p>
-            <ul class="pending" aria-label="Figures to be added">
-              <li>Social following</li>
-              <li>Engagement</li>
-              <li>Audience location</li>
-              <li>Demographics</li>
-              <li>Website traffic</li>
-              <li>Students trained</li>
-              <li>Video &amp; reel reach</li>
-              <li>Email audience</li>
-            </ul>
-            <p>For current figures, contact <a class="inline" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">nora@katcci.com</a>.</p>
+          <div class="panel-card" id="age" data-anim>
+            <h3>Age Distribution</h3>
+<ul class="hbars age">
+  <li style="--i:0"><span class="hb-l">18–24</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="3.6" data-dec="1" data-suffix="%" data-prefix="">3.6%</span><span class="sr-only">3.6%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:3.6%"></i></span></li>
+  <li style="--i:1"><span class="hb-l">25–34</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="17.7" data-dec="1" data-suffix="%" data-prefix="">17.7%</span><span class="sr-only">17.7%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:17.7%"></i></span></li>
+  <li class="focus" style="--i:2"><span class="hb-l">35–44</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="33.6" data-dec="1" data-suffix="%" data-prefix="">33.6%</span><span class="sr-only">33.6%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:33.6%"></i></span></li>
+  <li class="focus" style="--i:3"><span class="hb-l">45–54</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="29.1" data-dec="1" data-suffix="%" data-prefix="">29.1%</span><span class="sr-only">29.1%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:29.1%"></i></span></li>
+  <li style="--i:4"><span class="hb-l">55–64</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="12.5" data-dec="1" data-suffix="%" data-prefix="">12.5%</span><span class="sr-only">12.5%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:12.5%"></i></span></li>
+  <li style="--i:5"><span class="hb-l">65+</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="3.5" data-dec="1" data-suffix="%" data-prefix="">3.5%</span><span class="sr-only">3.5%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:3.5%"></i></span></li>
+</ul>
+            <p class="callout"><strong>62.7%</strong> of the audience is between the ages of 35 and 54.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ WHY PARTNER ═══════════════ -->
-    <section class="sec" id="why" aria-labelledby="whyTitle">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">The Case</span>
-          <h2 class="h" id="whyTitle">Why Partner With KAT CCI</h2>
+    <!-- ═══════════════ GLOBAL AUDIENCE + LANGUAGES ═══════════════ -->
+    <section class="sec tint" id="global" aria-label="Global audience and languages">
+      <div class="wrap two-col">
+        <div>
+          <div class="sec-head">
+            <span class="kicker">Reach</span>
+            <h2 class="h" id="globalTitle">Global Audience</h2>
+          </div>
+          <div class="panel-card" id="markets" data-anim>
+<ul class="hbars lead">
+  <li class="focus" style="--i:0"><span class="hb-l">United States</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="52.3" data-dec="1" data-suffix="%" data-prefix="">52.3%</span><span class="sr-only">52.3%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:52.3%"></i></span></li>
+  <li style="--i:1"><span class="hb-l">Brazil</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="14.1" data-dec="1" data-suffix="%" data-prefix="">14.1%</span><span class="sr-only">14.1%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:14.1%"></i></span></li>
+  <li style="--i:2"><span class="hb-l">Argentina</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="2.3" data-dec="1" data-suffix="%" data-prefix="">2.3%</span><span class="sr-only">2.3%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:2.3%"></i></span></li>
+  <li style="--i:3"><span class="hb-l">France</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="2.1" data-dec="1" data-suffix="%" data-prefix="">2.1%</span><span class="sr-only">2.1%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:2.1%"></i></span></li>
+  <li style="--i:4"><span class="hb-l">Mexico</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="2.1" data-dec="1" data-suffix="%" data-prefix="">2.1%</span><span class="sr-only">2.1%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:2.1%"></i></span></li>
+</ul>
+          </div>
         </div>
-        <div class="cards c3 why">
-          <article class="card">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Authentic Instructor Credibility</h3>
-            <p>KAT is actively involved in real firearm education and student training, not only a social-media personality. Partners are associated with an instructor who teaches in person.</p>
-          </article>
-          <article class="card">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.4 5.5 5.8"/></svg></span>
-            <h3>Direct Community Connection</h3>
-            <p>KAT’s audience includes people actively learning about firearm ownership, safety and training.</p>
-          </article>
-          <article class="card">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span>
-            <h3>Education-First Content</h3>
-            <p>Partnerships can be presented through useful training and educational content rather than generic advertisements.</p>
-          </article>
-          <article class="card">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8v8M8 12h8"/><circle cx="12" cy="12" r="9"/></svg></span>
-            <h3>Beginner &amp; New-Shooter Reach</h3>
-            <p>KAT CCI creates an approachable environment for people who may be new to firearms training.</p>
-          </article>
-          <article class="card">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-            <h3>Real-World Training Environment</h3>
-            <p>Products and partnerships can be demonstrated in authentic classroom and range settings when appropriate.</p>
-          </article>
+        <div>
+          <div class="sec-head">
+            <span class="kicker">Language</span>
+            <h2 class="h" id="langTitle">Audience Languages</h2>
+          </div>
+          <div class="panel-card" id="languages" data-anim>
+<ul class="hbars lead">
+  <li class="focus" style="--i:0"><span class="hb-l">English</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="57" data-dec="0" data-suffix="%" data-prefix="">57%</span><span class="sr-only">57%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:57%"></i></span></li>
+  <li style="--i:1"><span class="hb-l">Spanish</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="15.4" data-dec="1" data-suffix="%" data-prefix="">15.4%</span><span class="sr-only">15.4%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:15.4%"></i></span></li>
+  <li style="--i:2"><span class="hb-l">Portuguese</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="14.6" data-dec="1" data-suffix="%" data-prefix="">14.6%</span><span class="sr-only">14.6%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:14.6%"></i></span></li>
+  <li style="--i:3"><span class="hb-l">French</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="2.8" data-dec="1" data-suffix="%" data-prefix="">2.8%</span><span class="sr-only">2.8%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:2.8%"></i></span></li>
+  <li style="--i:4"><span class="hb-l">Arabic</span><span class="hb-v"><span class="count" aria-hidden="true" data-to="1.9" data-dec="1" data-suffix="%" data-prefix="">1.9%</span><span class="sr-only">1.9%</span></span><span class="hb-t" aria-hidden="true"><i style="--w:1.9%"></i></span></li>
+</ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ OPPORTUNITIES ═══════════════ -->
+    <!-- ═══════════════ DIGITAL PRESENCE ═══════════════ -->
+    <section class="sec" id="presence" aria-labelledby="presenceTitle">
+      <div class="wrap presence">
+        <div>
+          <span class="kicker">Positioning</span>
+          <h2 class="h" id="presenceTitle">Digital Presence</h2>
+        </div>
+        <p class="editorial">KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content. With a growing international audience and consistent short-form content performance, KAT CCI offers a distinctive voice across education, outdoor lifestyle and personal empowerment.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PARTNERSHIP OPPORTUNITIES ═══════════════ -->
     <section class="sec tint" id="opportunities" aria-labelledby="oppTitle">
       <div class="wrap">
         <div class="sec-head">
           <span class="kicker">Ways to Work Together</span>
           <h2 class="h" id="oppTitle">Partnership Opportunities</h2>
-          <p class="intro">Every partnership is shaped around the brand, the audience and KAT CCI’s education-first approach.</p>
         </div>
-        <div class="cards c4">
-          <article class="card"><span class="num">01</span><h3>Sponsored Educational Content</h3><p>Educational videos, demonstrations and social content created around relevant products or training topics.</p></article>
-          <article class="card"><span class="num">02</span><h3>Product Demonstrations</h3><p>Authentic demonstrations of appropriate products used in a training or range environment.</p></article>
-          <article class="card"><span class="num">03</span><h3>Brand Ambassador Partnerships</h3><p>Longer-term relationships with brands that align with KAT CCI’s training and safety values.</p></article>
-          <article class="card"><span class="num">04</span><h3>Event &amp; Trade Show Appearances</h3><p>KAT’s participation in industry events, conferences, training events and brand activations.</p></article>
-          <article class="card"><span class="num">05</span><h3>Training Collaborations</h3><p>Partnerships involving firearm education, safety, new-shooter education or related training.</p></article>
-          <article class="card"><span class="num">06</span><h3>Product Launches</h3><p>Content or demonstrations supporting relevant new products.</p></article>
-          <article class="card"><span class="num">07</span><h3>Giveaways &amp; Community Campaigns</h3><p>Approved promotional and community campaigns, where appropriate.</p></article>
-          <article class="card"><span class="num">08</span><h3>Corporate &amp; Organizational Partnerships</h3><p>Custom partnerships with brands, ranges, training organizations and industry groups.</p></article>
-        </div>
-        <p class="fine">These are partnership possibilities, not standing offers. Scope, deliverables, timing and terms are agreed individually for each partnership.</p>
-      </div>
-    </section>
-
-    <!-- ═══════════════ CAPABILITIES ═══════════════ -->
-    <section class="sec" id="capabilities" aria-labelledby="capTitle">
-      <div class="wrap cap-grid">
-        <div>
-          <span class="kicker">Content</span>
-          <h2 class="h" id="capTitle">Content &amp; Media Capabilities</h2>
-          <p class="intro">Depending on the partnership, KAT can create content such as:</p>
-        </div>
-        <ul class="cap-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Educational short-form videos</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Social-media reels</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Product demonstrations</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Classroom training content</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Range training content</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Beginner education</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Safety education</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Product-in-use photography</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Event coverage</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Interviews</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Brand collaboration content</li>
+        <ul class="opps">
+          <li class="opp"><span class="opp-n">01</span><span class="opp-t">Sponsored Lifestyle Content</span></li>
+          <li class="opp"><span class="opp-n">02</span><span class="opp-t">Instagram Reel &amp; Story Campaigns</span></li>
+          <li class="opp"><span class="opp-n">03</span><span class="opp-t">Brand Ambassadorships</span></li>
+          <li class="opp"><span class="opp-n">04</span><span class="opp-t">Apparel &amp; Lifestyle Collaborations</span></li>
+          <li class="opp"><span class="opp-n">05</span><span class="opp-t">User-Generated Content (UGC)</span></li>
+          <li class="opp"><span class="opp-n">06</span><span class="opp-t">Event Appearances &amp; Coverage</span></li>
+          <li class="opp"><span class="opp-n">07</span><span class="opp-t">Long-Term Creative Partnerships</span></li>
+          <li class="opp"><span class="opp-n">08</span><span class="opp-t">Custom Brand Campaigns</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- ═══════════════ BRAND FIT ═══════════════ -->
-    <section class="sec tint" id="brands" aria-labelledby="brandsTitle">
-      <div class="wrap fit-grid">
-        <div>
-          <span class="kicker">Brand Fit</span>
-          <h2 class="h" id="brandsTitle">Brands We Want to Work With</h2>
-          <p class="fit-statement">KAT CCI is interested in partnerships with organizations whose products and services support responsible firearm ownership, professional training, safety, confidence and education.</p>
-          <p class="standards"><strong>Our standard:</strong> every collaboration puts safety and education first and presents products honestly, the way they are actually used.</p>
-        </div>
-        <ul class="chips" aria-label="Partner categories">
-          <li>Firearms</li>
-          <li>Optics</li>
-          <li>Holsters</li>
-          <li>Hearing protection</li>
-          <li>Eye protection</li>
-          <li>Training equipment</li>
-          <li>Range equipment</li>
-          <li>Firearm storage &amp; safety products</li>
-          <li>Outdoor equipment</li>
-          <li>Professional apparel</li>
-          <li>Industry events</li>
-          <li>First-responder &amp; training organizations</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ═══════════════ FEATURED MEDIA (supporting) ═══════════════ -->
-    <section class="sec" id="featured" aria-labelledby="featuredTitle">
-      <div class="wrap">
-        <div class="fm">
-          <div>
-            <span class="kicker">Media</span>
-            <h2 class="h" id="featuredTitle">Featured Media</h2>
-            <p class="intro" id="featuredNote">Selected media, training content and partnership examples will be added here.</p>
-          </div>
-          <a class="btn btn-outline" href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            Follow KAT CCI on Instagram<span class="sr-only"> (opens in a new tab)</span>
-          </a>
-          <div class="media-grid" id="mediaGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ PARTNERSHIPS & FEATURES — hidden until PARTNERS has verified entries ═══════════════ -->
-    <section class="sec tint" id="partners" aria-labelledby="partnersTitle" hidden>
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">Track Record</span>
-          <h2 class="h" id="partnersTitle">Partnerships &amp; Features</h2>
-        </div>
-        <ul class="partners" id="partnersList"></ul>
-      </div>
-    </section>
-
-    <!-- ═══════════════ MEDIA KIT ═══════════════ -->
-    <section class="sec" id="media-kit" aria-labelledby="kitTitle" style="padding-top:0;">
-      <div class="wrap">
-        <div class="kit">
-          <div>
-            <span class="kicker">For Brands &amp; Media</span>
-            <h2 class="h" id="kitTitle">Media Kit</h2>
-            <p>For partnership inquiries, sponsorship opportunities, media requests and brand collaborations, contact KAT CCI.</p>
-          </div>
-          <div class="kit-act">
-            <a class="btn btn-brand" id="kitBtn" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">Request Media Kit</a>
-            <span class="kit-note">Opens an email to nora@katcci.com</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <!-- ═══════════════ CTA ═══════════════ -->
     <section class="sec dark contact" id="contact" aria-labelledby="contactTitle">
       <div class="wrap">
         <span class="kicker">Contact</span>
         <h2 class="h" id="contactTitle">Let’s Work Together</h2>
-        <p class="intro">Interested in partnering with KAT CCI? Tell us about your brand, organization, event or campaign.</p>
-        <div class="contact-card">
-          <div class="cl">Media &amp; Partnerships</div>
-          <a class="ce" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">nora@katcci.com</a>
-          <div class="btns">
-            <a class="btn btn-brand" id="contactEmail" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">Email KAT CCI</a>
-            <a class="btn btn-light" id="contactIg" href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">Visit Instagram<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
+        <p class="intro">KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships.</p>
+        <p class="intro rates">Customized collaboration packages and professional rates are available upon request.</p>
+        <div class="btns">
+          <a class="btn btn-brand" id="contactDiscuss" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">Discuss a Partnership</a>
+          <a class="btn btn-light" id="contactEmail" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">Email Nora</a>
         </div>
-        <p class="classes-link">Looking to take a class? <a href="/#upcoming">See upcoming classes</a></p>
+        <a class="ce" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">nora@katcci.com</a>
+        <p class="contact-meta"><span>Website: <a href="/">www.katcci.com</a></span><span>Instagram: <a href="https://www.instagram.com/katcci_" target="_blank" rel="noopener">@katcci_<span class="sr-only"> (opens in a new tab)</span></a></span></p>
       </div>
     </section>
+
+    <!-- ═══════════════ ANALYTICS ATTRIBUTION ═══════════════ -->
+    <div class="attrib">
+      <p class="wrap" id="attribution">Analytics sourced from Instagram Professional Dashboard and individual Reel view counts. Updated November 2026. Monthly reporting period: October 31–November 29, 2026.</p>
+    </div>
 
   </main>
 
@@ -683,174 +573,11 @@
 
   <!-- Mobile: quick access to the partnership contact (appears after the hero) -->
   <div class="quick" id="quick" aria-hidden="true">
-    <a class="btn btn-brand" tabindex="-1" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">Partnership Inquiries</a>
+    <a class="btn btn-brand" tabindex="-1" href="mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry">Discuss a Partnership</a>
   </div>
 
-  <!-- Media viewer (used only when FEATURED_MEDIA has photos or videos) -->
-  <dialog class="viewer" id="viewer" aria-label="Media viewer">
-    <div class="viewer-inner">
-      <button type="button" class="viewer-close" id="viewerClose" aria-label="Close">&times;</button>
-      <div class="viewer-media" id="viewerMedia"></div>
-      <div class="viewer-cap" id="viewerCap"></div>
-    </div>
-  </dialog>
-
   <script>
-    /* ════════════════════════════════════════════════════════════════════════
-       EDITABLE CONTENT: add ONLY verified / approved information.
-       Nothing from these lists is shown until an entry is added.
-
-       METRICS: verified audience figures, shown in "Audience & Reach".
-         { value: '12.4K', label: 'Instagram followers', source: 'Instagram Insights', asOf: 'Dec 2026' }
-         Entries missing value, label, source or asOf are ignored.
-
-       FEATURED_MEDIA: approved reels / photos / videos (files in /media-assets/).
-         { type: 'link',  href: 'https://www.instagram.com/reel/…', thumb: 'media-assets/x.jpg', alt: '…', title: '…', caption: '…' }
-         { type: 'photo', thumb: 'media-assets/x-800.jpg', src: 'media-assets/x-1600.jpg', alt: '…', title: '…' }
-         { type: 'video', src: 'media-assets/x.mp4', poster: 'media-assets/x.jpg', title: '…', captions: 'media-assets/x.vtt' }
-
-       PARTNERS: real, confirmed partnerships / features only. The section stays
-       hidden while this list is empty. Logos only with the company's permission.
-         { name: 'Company', type: 'Brand partnership · 2026', url: 'https://…', logo: 'media-assets/logo.png' }
-       ════════════════════════════════════════════════════════════════════════ */
-    const METRICS = [];
-    const FEATURED_MEDIA = [];
-    const PARTNERS = [];
-    /* ═══════════════════════════ END EDITABLE CONTENT ═══════════════════════════ */
-
     (function () {
-      const safeAsset = u => typeof u === 'string' && /^(media-assets\/[\w\-./]+|https:\/\/[^\s"'<>]+)$/.test(u) && !u.includes('..') ? u : '';
-      const safeHref = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '';
-      const text = v => typeof v === 'string' ? v.trim() : '';
-      function el(tag, cls, t) { const n = document.createElement(tag); if (cls) n.className = cls; if (t) n.textContent = t; return n; }
-      function hostName(href) {
-        try {
-          const h = new URL(href).hostname.replace(/^www\./, '');
-          return /instagram\.com$/.test(h) ? 'Instagram' : /youtube\.com$|youtu\.be$/.test(h) ? 'YouTube' : /facebook\.com$/.test(h) ? 'Facebook' : /tiktok\.com$/.test(h) ? 'TikTok' : h;
-        } catch (e) { return 'the original site'; }
-      }
-
-      /* ── Audience & Reach ── */
-      function renderMetrics(list) {
-        const box = document.getElementById('metrics');
-        box.textContent = '';
-        const ok = (Array.isArray(list) ? list : []).filter(m => m && text(m.value) && text(m.label) && text(m.source) && text(m.asOf));
-        ok.forEach(m => {
-          const d = el('div', 'metric');
-          d.appendChild(el('span', 'mv', text(m.value)));
-          d.appendChild(el('span', 'ml', text(m.label)));
-          d.appendChild(el('span', 'ms', text(m.source) + ' · ' + text(m.asOf)));
-          box.appendChild(d);
-        });
-        box.hidden = ok.length === 0;
-      }
-
-      /* ── Featured Media ── */
-      const playIcon = () => { const p = el('span', 'play'); p.setAttribute('aria-hidden', 'true'); p.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'; return p; };
-      function thumbImg(src, alt) { const i = el('img'); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; i.decoding = 'async'; i.width = 800; i.height = 500; return i; }
-      function body(item, src) {
-        const b = el('span', 'tile-body');
-        if (text(item.title)) b.appendChild(el('span', 'tile-title', text(item.title)));
-        if (text(item.caption)) b.appendChild(el('span', 'tile-cap', text(item.caption)));
-        if (src) b.appendChild(el('span', 'tile-src', src));
-        return b.childNodes.length ? b : null;
-      }
-      function tile(item) {
-        if (!item || typeof item !== 'object') return null;
-        if (item.type === 'link') {
-          const href = safeHref(item.href); if (!href) return null;
-          const a = el('a', 'tile'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
-          a.setAttribute('aria-label', (text(item.title) || 'View post') + ' (opens on ' + hostName(href) + ' in a new tab)');
-          const t = el('span', 'thumb'); const th = safeAsset(item.thumb);
-          if (th) t.appendChild(thumbImg(th, text(item.alt) || text(item.title)));
-          t.appendChild(playIcon()); a.appendChild(t);
-          const b = body(item, 'View on ' + hostName(href) + ' ↗'); if (b) a.appendChild(b);
-          return a;
-        }
-        if (item.type === 'photo' || item.type === 'video') {
-          const isVideo = item.type === 'video';
-          const full = safeAsset(item.src);
-          const th = safeAsset(isVideo ? item.poster : (item.thumb || item.src));
-          if (!full || (!isVideo && (!th || !text(item.alt)))) return null;
-          const btn = el('button', 'tile'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog');
-          btn.setAttribute('aria-label', (isVideo ? 'Play video: ' : 'View photo: ') + (text(item.title) || text(item.alt) || 'KAT CCI'));
-          const t = el('span', 'thumb');
-          if (th) t.appendChild(thumbImg(th, text(item.alt) || text(item.title)));
-          if (isVideo) t.appendChild(playIcon());
-          btn.appendChild(t);
-          const b = body(item); if (b) btn.appendChild(b);
-          btn.addEventListener('click', () => openViewer(item, btn));
-          return btn;
-        }
-        return null;
-      }
-      function renderMedia(list) {
-        const grid = document.getElementById('mediaGrid');
-        grid.textContent = '';
-        const tiles = (Array.isArray(list) ? list : []).map(tile).filter(Boolean);
-        tiles.forEach(t => grid.appendChild(t));
-        document.getElementById('featuredNote').textContent = tiles.length
-          ? 'Selected training content and media from KAT CCI.'
-          : 'Selected media, training content and partnership examples will be added here.';
-      }
-
-      /* ── Partnerships & Features ── */
-      function renderPartners(list) {
-        const sec = document.getElementById('partners');
-        const ul = document.getElementById('partnersList');
-        ul.textContent = '';
-        const ok = (Array.isArray(list) ? list : []).filter(p => p && text(p.name));
-        ok.forEach(p => {
-          const li = el('li');
-          const logo = safeAsset(p.logo);
-          if (logo) li.appendChild(thumbImg(logo, text(p.name) + ' logo'));
-          li.appendChild(el('span', 'pn', text(p.name)));
-          if (text(p.type)) li.appendChild(el('span', 'pt', text(p.type)));
-          const href = safeHref(p.url);
-          if (href) { const a = el('a', '', 'Learn more ↗'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); }
-          ul.appendChild(li);
-        });
-        sec.hidden = ok.length === 0;
-      }
-
-      /* ── viewer ── */
-      const dlg = document.getElementById('viewer');
-      const box = document.getElementById('viewerMedia');
-      const cap = document.getElementById('viewerCap');
-      let opener = null;
-      function openViewer(item, from) {
-        opener = from; box.textContent = ''; cap.textContent = '';
-        if (item.type === 'video') {
-          const v = el('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata';
-          const poster = safeAsset(item.poster); if (poster) v.poster = poster;
-          v.src = safeAsset(item.src);
-          const vtt = safeAsset(item.captions);
-          if (vtt) { const tr = el('track'); tr.kind = 'captions'; tr.src = vtt; tr.srclang = 'en'; tr.label = 'English'; tr.default = true; v.appendChild(tr); }
-          if (text(item.title)) v.setAttribute('aria-label', text(item.title));
-          box.appendChild(v);
-        } else {
-          const img = el('img'); img.src = safeAsset(item.src); img.alt = text(item.alt); box.appendChild(img);
-        }
-        if (text(item.title)) cap.appendChild(el('strong', '', text(item.title)));
-        if (text(item.caption)) cap.appendChild(el('span', '', text(item.caption)));
-        dlg.setAttribute('aria-label', text(item.title) || text(item.alt) || 'Media viewer');
-        if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-        document.getElementById('viewerClose').focus();
-        // Started by the visitor's own tap/click (never on page load).
-        const vid = box.querySelector('video');
-        if (vid) { const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); }
-      }
-      function closeViewer() { if (dlg.open) { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); } }
-      document.getElementById('viewerClose').addEventListener('click', closeViewer);
-      dlg.addEventListener('click', e => { if (e.target === dlg) closeViewer(); });
-      dlg.addEventListener('close', () => {
-        const v = box.querySelector('video');
-        if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
-        box.textContent = '';
-        if (opener && document.contains(opener)) opener.focus();
-        opener = null;
-      });
-
       /* ── mobile menu ── */
       const menuBtn = document.getElementById('menuBtn');
       const menu = document.getElementById('mobileMenu');
@@ -861,26 +588,52 @@
       });
       menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 
-      /* ── mobile quick-contact bar: shown after the hero, hidden while the contact sections are on screen ── */
+      const hasIO = 'IntersectionObserver' in window;
+
+      /* ── mobile quick-contact bar: shown after the hero, hidden at the contact section ── */
       const quick = document.getElementById('quick');
-      if ('IntersectionObserver' in window) {
-        const seen = {};
-        const io = new IntersectionObserver(entries => {
+      if (hasIO) {
+        const seen = { hero: true, contact: false };
+        const qio = new IntersectionObserver(entries => {
           entries.forEach(e => { seen[e.target.getAttribute('data-q')] = e.isIntersecting; });
-          const show = !seen.hero && !seen.kit && !seen.contact;
+          const show = !seen.hero && !seen.contact;
           quick.classList.toggle('show', show);
           quick.setAttribute('aria-hidden', show ? 'false' : 'true');
           quick.querySelector('a').tabIndex = show ? 0 : -1;
         });
-        [['.hero', 'hero'], ['#media-kit', 'kit'], ['#contact', 'contact']].forEach(([sel, k]) => {
-          const n = document.querySelector(sel); n.setAttribute('data-q', k); seen[k] = k === 'hero'; io.observe(n);
-        });
+        [['.hero', 'hero'], ['#contact', 'contact']].forEach(([sel, k]) => { const n = document.querySelector(sel); n.setAttribute('data-q', k); qio.observe(n); });
       }
 
-      renderMetrics(METRICS);
-      renderMedia(FEATURED_MEDIA);
-      renderPartners(PARTNERS);
-      window.KAT_MEDIA = { renderMetrics, renderMedia, renderPartners };
+      /* ── scroll-triggered count-up + bar/ring animation ──
+         Final values are already in the HTML, so the page reads correctly with no JavaScript,
+         without IntersectionObserver, or with prefers-reduced-motion (nothing animates then).
+         Each block animates once, the first time it scrolls into view, and is then unobserved. */
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !hasIO || !window.requestAnimationFrame) return;
+
+      const DURATION = 1500;
+      const fmt = (v, dec) => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      const show = (n, v) => { n.textContent = n.dataset.prefix + fmt(v, +n.dataset.dec) + n.dataset.suffix; };
+      const ease = t => 1 - Math.pow(1 - t, 3);
+      function countUp(n) {
+        const to = +n.dataset.to, t0 = performance.now();
+        (function frame(now) {
+          const t = Math.min(1, (now - t0) / DURATION);
+          show(n, t < 1 ? to * ease(t) : to);
+          if (t < 1) requestAnimationFrame(frame);
+        })(t0);
+      }
+
+      document.documentElement.classList.add('anim');
+      const blocks = document.querySelectorAll('[data-anim]');
+      blocks.forEach(b => b.querySelectorAll('.count').forEach(n => show(n, 0)));
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.count').forEach(countUp);
+      }), { rootMargin: '0px 0px -12% 0px' });
+      blocks.forEach(b => io.observe(b));
     })();
   </script>
 </body>
