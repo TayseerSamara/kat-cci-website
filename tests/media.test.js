@@ -224,6 +224,18 @@ async function newPage(browser, viewport, extra) {
       ok(!/\$|ratecard|partnership-rates|perday|\/day|deposit|Essential|Signature|Premium/i.test(flat), 'PDF contains no rates, prices, packages or link to the private rate card');
       ok(!/166K|145K|142K|110K|100K|Reel[1-8]|Top-PerformingContent/.test(flat), 'PDF shows only the three featured Reels (old eight-Reel chart removed)');
       ok(J([...new Set(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])]) === J(['nora@katcci.com']), 'PDF lists nora@katcci.com as the only email');
+      // every clickable link in the PDF (read back with Apple PDFKit: page, URL, visible text under the link)
+      const links = JSON.parse(require('child_process').execFileSync('osascript', ['-l', 'JavaScript', path.resolve(__dirname, 'media-kit', 'pdf-links.js'), file], { encoding: 'utf8' }));
+      const L = links.map(l => [l.page, l.url, l.text]);
+      FEATURED.forEach(([views, url]) => {
+        const hits = links.filter(l => l.url === url);
+        ok(hits.length === 1 && hits[0].page === 2 && hits[0].text.startsWith(views + ' views') && hits[0].w >= 90 && hits[0].h >= 160, `PDF: the ${views} cover card (image + view count) opens ${url}`);
+      });
+      ok(new Set(links.filter(l => /instagram\.com\/reel\//.test(l.url)).map(l => l.url)).size === 3 && links.filter(l => /instagram\.com\/reel\//.test(l.url)).length === 3, 'PDF: three Reel links, no URL reused');
+      ok(J(L.filter(l => l[1].startsWith('mailto:'))) === J([[3, 'mailto:nora@katcci.com', 'nora@katcci.com']]), 'PDF: nora@katcci.com is a mailto:nora@katcci.com link (visible text unchanged)');
+      ok(links.some(l => l.url === 'https://www.katcci.com/media' && /^View the interactive Media Kit https:\/\/www\.katcci\.com\/media/.test(l.text)), 'PDF: “View the interactive Media Kit” links to https://www.katcci.com/media');
+      ok(links.some(l => l.url === 'https://www.katcci.com/' && l.text === 'www.katcci.com') && links.some(l => l.url === IG && l.text === '@katcci_'), 'PDF: website and Instagram references are still there (and clickable)');
+      ok(links.length === 7 && links.every(l => /^(https:\/\/(www\.)?(katcci\.com|instagram\.com)\/|mailto:nora@katcci\.com$)/.test(l.url)), 'PDF: 7 links in total, all to katcci.com, Instagram or Nora');
     }
     const src = fs.readFileSync(path.resolve(__dirname, 'media-kit', 'media-kit.html'), 'utf8');
     ok(!/partnership-rates|\$\d/.test(src), 'PDF source has no prices and no rate-card link');

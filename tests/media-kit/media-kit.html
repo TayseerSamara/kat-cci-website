@@ -119,6 +119,12 @@
     .cta dt { font-size: 7pt; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,.55); font-weight: 800; }
     .cta dd { color: #fff; font-weight: 700; font-size: 10.5pt; }
     .cta dd.mail { color: var(--rose-light); }
+    .cta dd a { color: inherit; text-decoration: none; }
+    .cta dd.mail a { text-decoration: underline; text-decoration-color: rgba(196,136,143,.6); text-underline-offset: 3px; }
+    .kit-web { margin-top: 12px; display: flex; align-items: center; gap: 14px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink); }
+    .kit-web span { font-weight: 800; font-size: 10.5pt; }
+    .kit-web b { font-weight: 600; font-size: 9.5pt; color: var(--rose-ink); text-decoration: underline; text-underline-offset: 3px; }
+    .kit-web i { margin-left: auto; font-style: normal; color: var(--rose); font-size: 14pt; }
     .attrib { margin-top: 12px; font-size: 7.5pt; color: var(--muted); }
   </style>
 </head>
@@ -283,11 +289,12 @@
           <p class="rates">Customized collaboration packages and professional rates are available upon request.</p>
         </div>
         <dl>
-          <div><dt>Website</dt><dd>www.katcci.com</dd></div>
-          <div><dt>Instagram</dt><dd>@katcci_</dd></div>
-          <div><dt>Media &amp; Partnership Inquiries</dt><dd class="mail">nora@katcci.com</dd></div>
+          <div><dt>Website</dt><dd><a id="pdfSite" href="https://www.katcci.com">www.katcci.com</a></dd></div>
+          <div><dt>Instagram</dt><dd><a id="pdfIg" href="https://www.instagram.com/katcci_">@katcci_</a></dd></div>
+          <div><dt>Media &amp; Partnership Inquiries</dt><dd class="mail"><a id="pdfMail" href="mailto:nora@katcci.com">nora@katcci.com</a></dd></div>
         </dl>
       </div>
+      <a class="kit-web" id="pdfMedia" href="https://www.katcci.com/media"><span>View the interactive Media Kit</span><b>https://www.katcci.com/media</b><i aria-hidden="true">→</i></a>
       <p class="attrib" id="attribution">Analytics sourced from Instagram Professional Dashboard and individual Reel view counts. Updated November 2026. Monthly reporting period: October 31–November 29, 2026.</p>
       </div>
     </div>
