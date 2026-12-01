@@ -1,4 +1,4 @@
-// /media — KAT CCI Social Media Performance dashboard (Media & Brand Partnerships): exact supplied figures only,
+// /media — KAT CCI Media & Brand Partnerships (social-media performance dashboard): exact supplied figures only,
 // scroll-triggered count-up / bar / ring animation that runs once, prefers-reduced-motion, contact
 // (nora@katcci.com only), navigation, mobile layout, accessibility, and no contact with Stripe /
 // Firestore writes / EmailJS / Formspree. Google is stubbed (google-stub.js).
@@ -53,10 +53,11 @@ async function newPage(browser, viewport, extra) {
     const { ctx, page, st } = await newPage(browser, { width: 1366, height: 900 }, { reducedMotion: 'reduce' });
     const res = await page.goto(SITE + '/media', { waitUntil: 'load' });
     ok(res.status() === 200, '/media serves the page (200)');
-    ok(await page.title() === 'KAT CCI Media & Brand Partnerships | Firearms Training & Education', 'title: KAT CCI Media & Brand Partnerships | Firearms Training & Education');
-    ok(await page.getAttribute('meta[name="description"]', 'content') === 'Partner with KAT CCI for firearms education, training content, product demonstrations, events and brand collaborations.', 'meta description unchanged');
+    ok(await page.title() === 'KAT CCI | Media & Brand Partnerships', 'title: KAT CCI | Media & Brand Partnerships');
+    ok(await page.getAttribute('meta[name="description"]', 'content') === 'KAT CCI media kit: Instagram reach, audience demographics, top-performing content and brand partnership opportunities for lifestyle, apparel, outdoor and safety-education brands.', 'meta description describes the media kit');
+    ok(!(await page.$('meta[name="robots"]')) && !(await page.$('meta[name="googlebot"]')), '/media is indexable (no robots noindex)');
     ok(await page.getAttribute('link[rel="canonical"]', 'href') === 'https://www.katcci.com/media' && await page.getAttribute('meta[property="og:image"]', 'content') === 'https://www.katcci.com/kat-cci-logo.png', 'canonical + share preview (logo only)');
-    ok(norm(await page.textContent('h1')).replace(/ /g, ' ') === 'KAT CCI | Social Media Performance', 'hero: KAT CCI | Social Media Performance');
+    ok(norm(await page.textContent('h1')).replace(/ /g, ' ') === 'KAT CCI | Media & Brand Partnerships', 'hero: KAT CCI | Media & Brand Partnerships');
     ok(norm(await page.textContent('.hero .sub')) === 'Digital Reach & Audience Growth', 'hero subheading: Digital Reach & Audience Growth');
     ok(norm(await page.textContent('.hero .lede')) === 'KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content with a growing domestic and international digital audience.', 'hero supporting copy matches');
     const h2 = await page.$$eval('main h2', els => els.filter(e => e.offsetParent).map(e => e.textContent.trim()));
@@ -103,8 +104,9 @@ async function newPage(browser, viewport, extra) {
 
     // CTA + contact
     ok(norm(await page.textContent('#contact')).includes('KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships. Customized collaboration packages and professional rates are available upon request.'), 'Let’s Work Together copy matches');
-    ok(norm(await page.textContent('#contactDiscuss')) === 'Discuss a Partnership' && norm(await page.textContent('#contactEmail')) === 'Email Nora' && await page.getAttribute('#contactDiscuss', 'href') === MAILTO && await page.getAttribute('#contactEmail', 'href') === MAILTO, 'buttons: DISCUSS A PARTNERSHIP + EMAIL NORA → nora@katcci.com');
-    ok(norm(await page.textContent('#contact .ce')) === 'nora@katcci.com' && J(await page.$$eval('.contact-meta > span', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()))) === J(['Website: www.katcci.com', 'Instagram: @katcci_ (opens in a new tab)']) && await page.getAttribute('.contact-meta a[href="/"]', 'href') === '/', 'shows nora@katcci.com · Website www.katcci.com · Instagram @katcci_');
+    ok(norm(await page.textContent('#contactDiscuss')) === 'Discuss a Partnership' && await page.getAttribute('#contactDiscuss', 'href') === MAILTO && await page.$$eval('#contact .btn', e => e.length) === 1, 'CTA button: DISCUSS A PARTNERSHIP → nora@katcci.com');
+    ok(J(await page.$$eval('.contact-list > div', e => e.map(x => x.querySelector('dt').textContent + ': ' + x.querySelector('dd').textContent.replace(/\s+/g, ' ').trim()))) === J(['Website: www.katcci.com', 'Instagram: @katcci_ (opens in a new tab)', 'Media & Partnership Inquiries: nora@katcci.com']) && await page.getAttribute('.contact-list a[href="/"]', 'href') === '/', 'shows Website www.katcci.com · Instagram @katcci_ · Media & Partnership Inquiries nora@katcci.com');
+    ok(!/partnership-rates|rate card|\$\s?\d/i.test(await page.content()), 'the private rate card is not linked or exposed (no /partnership-rates link, no prices)');
     const mails = await page.$$eval('a[href^="mailto:"]', els => els.map(a => a.getAttribute('href')));
     ok(mails.length >= 4 && mails.every(m => m === MAILTO), `all ${mails.length} email links go to nora@katcci.com with subject “KAT CCI Media & Partnership Inquiry”`);
     const emails = [...new Set((await page.content()).match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])];
@@ -193,7 +195,7 @@ async function newPage(browser, viewport, extra) {
       ok(norm(await page.$eval('#mobileMenu a[href="/media"]', a => a.textContent)) === 'Media & Partnerships' && norm(await page.$eval('footer a[href="/media"]', a => a.textContent)) === 'Media & Partnerships', 'home mobile menu + footer: Media & Partnerships');
       await page.click('header nav a[href="/media"]');
       await page.waitForURL(/\/media$/);
-      ok(/Social Media Performance/.test(await page.textContent('h1')), 'clicking it opens the Social Media Performance page');
+      ok(/Media & Brand Partnerships/.test(await page.textContent('h1')), 'clicking it opens the Media & Brand Partnerships page');
     }
     ok(st.errors.length === 0, `${w}px: no JavaScript errors ` + st.errors.join(' | '));
     await ctx.close();
@@ -213,7 +215,7 @@ async function newPage(browser, viewport, extra) {
     const stacked = await page.$eval('.reel', r => r.querySelector('.hb-t').getBoundingClientRect().top >= r.querySelector('.rk').getBoundingClientRect().bottom - 1);
     ok(stacked === (w <= 700), `${w}px: Reel bars ${w <= 700 ? 'stacked under label + value' : 'inline between rank and value'}`);
     if (w < 700) {
-      const small = await page.$$eval('.btn, #menuBtn, #contact .ce, .contact-meta a', els => els.filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent.trim()));
+      const small = await page.$$eval('.btn, #menuBtn, .contact-list a', els => els.filter(e => e.offsetParent).filter(e => e.getBoundingClientRect().height < 44).map(e => e.textContent.trim()));
       ok(small.length === 0, `${w}px: every button and contact link at least 44px high ${small.join(', ')}`);
       const h1 = await page.$eval('h1', e => parseFloat(getComputedStyle(e).fontSize));
       const p = await page.$eval('.hero .lede', e => parseFloat(getComputedStyle(e).fontSize));
