@@ -9,7 +9,6 @@ const { stubGoogle } = require('./google-stub');
 
 const SITE = process.env.SITE || 'http://localhost:5058';
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const LOGO = fs.readFileSync(path.resolve(__dirname, '..', 'kat-cci-logo.png'));
 const MAILTO = 'mailto:nora@katcci.com?subject=KAT%20CCI%20Media%20%26%20Partnership%20Inquiry';
 const IG = 'https://www.instagram.com/katcci_';
 let fails = 0;
@@ -21,11 +20,7 @@ async function newPage(browser, viewport, extra) {
   await stubGoogle(ctx);
   const st = { errors: [], forbidden: [], assets: [] };
   await ctx.route(/^https:\/\/([a-z0-9-]+\.)*(stripe\.com|emailjs\.com|formspree\.io)\/|Firestore\/Write/, r => { st.forbidden.push(r.request().url()); r.abort(); });
-  await ctx.route(/\/media-assets\//, r => {
-    st.assets.push(r.request().url());
-    if (/\.(jpg|png)$/.test(r.request().url())) return r.fulfill({ status: 200, contentType: 'image/png', body: LOGO });
-    return r.fulfill({ status: 404, body: '' });
-  });
+  await ctx.route(/\/media-assets\//, r => { st.assets.push(r.request().url()); return r.continue(); });
   const page = await ctx.newPage();
   page.on('pageerror', e => st.errors.push(e.message));
   return { ctx, page, st };
@@ -61,7 +56,24 @@ async function newPage(browser, viewport, extra) {
     ok(norm(await page.textContent('.hero .sub')) === 'Digital Reach & Audience Growth', 'hero subheading: Digital Reach & Audience Growth');
     ok(norm(await page.textContent('.hero .lede')) === 'KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content with a growing domestic and international digital audience.', 'hero supporting copy matches');
     const h2 = await page.$$eval('main h2', els => els.filter(e => e.offsetParent).map(e => e.textContent.trim()));
-    ok(J(h2) === J(['Headline Metrics', 'Top-Performing Content', 'Audience Demographics', 'Global Audience', 'Audience Languages', 'Digital Presence', 'Partnership Opportunities', 'Let’s Work Together']), 'sections in order: ' + h2.join(' · '));
+    ok(J(h2) === J(['Meet the Founder', 'Headline Metrics', 'Top-Performing Content', 'Audience Demographics', 'Global Audience', 'Audience Languages', 'Digital Presence', 'Partnership Opportunities', 'Let’s Work Together']), 'sections in order: ' + h2.join(' · '));
+
+    ok(norm(await page.textContent('#founder .role')) === 'Certified Instructor & Lifestyle Creator' &&
+       J(await page.$$eval('#founder .founder-copy p:not(.role):not(.values)', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()))) === J([
+         'KAT CCI combines professional firearms education with authentic lifestyle content, confidence, personality and community engagement.',
+         'Through hands-on instruction and a growing digital platform, KAT CCI has developed a distinctive voice that connects professional education with lifestyle storytelling and brand partnership opportunities.']) &&
+       norm(await page.textContent('#founder .values')) === 'Education. Confidence. Authenticity. Empowerment.', 'Meet the Founder: title, role, two paragraphs and values line match');
+    const order = await page.$$eval('main > section', els => els.map(e => e.id || e.className.split(' ')[0]));
+    ok(order.indexOf('founder') === 1 && order.indexOf('metrics') === 2, 'Meet the Founder sits right after the hero, before the headline metrics');
+    const photos = await page.$$eval('main img', els => els.map(i => ({ src: i.getAttribute('src'), sec: i.closest('section').id, alt: i.alt, lazy: i.loading, srcset: i.getAttribute('srcset') || '' })));
+    ok(J(photos.map(p => [p.sec, p.src])) === J([['founder', 'media-assets/founder-classroom-1080.webp'], ['presence', 'media-assets/range-target-1080.webp'], ['opportunities', 'media-assets/lifestyle-wall-1080.webp']]), 'photos: classroom → Meet the Founder, range/target → Digital Presence, lifestyle wall → Partnership Opportunities');
+    ok(photos.every(p => p.alt.length > 20 && /640w/.test(p.srcset) && /1080w/.test(p.srcset)) && photos[0].lazy !== 'lazy' && photos.slice(1).every(p => p.lazy === 'lazy'), 'photos have descriptive alt text and responsive sizes; founder photo loads first, the others lazily');
+    ok(await page.$eval('#founder img', i => i.complete && i.naturalWidth > 0 && /founder-classroom-(640|1080)\.webp$/.test(i.currentSrc)), 'founder photo loads with the page (responsive size)');
+    ok(await page.$$eval('#heroKit, #contactKit', els => els.map(a => a.getAttribute('href') + '|' + a.getAttribute('download')).join(',')) === '/media-kit.pdf|KAT-CCI-Media-Kit.pdf,/media-kit.pdf|KAT-CCI-Media-Kit.pdf', 'Download Media Kit (PDF) in the hero and the CTA');
+    const pdf = await page.request.get(SITE + '/media-kit.pdf');
+    const pdfBody = await pdf.body();
+    ok(pdf.status() === 200 && /application\/pdf/.test(pdf.headers()['content-type'] || '') && pdfBody.slice(0, 5).toString() === '%PDF-' && pdfBody.length < 2.5e6, `/media-kit.pdf is served as a PDF (${Math.round(pdfBody.length / 1024)} KB)`);
+    ok(await page.$$eval('.reel a, .reel-link', e => e.length) === 0 && await page.$$eval('.reel.linked', e => e.length) === 0, 'Reel bars are not clickable yet (no Reel URLs provided)');
 
     ok(J(await page.$$eval('.kpi', els => els.map(e => [e.querySelector('.kpi-v .sr-only').textContent, e.querySelector('.kpi-l').textContent]))) === J(KPIS), 'four headline KPIs: 28,201 · 467,666 · 203,506 · 35,600+ with their labels');
     ok(J(await page.$$eval('.stat', els => els.map(e => [e.querySelector('.stat-v .sr-only').textContent, e.querySelector('.stat-l').textContent]))) === J(SECONDARY), 'six secondary metrics: 428,000 · 39,000 · 13,000 · 517 · 1,717 · 6.5%');
@@ -100,7 +112,7 @@ async function newPage(browser, viewport, extra) {
     const extra = nums.filter(n => !allowed.includes(n));
     ok(extra.length === 0, 'every number shown is one of the supplied figures ' + extra.join(', '));
     ok(await page.$$eval('main canvas, main video, main iframe', e => e.length) === 0 && J(await page.$$eval('script[src]', e => e.map(x => new URL(x.src).hostname))) === J(['www.googletagmanager.com']), 'no charting library, canvas, video or embeds (plain HTML/CSS/SVG + a small script)');
-    ok(await page.$$eval('img', els => els.every(i => /kat-cci-logo\.png$/.test(i.src))), 'only the KAT CCI logo is used (no stock images or third-party logos)');
+    ok(await page.$$eval('img', els => els.every(i => /kat-cci-logo\.png$|\/media-assets\/(founder-classroom|range-target|lifestyle-wall)-1080\.webp$/.test(i.src))), 'only the KAT CCI logo and the three approved KAT photos are used (no stock images or third-party logos)');
 
     // CTA + contact
     ok(norm(await page.textContent('#contact')).includes('KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships. Customized collaboration packages and professional rates are available upon request.'), 'Let’s Work Together copy matches');
@@ -137,15 +149,17 @@ async function newPage(browser, viewport, extra) {
     await page.waitForTimeout(150);
     ok(await page.evaluate(() => document.documentElement.classList.contains('anim')), 'animation enabled (html.anim)');
     ok(J(await shown(page, '.reel .count')) === J(REELS.map(() => '0K')) && await page.$eval('.reel .hb-t i', i => i.getBoundingClientRect().width) === 0 && !(await page.$eval('#top-content [data-anim]', e => e.classList.contains('in'))), 'below the fold: Reel counters wait at 0 and bars at zero width');
-    await page.waitForTimeout(1900);
-    ok(J(await shown(page, '.kpi .count')) === J(KPIS.map(k => k[0])), 'headline KPIs (in view on load) counted up to 28,201 · 467,666 · 203,506 · 35,600+');
-
-    await scrollTo(page, '#secondary');
+    ok(J(await shown(page, '.kpi .count')) === J(KPIS.map(() => '0')) || J(await shown(page, '.kpi .count')) === J(KPIS.map((k, i) => i === 3 ? '0+' : '0')), 'headline KPIs wait at 0 below Meet the Founder');
+    await scrollTo(page, '.kpis');
     await page.waitForTimeout(450);
-    const mid = await shown(page, '.stat .count');
-    const midN = parseFloat(mid[0].replace(/,/g, ''));
-    ok(/^\d{1,3}(,\d{3})*$/.test(mid[0]) && midN > 0 && midN < 428000 && /^\d\.\d%$/.test(mid[5]), `mid-animation values are comma-formatted (${mid[0]}) and growth counts with one decimal (${mid[5]})`);
-    await page.waitForTimeout(1600);
+    const kmid = (await shown(page, '.kpi .count'))[1];
+    const smid = await shown(page, '.stat .count');
+    const smidN = parseFloat(smid[0].replace(/,/g, ''));
+    ok(/^\d{1,3}(,\d{3})*$/.test(smid[0]) && smidN > 0 && smidN < 428000 && /^\d\.\d%$/.test(smid[5]) && smid[5] !== '6.5%', `secondary metrics count up in the same scroll: comma-formatted (${smid[0]}), growth with one decimal (${smid[5]})`);
+    ok(/^\d{1,3}(,\d{3})*$/.test(kmid) && +kmid.replace(/,/g, '') > 0 && +kmid.replace(/,/g, '') < 467666, `headline KPIs count up from 0 once scrolled into view (467,666 at ${kmid} after 0.45 s, comma-formatted)`);
+    await page.waitForTimeout(1500);
+    ok(J(await shown(page, '.kpi .count')) === J(KPIS.map(k => k[0])), 'headline KPIs land on 28,201 · 467,666 · 203,506 · 35,600+');
+
     ok(J(await shown(page, '.stat .count')) === J(SECONDARY.map(s => s[0])), 'secondary metrics finish exactly on 428,000 · 39,000 · 13,000 · 517 · 1,717 · 6.5%');
 
     await scrollTo(page, '.reels');
@@ -184,6 +198,48 @@ async function newPage(browser, viewport, extra) {
     await ctx.close();
   }
 
+  console.log('Clickable Reel bars (sample URLs, test browser only)');
+  {
+    const { ctx, page, st } = await newPage(browser, { width: 1366, height: 900 }, { reducedMotion: 'reduce' });
+    await page.goto(SITE + '/media', { waitUntil: 'load' });
+    const sample = ['https://www.instagram.com/reel/TESTONE1/', 'https://www.instagram.com/reel/TESTTWO2/', 'javascript:alert(1)', 'https://evil.example.com/reel/x/', '', 'https://www.instagram.com/p/TESTSIX6/', 'https://instagram.com/reel/TEST7/?igsh=abc', 'http://www.instagram.com/reel/INSECURE/'];
+    await page.evaluate(u => window.KAT_MEDIA.linkReels(u), sample);
+    const links = await page.$$eval('.reel', els => els.map(li => { const a = li.querySelector('a.reel-link'); return a ? [a.getAttribute('href'), a.target, a.rel, a.getAttribute('aria-label')] : null; }));
+    ok(J(links.map(l => l && l[0])) === J([sample[0], sample[1], null, null, null, sample[5], sample[6], null]), 'only real https Instagram Reel/post URLs become links; unsafe, foreign, empty or http entries stay plain');
+    ok(links.filter(Boolean).every(l => l[1] === '_blank' && /noopener/.test(l[2])) && links[0][3] === 'Watch Reel 1 on Instagram (341K views, opens in a new tab)', 'links open Instagram in a new tab with a descriptive label');
+    const box = await page.$eval('.reel', li => { const r = li.getBoundingClientRect(), a = li.querySelector('.reel-link').getBoundingClientRect(); return a.width >= r.width && a.height >= r.height; });
+    ok(box && await page.$$eval('.reel.linked', e => e.length) === 4, 'the whole bar row is the click target; linked rows are marked');
+    await page.evaluate(() => window.KAT_MEDIA.linkReels([]));
+    ok(await page.$$eval('.reel-link', e => e.length) === 0, 'clearing the list makes the bars non-clickable again');
+    ok(st.errors.length === 0, 'no JavaScript errors ' + st.errors.join(' | '));
+    await ctx.close();
+  }
+
+  console.log('Public Media Kit PDF (no rates)');
+  {
+    const file = path.resolve(__dirname, '..', 'media-kit.pdf');
+    let text = null, pages = 0;
+    try {
+      const out = require('child_process').execFileSync('osascript', ['-l', 'JavaScript', '-e',
+        `ObjC.import("PDFKit"); const d = $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(${JSON.stringify(file)})); d.pageCount + "\\n" + d.string.js`], { encoding: 'utf8' });
+      pages = parseInt(out, 10); text = out.slice(out.indexOf('\n') + 1);
+    } catch (e) { text = null; }
+    if (text === null) console.log('  SKIPPED — PDF text extraction needs macOS PDFKit');
+    else {
+      const flat = text.replace(/\s+/g, '');
+      ok(pages === 3, `media-kit.pdf has 3 pages (${pages})`);
+      const must = ['KATCCI|Media&BrandPartnerships', 'DigitalReach&AudienceGrowth', 'MeettheFounder', 'CertifiedInstructor&LifestyleCreator', 'Education.Confidence.Authenticity.Empowerment.',
+        ...KPIS.flat(), ...SECONDARY.flat(), '1.39M+', ...REELS.map(v => v + 'Kviews'), 'Male96.4%', 'Female3.6%', ...AGE.flat(), '62.7%oftheaudienceisbetweentheagesof35and54.',
+        ...MARKETS.flat(), ...LANGS.flat(), ...OPPS, 'Let’sWorkTogether', 'Customizedcollaborationpackagesandprofessionalratesareavailableuponrequest.', 'www.katcci.com', '@katcci_', 'nora@katcci.com', ATTRIB];
+      const missing = must.map(m => m.replace(/\s+/g, '')).filter(m => !flat.includes(m));
+      ok(missing.length === 0, 'PDF carries the same figures and copy as /media ' + missing.join(' · '));
+      ok(!/\$|ratecard|partnership-rates|perday|\/day|deposit|Essential|Signature|Premium/i.test(flat), 'PDF contains no rates, prices, packages or link to the private rate card');
+      ok(J([...new Set(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])]) === J(['nora@katcci.com']), 'PDF lists nora@katcci.com as the only email');
+    }
+    const src = fs.readFileSync(path.resolve(__dirname, 'media-kit', 'media-kit.html'), 'utf8');
+    ok(!/partnership-rates|\$\d/.test(src), 'PDF source has no prices and no rate-card link');
+  }
+
   console.log('Home page navigation');
   for (const [w, label] of [[1366, 'Media & Partnerships'], [820, 'Media']]) {
     const { ctx, page, st } = await newPage(browser, { width: w, height: 900 });
@@ -209,9 +265,11 @@ async function newPage(browser, viewport, extra) {
     const cols = sel => page.evaluate(s => getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length, sel);
     ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, `${w}px: no horizontal scrolling`);
     const k = await cols('.kpis'), s = await cols('.stats'), o = await cols('.opps');
-    ok(k === (w < 360 ? 1 : w <= 1000 ? 2 : 4) && s === (w <= 700 ? 2 : w <= 1000 ? 3 : 6) && o === (w <= 700 ? 1 : w <= 1000 ? 2 : 4), `${w}px: KPIs in ${k}, metrics in ${s}, opportunities in ${o} column(s)`);
+    ok(k === (w < 360 ? 1 : w <= 1000 ? 2 : 4) && s === (w <= 700 ? 2 : w <= 1000 ? 3 : 6) && o === (w <= 1000 ? 1 : 2), `${w}px: KPIs in ${k}, metrics in ${s}, opportunities in ${o} column(s)`);
     const clipped = await page.$$eval('.kpi-v, .stat-v, .hbars li, .reel, .legend li', els => els.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim().slice(0, 20)));
     ok(clipped.length === 0, `${w}px: no number or label is cut off ${clipped.join(', ')}`);
+    const ratios = await page.$$eval('.photo', els => els.map(f => { const r = f.getBoundingClientRect(), i = f.querySelector('img'); return [f.className.split(' ')[1], +(r.width / r.height).toFixed(3), getComputedStyle(i).objectPosition, r.right <= innerWidth + 0.5]; }));
+    ok(J(ratios) === J([['photo-founder', 0.8, '50% 38%', true], ['photo-range', 0.8, '60% 30%', true], ['photo-wall', 0.563, '50% 50%', true]]), `${w}px: photos keep the same framing (founder 4:5, range 4:5, lifestyle wall uncropped 9:16)`);
     const stacked = await page.$eval('.reel', r => r.querySelector('.hb-t').getBoundingClientRect().top >= r.querySelector('.rk').getBoundingClientRect().bottom - 1);
     ok(stacked === (w <= 700), `${w}px: Reel bars ${w <= 700 ? 'stacked under label + value' : 'inline between rank and value'}`);
     if (w < 700) {

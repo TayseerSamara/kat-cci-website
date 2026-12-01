@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!-- Print source for the public /media-kit.pdf (built by tests/media-kit/build.js).
+     Lives under tests/ so Firebase Hosting never publishes it; only the PDF is published.
+     PUBLIC document: no rates, prices or links to the private rate card. Figures must match /media. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>KAT CCI | Media &amp; Brand Partnerships — Media Kit</title>
+  <style>
+    @page { size: Letter; margin: 0; }
+    :root {
+      --ink: #161618; --text: #3a3a40; --muted: #5f5f68; --line: #e7e5e4; --track: #eeeae8;
+      --rose: #b06a75; --rose-ink: #8f4f5a; --rose-light: #c4888f; --cream: #faf8f6; --bar: #2b2b30;
+      --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: -apple-system, 'Segoe UI', system-ui, sans-serif; color: var(--text); font-size: 10.5pt; line-height: 1.5; }
+    .page { width: 8.5in; height: 11in; position: relative; overflow: hidden; background: var(--cream); page-break-after: always; display: flex; flex-direction: column; }
+    .page:last-child { page-break-after: auto; }
+    .pad { padding: 0 0.6in; }
+    .num { font-variant-numeric: tabular-nums lining-nums; }
+    h2 { font-family: var(--display); font-weight: 600; color: var(--ink); font-size: 21pt; line-height: 1.15; letter-spacing: -.2px; }
+    .kicker { display: block; color: var(--rose-ink); font-size: 7.5pt; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 6px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .foot { margin-top: auto; padding: 14px 0.6in 22px; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); }
+    .foot b { color: var(--ink); letter-spacing: 1.4px; }
+
+    /* page 1 */
+    .cover { background: radial-gradient(520px 300px at 92% 0%, rgba(176,106,117,.35), transparent 70%), #121214; color: rgba(255,255,255,.8); padding: 0.5in 0.6in 0.42in; }
+    .cover-top { display: flex; justify-content: space-between; align-items: center; }
+    .cover-top img { height: 54px; }
+    .cover-top span { font-size: 7.5pt; letter-spacing: 2px; font-weight: 800; color: var(--rose-light); text-transform: uppercase; }
+    .cover h1 { margin-top: 30px; font-family: var(--display); font-weight: 600; color: #fff; font-size: 33pt; line-height: 1.06; letter-spacing: -.5px; }
+    .cover h1 .sep { color: var(--rose-light); font-weight: 400; }
+    .cover .sub { margin-top: 10px; color: #fff; font-weight: 700; font-size: 12.5pt; }
+    .cover .lede { margin-top: 8px; max-width: 5.6in; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: -26px; position: relative; }
+    .kpi { padding: 16px 14px 14px; box-shadow: 0 8px 22px rgba(22,22,24,.08); border-top: 3px solid var(--rose); }
+    .kpi .v { font-size: 20pt; font-weight: 700; color: var(--ink); letter-spacing: -.5px; line-height: 1.1; }
+    .kpi .l { margin-top: 4px; font-size: 8.5pt; font-weight: 600; color: var(--muted); }
+    .founder { display: grid; grid-template-columns: 2.25in 1fr; gap: 0.38in; align-items: center; margin-top: 0.3in; }
+    .founder figure { aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; }
+    .founder img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
+    .founder .role { margin-top: 6px; color: var(--rose-ink); font-weight: 700; font-size: 11.5pt; }
+    .founder p { margin-top: 9px; }
+    .founder .values { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--display); color: var(--ink); font-size: 12.5pt; }
+
+    /* page 2 */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; }
+    .stat { padding: 13px 16px; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+    .stat:nth-child(3n+1) { border-left: 0; }
+    .stat:nth-child(-n+3) { border-top: 0; }
+    .stat .v { font-size: 15pt; font-weight: 700; color: var(--ink); }
+    .stat .v .up { color: var(--rose); font-size: 10pt; }
+    .stat .l { font-size: 8.5pt; color: var(--muted); }
+    .sec { margin-top: 0.22in; }
+    .sec.roomy { margin-top: 0.26in; }
+    .lead-line { margin-top: 4px; font-size: 11pt; color: var(--text); }
+    .lead-line b { color: var(--ink); }
+    .reels { list-style: none; padding: 12px 18px; margin-top: 10px; display: grid; gap: 6px; }
+    .reel { display: grid; grid-template-columns: 0.6in 1fr 0.85in; gap: 12px; align-items: center; font-size: 9pt; }
+    .reel .rk { color: var(--muted); font-weight: 600; }
+    .reel .rv { text-align: right; font-weight: 700; color: var(--ink); }
+    .t { height: 7px; border-radius: 9px; background: var(--track); overflow: hidden; }
+    .t i { display: block; height: 100%; border-radius: 9px; background: var(--bar); }
+    .reel.top .t { height: 10px; }
+    .reel.top .t i { background: linear-gradient(90deg, var(--rose-ink), var(--rose)); }
+    .reel.top .rk, .reel.top .rv { color: var(--rose-ink); font-weight: 800; }
+    .note { font-size: 7.5pt; color: var(--muted); margin-top: 2px; }
+    .demo { display: grid; grid-template-columns: 3in 1fr; gap: 12px; margin-top: 12px; }
+    .demo .card { padding: 14px 18px; }
+    .demo h3, .two h3 { font-size: 7.5pt; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 10px; }
+    .gender { display: flex; align-items: center; gap: 16px; }
+    .donut { width: 1.2in; height: 1.2in; transform: rotate(-90deg); flex-shrink: 0; }
+    .donut circle { fill: none; stroke-width: 14; }
+    .legend { list-style: none; display: grid; gap: 10px; font-size: 10pt; flex: 1; }
+    .legend li { display: flex; align-items: center; gap: 7px; }
+    .legend i { width: 9px; height: 9px; border-radius: 3px; }
+    .legend b { margin-left: auto; padding-left: 10px; color: var(--ink); font-size: 12pt; }
+    .bars { list-style: none; display: grid; gap: 6px; }
+    .bars li { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: 9pt; }
+    .bars li span:first-child { font-weight: 600; color: var(--ink); }
+    .bars li b { color: var(--ink); }
+    .bars .t { grid-column: 1 / -1; }
+    .bars li.focus b { color: var(--rose-ink); }
+    .bars li.focus .t i { background: var(--rose); }
+    .callout { margin-top: 10px; padding: 8px 12px; border-left: 3px solid var(--rose); background: #fbf5f6; border-radius: 0 8px 8px 0; color: var(--ink); font-size: 9.5pt; }
+    .callout b { font-family: var(--display); color: var(--rose-ink); font-size: 14pt; margin-right: 3px; }
+
+    /* page 3 */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .two .card { padding: 14px 18px; }
+    .presence { display: grid; grid-template-columns: 1.9in 1fr; gap: 0.3in; align-items: center; }
+    .presence figure { aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; }
+    .presence img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block; }
+    .presence p { margin-top: 8px; font-family: var(--display); font-size: 11.5pt; line-height: 1.5; color: var(--ink); }
+    .opps-row { display: grid; grid-template-columns: 1fr 1.35in; gap: 14px; margin-top: 10px; align-items: stretch; }
+    .opps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .opps li { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 11px 12px; font-weight: 700; color: var(--ink); font-size: 9pt; display: flex; gap: 8px; align-items: baseline; }
+    .opps li span { color: var(--rose-ink); font-size: 7.5pt; letter-spacing: 1px; }
+    .opps-row figure { border-radius: 10px; overflow: hidden; }
+    .opps-row img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+    .cta { margin-top: 0; background: #121214; color: rgba(255,255,255,.8); border-radius: 14px; padding: 20px 24px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; }
+    .cta h2 { color: #fff; }
+    .cta p { margin-top: 6px; font-size: 9.5pt; }
+    .cta p.rates { color: #fff; font-weight: 700; }
+    .cta dl { display: grid; gap: 7px; }
+    .cta dt { font-size: 7pt; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,.55); font-weight: 800; }
+    .cta dd { color: #fff; font-weight: 700; font-size: 10.5pt; }
+    .cta dd.mail { color: var(--rose-light); }
+    .attrib { margin-top: 12px; font-size: 7.5pt; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ═════════ PAGE 1 ═════════ -->
+  <section class="page">
+    <div class="cover">
+      <div class="cover-top"><img src="../../kat-cci-logo.png" alt="KAT CCI"><span>Media Kit · November 2026</span></div>
+      <h1>KAT&nbsp;CCI <span class="sep">|</span> Media &amp; Brand Partnerships</h1>
+      <p class="sub">Digital Reach &amp; Audience Growth</p>
+      <p class="lede">KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content with a growing domestic and international digital audience.</p>
+    </div>
+    <div class="pad" style="padding-top: 0.5in;">
+      <div class="kpis" id="kpis">
+        <div class="card kpi"><p class="v num">28,201</p><p class="l">Instagram Followers</p></div>
+        <div class="card kpi"><p class="v num">467,666</p><p class="l">Views in the Last 30 Days</p></div>
+        <div class="card kpi"><p class="v num">203,506</p><p class="l">Monthly Viewers</p></div>
+        <div class="card kpi"><p class="v num">35,600+</p><p class="l">Monthly Content Interactions</p></div>
+      </div>
+      <div class="card stats" id="secondary">
+        <div class="stat"><p class="v num">428,000</p><p class="l">Monthly Reel Views</p></div>
+        <div class="stat"><p class="v num">39,000</p><p class="l">Monthly Story Views</p></div>
+        <div class="stat"><p class="v num">13,000</p><p class="l">Monthly Profile Visits</p></div>
+        <div class="stat"><p class="v num">517</p><p class="l">Monthly Bio Link Taps</p></div>
+        <div class="stat"><p class="v num">1,717</p><p class="l">Net New Monthly Followers</p></div>
+        <div class="stat"><p class="v num">6.5% <span class="up">▲</span></p><p class="l">Monthly Follower Growth</p></div>
+      </div>
+      <div class="founder">
+        <figure><img src="img/founder-classroom.jpg" alt="KAT, founder of KAT CCI, in the classroom"></figure>
+        <div>
+          <span class="kicker">KAT CCI</span>
+          <h2>Meet the Founder</h2>
+          <p class="role">Certified Instructor &amp; Lifestyle Creator</p>
+          <p>KAT CCI combines professional firearms education with authentic lifestyle content, confidence, personality and community engagement.</p>
+          <p>Through hands-on instruction and a growing digital platform, KAT CCI has developed a distinctive voice that connects professional education with lifestyle storytelling and brand partnership opportunities.</p>
+          <p class="values">Education. Confidence. Authenticity. Empowerment.</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><b>KATCCI.COM</b><span>Media &amp; Brand Partnerships · 1 / 3</span></div>
+  </section>
+
+  <!-- ═════════ PAGE 2 ═════════ -->
+  <section class="page">
+    <div class="pad" style="padding-top: 0.38in;">
+
+      <div>
+        <span class="kicker">Content</span>
+        <h2>Top-Performing Content</h2>
+        <p class="lead-line"><b>1.39M+</b> combined lifetime views across eight top-performing Reels.</p>
+        <ol class="card reels" id="reels">
+          <li class="reel top"><span class="rk">Reel 1</span><span class="t"><i style="width:100%"></i></span><span class="rv num">341K views</span></li>
+          <li class="reel"><span class="rk">Reel 2</span><span class="t"><i style="width:63.05%"></i></span><span class="rv num">215K views</span></li>
+          <li class="reel"><span class="rk">Reel 3</span><span class="t"><i style="width:51.61%"></i></span><span class="rv num">176K views</span></li>
+          <li class="reel"><span class="rk">Reel 4</span><span class="t"><i style="width:48.68%"></i></span><span class="rv num">166K views</span></li>
+          <li class="reel"><span class="rk">Reel 5</span><span class="t"><i style="width:42.52%"></i></span><span class="rv num">145K views</span></li>
+          <li class="reel"><span class="rk">Reel 6</span><span class="t"><i style="width:41.64%"></i></span><span class="rv num">142K views</span></li>
+          <li class="reel"><span class="rk">Reel 7</span><span class="t"><i style="width:32.26%"></i></span><span class="rv num">110K views</span></li>
+          <li class="reel"><span class="rk">Reel 8</span><span class="t"><i style="width:29.33%"></i></span><span class="rv num">100K views</span></li>
+        </ol>
+        <p class="note">Lifetime views per Reel, from individual Reel view counts.</p>
+      </div>
+
+      <div class="sec roomy">
+        <span class="kicker">Audience</span>
+        <h2>Audience Demographics</h2>
+        <div class="demo">
+          <div class="card">
+            <h3>Gender</h3>
+            <div class="gender">
+              <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" stroke="#eeeae8"/>
+                <circle cx="60" cy="60" r="50" stroke="#161618" stroke-dasharray="300.85 400"/>
+                <circle cx="60" cy="60" r="50" stroke="#b06a75" stroke-dasharray="9.31 400" stroke-dashoffset="-302.85"/>
+              </svg>
+              <ul class="legend" id="gender">
+                <li><i style="background:#161618"></i>Male <b class="num">96.4%</b></li>
+                <li><i style="background:#b06a75"></i>Female <b class="num">3.6%</b></li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Age Distribution</h3>
+            <ul class="bars" id="age">
+              <li><span>18–24</span><b class="num">3.6%</b><span class="t"><i style="width:3.6%"></i></span></li>
+              <li><span>25–34</span><b class="num">17.7%</b><span class="t"><i style="width:17.7%"></i></span></li>
+              <li class="focus"><span>35–44</span><b class="num">33.6%</b><span class="t"><i style="width:33.6%"></i></span></li>
+              <li class="focus"><span>45–54</span><b class="num">29.1%</b><span class="t"><i style="width:29.1%"></i></span></li>
+              <li><span>55–64</span><b class="num">12.5%</b><span class="t"><i style="width:12.5%"></i></span></li>
+              <li><span>65+</span><b class="num">3.5%</b><span class="t"><i style="width:3.5%"></i></span></li>
+            </ul>
+            <p class="callout"><b>62.7%</b> of the audience is between the ages of 35 and 54.</p>
+          </div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h3>Global Audience</h3>
+          <ul class="bars" id="markets">
+            <li class="focus"><span>United States</span><b class="num">52.3%</b><span class="t"><i style="width:52.3%"></i></span></li>
+            <li><span>Brazil</span><b class="num">14.1%</b><span class="t"><i style="width:14.1%"></i></span></li>
+            <li><span>Argentina</span><b class="num">2.3%</b><span class="t"><i style="width:2.3%"></i></span></li>
+            <li><span>France</span><b class="num">2.1%</b><span class="t"><i style="width:2.1%"></i></span></li>
+            <li><span>Mexico</span><b class="num">2.1%</b><span class="t"><i style="width:2.1%"></i></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Audience Languages</h3>
+          <ul class="bars" id="languages">
+            <li class="focus"><span>English</span><b class="num">57%</b><span class="t"><i style="width:57%"></i></span></li>
+            <li><span>Spanish</span><b class="num">15.4%</b><span class="t"><i style="width:15.4%"></i></span></li>
+            <li><span>Portuguese</span><b class="num">14.6%</b><span class="t"><i style="width:14.6%"></i></span></li>
+            <li><span>French</span><b class="num">2.8%</b><span class="t"><i style="width:2.8%"></i></span></li>
+            <li><span>Arabic</span><b class="num">1.9%</b><span class="t"><i style="width:1.9%"></i></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+    <div class="foot"><b>KATCCI.COM</b><span>Media &amp; Brand Partnerships · 2 / 3</span></div>
+  </section>
+
+  <!-- ═════════ PAGE 3 ═════════ -->
+  <section class="page">
+    <div class="pad" style="padding-top: 0.55in; padding-bottom: 0.4in; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="presence">
+        <figure><img src="img/range-target.jpg" alt="KAT at the range"></figure>
+        <div>
+          <span class="kicker">Positioning</span>
+          <h2>Digital Presence</h2>
+          <p>KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content. With a growing international audience and consistent short-form content performance, KAT CCI offers a distinctive voice across education, outdoor lifestyle and personal empowerment.</p>
+        </div>
+      </div>
+
+      <div>
+        <span class="kicker">Ways to Work Together</span>
+        <h2>Partnership Opportunities</h2>
+        <div class="opps-row">
+          <ul class="opps" id="opps">
+            <li><span>01</span>Sponsored Lifestyle Content</li>
+            <li><span>02</span>Instagram Reel &amp; Story Campaigns</li>
+            <li><span>03</span>Brand Ambassadorships</li>
+            <li><span>04</span>Apparel &amp; Lifestyle Collaborations</li>
+            <li><span>05</span>User-Generated Content (UGC)</li>
+            <li><span>06</span>Event Appearances &amp; Coverage</li>
+            <li><span>07</span>Long-Term Creative Partnerships</li>
+            <li><span>08</span>Custom Brand Campaigns</li>
+          </ul>
+          <figure><img src="img/lifestyle-wall.jpg" alt="KAT lifestyle portrait"></figure>
+        </div>
+      </div>
+
+      <div>
+      <div class="cta">
+        <div>
+          <h2>Let’s Work Together</h2>
+          <p>KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships.</p>
+          <p class="rates">Customized collaboration packages and professional rates are available upon request.</p>
+        </div>
+        <dl>
+          <div><dt>Website</dt><dd>www.katcci.com</dd></div>
+          <div><dt>Instagram</dt><dd>@katcci_</dd></div>
+          <div><dt>Media &amp; Partnership Inquiries</dt><dd class="mail">nora@katcci.com</dd></div>
+        </dl>
+      </div>
+      <p class="attrib" id="attribution">Analytics sourced from Instagram Professional Dashboard and individual Reel view counts. Updated November 2026. Monthly reporting period: October 31–November 29, 2026.</p>
+      </div>
+    </div>
+    <div class="foot"><b>KATCCI.COM</b><span>Media &amp; Brand Partnerships · 3 / 3</span></div>
+  </section>
+
+</body>
+</html>
