@@ -55,18 +55,28 @@
     .stat .v .up { color: var(--rose); font-size: 10pt; }
     .stat .l { font-size: 8.5pt; color: var(--muted); }
     .sec { margin-top: 0.22in; }
-    .sec.roomy { margin-top: 0.26in; }
+    .sec.roomy { margin-top: 0.22in; }
     .lead-line { margin-top: 4px; font-size: 11pt; color: var(--text); }
     .lead-line b { color: var(--ink); }
-    .reels { list-style: none; padding: 12px 18px; margin-top: 10px; display: grid; gap: 6px; }
-    .reel { display: grid; grid-template-columns: 0.6in 1fr 0.85in; gap: 12px; align-items: center; font-size: 9pt; }
-    .reel .rk { color: var(--muted); font-weight: 600; }
-    .reel .rv { text-align: right; font-weight: 700; color: var(--ink); }
     .t { height: 7px; border-radius: 9px; background: var(--track); overflow: hidden; }
     .t i { display: block; height: 100%; border-radius: 9px; background: var(--bar); }
-    .reel.top .t { height: 10px; }
-    .reel.top .t i { background: linear-gradient(90deg, var(--rose-ink), var(--rose)); }
-    .reel.top .rk, .reel.top .rv { color: var(--rose-ink); font-weight: 800; }
+    .featured { display: grid; grid-template-columns: auto 1fr; gap: 0.3in; align-items: center; margin-top: 12px; }
+    .rcs { display: grid; grid-template-columns: repeat(3, 1.36in); gap: 0.14in; }
+    .rc { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #121214; color: #fff; text-decoration: none; }
+    .rc-cover { position: absolute; inset: 0; }
+    .rc-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rc-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.8) 100%); }
+    .rc.pending .rc-cover { background: radial-gradient(160px 130px at 50% 30%, rgba(176,106,117,.38), transparent 70%), linear-gradient(160deg, #1d1d21, #0d0d0f); display: flex; justify-content: center; align-items: flex-start; padding-top: 22%; }
+    .rc.pending .rc-cover img.rc-logo { width: 34%; height: auto; opacity: .5; filter: grayscale(1) brightness(1.4); }
+    .rp { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid rgba(220,220,226,.8); display: flex; align-items: center; justify-content: center; }
+    .rp svg { width: 14px; height: 14px; fill: #fff; margin-left: 2px; }
+    .rc-meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 11px; display: flex; flex-direction: column; gap: 1px; }
+    .rc-meta b { font-size: 12.5pt; font-weight: 700; }
+    .rc-meta span { font-size: 6.2pt; font-weight: 800; letter-spacing: .3px; white-space: nowrap; text-transform: uppercase; color: #c9c9cf; }
+    .featured-side .big { font-family: var(--display); font-size: 30pt; line-height: 1; color: var(--rose-ink); font-weight: 600; }
+    .featured-side p { margin-top: 6px; color: var(--text); }
+    .featured-side .more { margin-top: 16px; display: inline-block; white-space: nowrap; background: #121214; color: #fff; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 8pt; }
+    .featured-side .more b { color: #c9c9cf; }
     .note { font-size: 7.5pt; color: var(--muted); margin-top: 2px; }
     .demo { display: grid; grid-template-columns: 3in 1fr; gap: 12px; margin-top: 12px; }
     .demo .card { padding: 14px 18px; }
@@ -158,19 +168,22 @@
 
       <div>
         <span class="kicker">Content</span>
-        <h2>Top-Performing Content</h2>
-        <p class="lead-line"><b>1.39M+</b> combined lifetime views across eight top-performing Reels.</p>
-        <ol class="card reels" id="reels">
-          <li class="reel top"><span class="rk">Reel 1</span><span class="t"><i style="width:100%"></i></span><span class="rv num">341K views</span></li>
-          <li class="reel"><span class="rk">Reel 2</span><span class="t"><i style="width:63.05%"></i></span><span class="rv num">215K views</span></li>
-          <li class="reel"><span class="rk">Reel 3</span><span class="t"><i style="width:51.61%"></i></span><span class="rv num">176K views</span></li>
-          <li class="reel"><span class="rk">Reel 4</span><span class="t"><i style="width:48.68%"></i></span><span class="rv num">166K views</span></li>
-          <li class="reel"><span class="rk">Reel 5</span><span class="t"><i style="width:42.52%"></i></span><span class="rv num">145K views</span></li>
-          <li class="reel"><span class="rk">Reel 6</span><span class="t"><i style="width:41.64%"></i></span><span class="rv num">142K views</span></li>
-          <li class="reel"><span class="rk">Reel 7</span><span class="t"><i style="width:32.26%"></i></span><span class="rv num">110K views</span></li>
-          <li class="reel"><span class="rk">Reel 8</span><span class="t"><i style="width:29.33%"></i></span><span class="rv num">100K views</span></li>
-        </ol>
-        <p class="note">Lifetime views per Reel, from individual Reel view counts.</p>
+        <h2>Featured Content</h2>
+        <p class="lead-line">Explore some of KAT CCI’s highest-performing content.</p>
+        <!-- Three featured Reels (clickable in the PDF). Covers are Tony's screenshots (same crops as
+             /media/media-assets/reel-<id>.webp); they already contain a play symbol, so none is drawn. -->
+        <div class="featured" id="featured">
+          <div class="rcs">
+          <a class="rc" href="https://www.instagram.com/reel/Dakz872u4Xf/"><span class="rc-cover"><img src="img/reel-Dakz872u4Xf.jpg" alt=""></span><span class="rc-meta"><b class="num">341K views</b><span>Watch on Instagram</span></span></a>
+          <a class="rc" href="https://www.instagram.com/reel/DdrdW3PJkgC/"><span class="rc-cover"><img src="img/reel-DdrdW3PJkgC.jpg" alt=""></span><span class="rc-meta"><b class="num">215K views</b><span>Watch on Instagram</span></span></a>
+          <a class="rc" href="https://www.instagram.com/reel/DcbqE5UJdch/"><span class="rc-cover"><img src="img/reel-DcbqE5UJdch.jpg" alt=""></span><span class="rc-meta"><b class="num">176K views</b><span>Watch on Instagram</span></span></a>
+          </div>
+          <div class="featured-side">
+            <p class="big num">1.39M+</p>
+            <p>combined lifetime views across eight top-performing Reels.</p>
+            <p class="more">View More on Instagram → <b>@katcci_</b></p>
+          </div>
+        </div>
       </div>
 
       <div class="sec roomy">

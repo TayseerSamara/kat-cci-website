@@ -82,8 +82,9 @@ async function newPage(browser, viewport, extra) {
     ok(norm(await page.textContent('#featured .intro')) === 'Explore some of KAT CCI’s highest-performing content.', 'Featured Content: “Explore some of KAT CCI’s highest-performing content.”');
     const cards = await page.$$eval('#featured .rc', els => els.map(li => { const a = li.querySelector('a.reel-card'); return { href: a.getAttribute('href'), target: a.target, rel: a.rel, views: a.querySelector('.rc-views .sr-only').textContent, name: a.innerText.replace(/\s+/g, ' ').trim(), play: !!a.querySelector('.rc-play svg'), cover: (a.querySelector('.rc-cover img') || {}).getAttribute ? a.querySelector('.rc-cover img').getAttribute('src') : null, pending: li.classList.contains('rc-pending') }; }));
     ok(cards.length === 3 && J(cards.map(c => [c.views, c.href])) === J(FEATURED), 'exactly 3 Reel cards: 341K, 215K, 176K, each linked to its exact Reel');
-    ok(cards.every(c => c.target === '_blank' && /noopener/.test(c.rel) && c.play), 'each card opens Instagram in a new tab and shows a play icon');
-    ok(cards.every((c, i) => c.pending ? c.cover === 'kat-cci-logo.png' : c.cover === `media-assets/reel-${FEATURED[i][1].split('/')[4]}-640.webp`), 'covers: the real Reel cover when its file is in media-assets/, otherwise a branded cover (never a stand-in photo) — ' + cards.map(c => c.pending ? 'branded' : 'real').join(', '));
+    ok(cards.every(c => c.target === '_blank' && /noopener/.test(c.rel) && (c.pending ? c.play : !c.play)), 'each card opens Instagram in a new tab; real covers keep their own play symbol (no second icon drawn)');
+    ok(cards.every((c, i) => !c.pending && c.cover === `media-assets/reel-${FEATURED[i][1].split('/')[4]}.webp`), 'covers: Tony’s official covers on all three cards (341K → first, 215K → second, 176K → third screenshot)');
+    ok(await page.$$eval('#featured .rc-cover img', els => els.every(i => +i.getAttribute('width') === 464 && +i.getAttribute('height') === 825)), 'covers are cropped to 9:16 (464 × 825, not upscaled)');
     ok(await page.$$eval('#featured a.reel-card', els => els.every(a => a.querySelector('.rc-views').innerText.includes('views') && /Watch on Instagram/.test(a.textContent))) && await page.$$eval('.reel, .reels, .hb-t', e => e.filter(x => x.closest('#featured')).length) === 0, 'cards show the view count; no performance bars left in this section');
     ok(norm(await page.textContent('#igMore')) === 'View More on Instagram → @katcci_ (opens in a new tab)' && await page.getAttribute('#igMore', 'href') === IG, 'View More on Instagram → @katcci_ links to the profile');
     ok(norm(await page.textContent('#topLine')) === '1.39M+ combined lifetime views across eight top-performing Reels.' && REELS.reduce((a, b) => a + b) === 1395, 'keeps the verified “1.39M+ combined lifetime views across eight top-performing Reels.” (sum = 1,395K)');
@@ -115,7 +116,7 @@ async function newPage(browser, viewport, extra) {
     const extra = nums.filter(n => !allowed.includes(n));
     ok(extra.length === 0, 'every number shown is one of the supplied figures ' + extra.join(', '));
     ok(await page.$$eval('main canvas, main video, main iframe', e => e.length) === 0 && J(await page.$$eval('script[src]', e => e.map(x => new URL(x.src).hostname))) === J(['www.googletagmanager.com']), 'no charting library, canvas, video or embeds (plain HTML/CSS/SVG + a small script)');
-    ok(await page.$$eval('img', els => els.every(i => /kat-cci-logo\.png$|\/media-assets\/(founder-classroom|range-target|lifestyle-wall)-1080\.webp$|\/media-assets\/reel-[\w-]+-(640|1080)\.webp$/.test(i.src))), 'only the KAT CCI logo, the three approved KAT photos and real Reel covers are used (no stock images or third-party logos)');
+    ok(await page.$$eval('img', els => els.every(i => /kat-cci-logo\.png$|\/media-assets\/(founder-classroom|range-target|lifestyle-wall)-1080\.webp$|\/media-assets\/reel-[\w-]+\.webp$/.test(i.src))), 'only the KAT CCI logo, the three approved KAT photos and real Reel covers are used (no stock images or third-party logos)');
 
     // CTA + contact
     ok(norm(await page.textContent('#contact')).includes('KAT CCI is open to paid collaborations, strategic partnerships and long-term brand relationships. Customized collaboration packages and professional rates are available upon request.'), 'Let’s Work Together copy matches');
@@ -214,15 +215,18 @@ async function newPage(browser, viewport, extra) {
       const flat = text.replace(/\s+/g, '');
       ok(pages === 3, `media-kit.pdf has 3 pages (${pages})`);
       const must = ['KATCCI|Media&BrandPartnerships', 'DigitalReach&AudienceGrowth', 'MeettheFounder', 'CertifiedInstructor&LifestyleCreator', 'Education.Confidence.Authenticity.Empowerment.',
-        ...KPIS.flat(), ...SECONDARY.flat(), '1.39M+', ...REELS.map(v => v + 'Kviews'), 'Male96.4%', 'Female3.6%', ...AGE.flat(), '62.7%oftheaudienceisbetweentheagesof35and54.',
+        ...KPIS.flat(), ...SECONDARY.flat(), '1.39M+', ...FEATURED.map(f => f[0] + 'views'), 'FeaturedContent', '1.39M+combinedlifetimeviewsacrosseighttop-performingReels.', 'Male96.4%', 'Female3.6%', ...AGE.flat(), '62.7%oftheaudienceisbetweentheagesof35and54.',
         ...MARKETS.flat(), ...LANGS.flat(), ...OPPS, 'Let’sWorkTogether', 'Customizedcollaborationpackagesandprofessionalratesareavailableuponrequest.', 'www.katcci.com', '@katcci_', 'nora@katcci.com', ATTRIB];
       const missing = must.map(m => m.replace(/\s+/g, '')).filter(m => !flat.includes(m));
       ok(missing.length === 0, 'PDF carries the same figures and copy as /media ' + missing.join(' · '));
       ok(!/\$|ratecard|partnership-rates|perday|\/day|deposit|Essential|Signature|Premium/i.test(flat), 'PDF contains no rates, prices, packages or link to the private rate card');
+      ok(!/166K|145K|142K|110K|100K|Reel[1-8]|Top-PerformingContent/.test(flat), 'PDF shows only the three featured Reels (old eight-Reel chart removed)');
       ok(J([...new Set(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])]) === J(['nora@katcci.com']), 'PDF lists nora@katcci.com as the only email');
     }
     const src = fs.readFileSync(path.resolve(__dirname, 'media-kit', 'media-kit.html'), 'utf8');
     ok(!/partnership-rates|\$\d/.test(src), 'PDF source has no prices and no rate-card link');
+    ok(J((src.match(/<a class="rc[^"]*" href="([^"]+)"/g) || []).map(m => m.match(/href="([^"]+)"/)[1])) === J(FEATURED.map(f => f[1])), 'PDF Reel cards link to the same three Reels');
+    ok(J((src.match(/src="img\/reel-([\w-]+)\.jpg"/g) || []).map(m => m.match(/reel-([\w-]+)\.jpg/)[1])) === J(FEATURED.map(f => f[1].split('/')[4])) && !/class="rp"/.test(src.replace(/\.rp[^}]*}/g, '')), 'PDF uses the same three covers, in order, with no second play icon');
   }
 
   console.log('Home page navigation');
