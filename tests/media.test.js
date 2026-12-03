@@ -34,7 +34,6 @@ async function newPage(browser, viewport, extra) {
   const SECONDARY = [['428,000', 'Monthly Reel Views'], ['39,000', 'Monthly Story Views'], ['13,000', 'Monthly Profile Visits'], ['517', 'Monthly Bio Link Taps'], ['1,717', 'Net New Monthly Followers'], ['6.5%', 'Monthly Follower Growth']];
   const REELS = [341, 215, 176, 166, 145, 142, 110, 100];   // all eight, for the 1.39M+ total and the PDF
   const FEATURED = [['341K', 'https://www.instagram.com/reel/Dakz872u4Xf/'], ['215K', 'https://www.instagram.com/reel/DdrdW3PJkgC/'], ['176K', 'https://www.instagram.com/reel/DcbqE5UJdch/']];
-  const AGE = [['18–24', '3.6%'], ['25–34', '17.7%'], ['35–44', '33.6%'], ['45–54', '29.1%'], ['55–64', '12.5%'], ['65+', '3.5%']];
   const MARKETS = [['United States', '52.3%'], ['Brazil', '14.1%'], ['Argentina', '2.3%'], ['France', '2.1%'], ['Mexico', '2.1%']];
   const LANGS = [['English', '57%'], ['Spanish', '15.4%'], ['Portuguese', '14.6%'], ['French', '2.8%'], ['Arabic', '1.9%']];
   const OPPS = ['Sponsored Lifestyle Content', 'Instagram Reel & Story Campaigns', 'Brand Ambassadorships', 'Apparel & Lifestyle Collaborations', 'User-Generated Content (UGC)', 'Event Appearances & Coverage', 'Long-Term Creative Partnerships', 'Custom Brand Campaigns'];
@@ -50,14 +49,14 @@ async function newPage(browser, viewport, extra) {
     const res = await page.goto(SITE + '/media', { waitUntil: 'load' });
     ok(res.status() === 200, '/media serves the page (200)');
     ok(await page.title() === 'KAT CCI | Media & Brand Partnerships', 'title: KAT CCI | Media & Brand Partnerships');
-    ok(await page.getAttribute('meta[name="description"]', 'content') === 'KAT CCI media kit: Instagram reach, audience demographics, top-performing content and brand partnership opportunities for lifestyle, apparel, outdoor and safety-education brands.', 'meta description describes the media kit');
+    ok(await page.getAttribute('meta[name="description"]', 'content') === 'KAT CCI media kit: Instagram reach, global audience, top-performing content and brand partnership opportunities for lifestyle, apparel, outdoor and safety-education brands.', 'meta description describes the media kit');
     ok(!(await page.$('meta[name="robots"]')) && !(await page.$('meta[name="googlebot"]')), '/media is indexable (no robots noindex)');
     ok(await page.getAttribute('link[rel="canonical"]', 'href') === 'https://www.katcci.com/media' && await page.getAttribute('meta[property="og:image"]', 'content') === 'https://www.katcci.com/kat-cci-logo.png', 'canonical + share preview (logo only)');
     ok(norm(await page.textContent('h1')).replace(/ /g, ' ') === 'KAT CCI | Media & Brand Partnerships', 'hero: KAT CCI | Media & Brand Partnerships');
     ok(norm(await page.textContent('.hero .sub')) === 'Digital Reach & Audience Growth', 'hero subheading: Digital Reach & Audience Growth');
     ok(norm(await page.textContent('.hero .lede')) === 'KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content with a growing domestic and international digital audience.', 'hero supporting copy matches');
     const h2 = await page.$$eval('main h2', els => els.filter(e => e.offsetParent).map(e => e.textContent.trim()));
-    ok(J(h2) === J(['Meet the Founder', 'Headline Metrics', 'Featured Content', 'Audience Demographics', 'Global Audience', 'Audience Languages', 'Digital Presence', 'Partnership Opportunities', 'Let’s Work Together']), 'sections in order: ' + h2.join(' · '));
+    ok(J(h2) === J(['Meet the Founder', 'Headline Metrics', 'Featured Content', 'Global Audience', 'Audience Languages', 'Digital Presence', 'Partnership Opportunities', 'Let’s Work Together']), 'sections in order: ' + h2.join(' · '));
 
     ok(norm(await page.textContent('#founderName')) === 'Nora' && norm(await page.textContent('#founderTitle2')) === 'Founder & CEO | KAT CCI' && norm(await page.textContent('#founder .role')) === 'Certified Firearm Instructor & Lifestyle Content Creator' &&
        J(await page.$$eval('#founder .founder-copy p:not(.role):not(.values):not(.founder-name):not(.founder-title)', e => e.map(x => x.textContent.replace(/\s+/g, ' ').trim()))) === J([
@@ -93,15 +92,15 @@ async function newPage(browser, viewport, extra) {
 
     const bars = sel => page.$$eval(sel + ' .hbars li', els => els.map(li => [li.querySelector('.hb-l').textContent, li.querySelector('.hb-v .sr-only').textContent, li.querySelector('.hb-t i').style.getPropertyValue('--w'), li.classList.contains('focus')]));
     const check = (rows, exp) => J(rows.map(r => [r[0], r[1]])) === J(exp) && rows.every(r => r[2] === r[1]);
-    const age = await bars('#age'), markets = await bars('#markets'), langs = await bars('#languages');
-    ok(J(await page.$$eval('#gender .legend li', els => els.map(li => li.querySelector('.lg-l').textContent + ' ' + li.querySelector('.lg-v .sr-only').textContent))) === J(['Male 96.4%', 'Female 3.6%']) && await page.$eval('.donut-c', e => e.querySelector('b').textContent + ' ' + e.querySelector('span').textContent) === '96.4% Male', 'Gender ring with Male 96.4% / Female 3.6% shown beside it');
-    const dash = await page.$$eval('.donut .seg', els => els.map(e => parseFloat(getComputedStyle(e).strokeDasharray)));
-    ok(Math.abs((dash[0] + 2) / 314.16 - 0.964) < 0.002 && Math.abs((dash[1] + 2) / 314.16 - 0.036) < 0.002, 'ring segments drawn at 96.4% and 3.6%');
-    ok(check(age, AGE) && J(age.filter(r => r[3]).map(r => r[0])) === J(['35–44', '45–54']), 'Age Distribution: six bands, bars at true percentages, 35–54 highlighted');
-    ok(norm(await page.textContent('#age .callout')) === '62.7% of the audience is between the ages of 35 and 54.', 'callout: 62.7% of the audience is between the ages of 35 and 54.');
+    const markets = await bars('#markets'), langs = await bars('#languages');
+    // Audience Demographics (gender, age distribution, core-audience callout) was removed at the owner's request
+    ok(await page.$$eval('#demographics, #gender, #age, .donut, .demo-grid, .callout', e => e.length) === 0 && !/demographic|\bgender\b|\bmale\b|\bfemale\b|age distribution|core audience|96\.4|62\.7|between the ages/i.test((await page.content()).replace(/<!--[\s\S]*?-->/g, '')), 'Audience Demographics removed: no gender chart, Male/Female split, age distribution or core-age callout (rendered page or raw HTML)');
+    ok(await page.$eval('#featured', e => { const n = e.nextElementSibling; return n && n.id === 'global'; }), 'Featured Content flows straight into Global Audience');
+    const bgs = await page.$$eval('main > section.sec', els => els.slice(els.findIndex(e => e.id === 'featured')).map(e => getComputedStyle(e).backgroundColor));
+    ok(bgs.length === 5 && bgs.every((c, i) => i === 0 || c !== bgs[i - 1]), 'from Featured Content down, section backgrounds still alternate (no two identical bands back to back) ' + bgs.join(' · '));
     ok(check(markets, MARKETS) && J(markets.filter(r => r[3]).map(r => r[0])) === J(['United States']), 'Global Audience: five markets; United States dominant');
     ok(check(langs, LANGS) && J(langs.filter(r => r[3]).map(r => r[0])) === J(['English']), 'Audience Languages: five languages, same visual language');
-    ok(await page.$$eval('main svg path, main svg circle', e => e.length) > 0 && await page.$$eval('svg[class*="map"], .map', e => e.length) === 0, 'percentage bars, no decorative world map');
+    ok(await page.$$eval('svg[class*="map"], .map', e => e.length) === 0, 'percentage bars, no decorative world map');
 
     ok(norm(await page.textContent('#presence .editorial')) === 'KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content. With a growing international audience and consistent short-form content performance, KAT CCI offers a distinctive voice across education, outdoor lifestyle and personal empowerment.', 'Digital Presence copy matches');
     ok(J(await page.$$eval('.opp .opp-t', e => e.map(x => x.textContent))) === J(OPPS), 'Partnership Opportunities: the 8 supplied offerings, in order');
@@ -114,7 +113,7 @@ async function newPage(browser, viewport, extra) {
       return [...new Set((parts.join(' ').match(/\d[\d,.]*/g) || []).map(x => x.replace(/[.,]$/, '')))].sort();
     });
     const allowed = ['28,201', '467,666', '203,506', '35,600', '30', '428,000', '39,000', '13,000', '517', '1,717', '6.5', '1.39', '341', '215', '176',
-      '96.4', '3.6', '18', '24', '17.7', '25', '34', '33.6', '35', '44', '29.1', '45', '54', '12.5', '55', '64', '3.5', '65', '62.7', '52.3', '14.1', '2.3', '2.1', '57', '15.4', '14.6', '2.8', '1.9', '2026', '31', '29', '01', '02', '03', '04', '05', '06', '07', '08'];
+      '52.3', '14.1', '2.3', '2.1', '57', '15.4', '14.6', '2.8', '1.9', '2026', '31', '29', '01', '02', '03', '04', '05', '06', '07', '08'];
     const extra = nums.filter(n => !allowed.includes(n));
     ok(extra.length === 0, 'every number shown is one of the supplied figures ' + extra.join(', '));
     ok(await page.$$eval('main canvas, main video, main iframe', e => e.length) === 0 && J(await page.$$eval('script[src]', e => e.map(x => new URL(x.src).hostname))) === J(['www.googletagmanager.com']), 'no charting library, canvas, video or embeds (plain HTML/CSS/SVG + a small script)');
@@ -140,7 +139,6 @@ async function newPage(browser, viewport, extra) {
     // accessibility
     ok(await page.$$eval('h1', e => e.length) === 1, 'one h1');
     ok(await page.$$eval('.count', els => els.every(n => n.getAttribute('aria-hidden') === 'true' && n.nextElementSibling && n.nextElementSibling.classList.contains('sr-only') && n.nextElementSibling.textContent === n.textContent)), 'every animated number is hidden from screen readers, which read the final value instead');
-    ok(await page.$$eval('.donut', e => e.every(x => x.getAttribute('aria-hidden') === 'true')), 'chart graphics are decorative; every value is also written out as text');
     ok(await page.$$eval('img', els => els.every(i => i.alt.trim() || (i.getAttribute('alt') === '' && i.closest('.rc-cover')))) && await page.$$eval('a, button', els => els.every(e => e.textContent.trim() || e.getAttribute('aria-label'))), 'images have alt text (Reel covers are decorative: the card link names the Reel); links and buttons have names');
     const nav = await page.$$eval('header nav a', els => els.map(a => [a.innerText.trim(), a.getAttribute('aria-current')]));
     ok(J(nav.map(n => n[0])) === J(['Home', 'Courses', 'About', 'Brand Partnerships', 'FAQ', 'Contact', '📅 Upcoming Classes']) && nav[3][1] === 'page', 'nav: … About, Brand Partnerships (current), FAQ …');
@@ -178,12 +176,9 @@ async function newPage(browser, viewport, extra) {
     await page.waitForTimeout(1800);
     ok(J(await shown(page, '.rc .count')) === J(FEATURED.map(f => f[0])) && await page.$$eval('.rc', els => els.every(e => getComputedStyle(e).opacity === '1')), 'Reel cards fade in and land on 341K · 215K · 176K');
 
-    await scrollTo(page, '#gender');
-    await page.waitForTimeout(2200);
-    ok(await page.$eval('.seg-m', e => parseFloat(getComputedStyle(e).strokeDasharray)) > 300 && await page.$eval('.seg-f', e => getComputedStyle(e).opacity) === '1', 'gender ring draws in once visible');
-    for (const sel of ['#age', '#markets', '#languages']) { await scrollTo(page, sel); await page.waitForTimeout(150); }
+    for (const sel of ['#markets', '#languages']) { await scrollTo(page, sel); await page.waitForTimeout(150); }
     await page.waitForTimeout(1900);
-    ok(J(await shown(page, '#markets .count')) === J(MARKETS.map(m => m[1])) && J(await shown(page, '#languages .count')) === J(LANGS.map(m => m[1])) && J(await shown(page, '#age .count')) === J(AGE.map(m => m[1])), 'percentage counters land on the exact values');
+    ok(J(await shown(page, '#markets .count')) === J(MARKETS.map(m => m[1])) && J(await shown(page, '#languages .count')) === J(LANGS.map(m => m[1])), 'percentage counters land on the exact values');
 
     // once only: leave and come back — nothing resets or replays
     await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
@@ -200,7 +195,7 @@ async function newPage(browser, viewport, extra) {
     await page.goto(SITE + '/media', { waitUntil: 'load' });
     ok(!(await page.evaluate(() => document.documentElement.classList.contains('anim'))), 'no animation class when reduced motion is requested');
     ok(J(await shown(page, '.rc .count')) === J(FEATURED.map(f => f[0])) && J(await shown(page, '.stat .count')) === J(SECONDARY.map(s => s[0])), 'final values shown immediately, without scrolling');
-    ok(await page.$eval('#markets .hb-t i', i => Math.abs(i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width - 0.523) < 0.01) && await page.$eval('.rc', e => getComputedStyle(e).opacity) === '1' && await page.$eval('.seg-f', e => getComputedStyle(e).opacity) === '1', 'cards, bars and ring are shown in full immediately');
+    ok(await page.$eval('#markets .hb-t i', i => Math.abs(i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width - 0.523) < 0.01) && await page.$eval('.rc', e => getComputedStyle(e).opacity) === '1', 'cards and bars are shown in full immediately');
     ok(st.errors.length === 0, 'no JavaScript errors ' + st.errors.join(' | '));
     await ctx.close();
   }
@@ -219,11 +214,12 @@ async function newPage(browser, viewport, extra) {
       const flat = text.replace(/\s+/g, '');
       ok(pages === 3, `media-kit.pdf has 3 pages (${pages})`);
       const must = ['KATCCI|Media&BrandPartnerships', 'DigitalReach&AudienceGrowth', 'MeettheFounder', 'Nora', 'Founder&CEO|KATCCI', 'CertifiedFirearmInstructor&LifestyleContentCreator', 'Media&PartnershipInquiries', 'Education.Confidence.Authenticity.Empowerment.',
-        ...KPIS.flat(), ...SECONDARY.flat(), '1.39M+', ...FEATURED.map(f => f[0] + 'views'), 'FeaturedContent', '1.39M+combinedlifetimeviewsacrosseighttop-performingReels.', 'Male96.4%', 'Female3.6%', ...AGE.flat(), '62.7%oftheaudienceisbetweentheagesof35and54.',
+        ...KPIS.flat(), ...SECONDARY.flat(), '1.39M+', ...FEATURED.map(f => f[0] + 'views'), 'FeaturedContent', '1.39M+combinedlifetimeviewsacrosseighttop-performingReels.', 'DigitalPresence', 'PartnershipOpportunities',
         ...MARKETS.flat(), ...LANGS.flat(), ...OPPS, 'Let’sWorkTogether', 'Customizedcollaborationpackagesandprofessionalratesareavailableuponrequest.', 'www.katcci.com', '@katcci_', 'nora@katcci.com', ATTRIB];
       const missing = must.map(m => m.replace(/\s+/g, '')).filter(m => !flat.toLowerCase().includes(m.toLowerCase()));   // some labels are set in capitals
       ok(missing.length === 0, 'PDF carries the same figures and copy as /media ' + missing.join(' · '));
       ok(!/\$|ratecard|partnership-rates|perday|\/day|deposit|Essential|Signature|Premium/i.test(flat), 'PDF contains no rates, prices, packages or link to the private rate card');
+      ok(!/demographic|gender|\bmale|female|agedistribution|coreaudience|96\.4|62\.7|betweentheages|18–24|65\+/i.test(flat), 'PDF has no Audience Demographics (gender, age distribution or core-age callout)');
       ok(!/166K|145K|142K|110K|100K|Reel[1-8]|Top-PerformingContent/.test(flat), 'PDF shows only the three featured Reels (old eight-Reel chart removed)');
       ok(J([...new Set(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])]) === J(['nora@katcci.com']), 'PDF lists nora@katcci.com as the only email');
       // every clickable link in the PDF (read back with Apple PDFKit: page, URL, visible text under the link)
@@ -315,7 +311,7 @@ async function newPage(browser, viewport, extra) {
       const p = await page.$eval('.hero .lede', e => parseFloat(getComputedStyle(e).fontSize));
       ok(h1 >= 36 && p >= 16, `${w}px: large heading (${h1}px) and readable body text (${p}px)`);
       ok(!(await page.evaluate(() => document.getElementById('quick').classList.contains('show'))), `${w}px: quick-contact bar hidden on the hero`);
-      await scrollTo(page, '#demographics'); await page.waitForTimeout(400);
+      await scrollTo(page, '#global'); await page.waitForTimeout(400);
       const q = await page.$eval('#quick a', a => ({ show: a.parentElement.classList.contains('show'), href: a.getAttribute('href'), h: a.getBoundingClientRect().height, text: a.textContent.trim() }));
       ok(q.show && q.href === MAILTO && q.h >= 44 && q.text === 'Discuss a Partnership', `${w}px: after the hero, a “Discuss a Partnership” bar gives quick access to Nora`);
       await scrollTo(page, '#contact'); await page.waitForTimeout(400);

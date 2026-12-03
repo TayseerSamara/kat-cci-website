@@ -81,16 +81,7 @@
     .featured-side .more { margin-top: 16px; display: inline-block; white-space: nowrap; background: #121214; color: #fff; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 8pt; }
     .featured-side .more b { color: #c9c9cf; }
     .note { font-size: 7.5pt; color: var(--muted); margin-top: 2px; }
-    .demo { display: grid; grid-template-columns: 3in 1fr; gap: 12px; margin-top: 12px; }
-    .demo .card { padding: 14px 18px; }
-    .demo h3, .two h3 { font-size: 7.5pt; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 10px; }
-    .gender { display: flex; align-items: center; gap: 16px; }
-    .donut { width: 1.2in; height: 1.2in; transform: rotate(-90deg); flex-shrink: 0; }
-    .donut circle { fill: none; stroke-width: 14; }
-    .legend { list-style: none; display: grid; gap: 10px; font-size: 10pt; flex: 1; }
-    .legend li { display: flex; align-items: center; gap: 7px; }
-    .legend i { width: 9px; height: 9px; border-radius: 3px; }
-    .legend b { margin-left: auto; padding-left: 10px; color: var(--ink); font-size: 12pt; }
+    .two h3 { font-size: 7.5pt; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 10px; }
     .bars { list-style: none; display: grid; gap: 6px; }
     .bars li { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: 9pt; }
     .bars li span:first-child { font-weight: 600; color: var(--ink); }
@@ -98,8 +89,6 @@
     .bars .t { grid-column: 1 / -1; }
     .bars li.focus b { color: var(--rose-ink); }
     .bars li.focus .t i { background: var(--rose); }
-    .callout { margin-top: 10px; padding: 8px 12px; border-left: 3px solid var(--rose); background: #fbf5f6; border-radius: 0 8px 8px 0; color: var(--ink); font-size: 9.5pt; }
-    .callout b { font-family: var(--display); color: var(--rose-ink); font-size: 14pt; margin-right: 3px; }
 
     /* page 3 */
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
@@ -108,10 +97,10 @@
     .presence figure { aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; }
     .presence img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block; }
     .presence p { margin-top: 8px; font-family: var(--display); font-size: 11.5pt; line-height: 1.5; color: var(--ink); }
-    .opps-row { display: grid; grid-template-columns: 1fr 1.35in; gap: 14px; margin-top: 10px; align-items: stretch; }
-    .opps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .opps li { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 11px 12px; font-weight: 700; color: var(--ink); font-size: 9pt; display: flex; gap: 8px; align-items: baseline; }
-    .opps li span { color: var(--rose-ink); font-size: 7.5pt; letter-spacing: 1px; }
+    .opps-row { display: grid; grid-template-columns: 1fr 2.1in; gap: 14px; margin-top: 14px; align-items: stretch; }
+    .opps { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .opps li { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 17px 18px; font-weight: 700; color: var(--ink); font-size: 10.5pt; display: flex; gap: 8px; align-items: baseline; }
+    .opps li span { color: var(--rose-ink); font-size: 8pt; letter-spacing: 1px; margin-right: 4px; }
     .opps-row figure { border-radius: 10px; overflow: hidden; }
     .opps-row img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
     .cta { margin-top: 0; background: #121214; color: rgba(255,255,255,.8); border-radius: 14px; padding: 20px 24px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; }
@@ -182,7 +171,7 @@
 
   <!-- ═════════ PAGE 2 ═════════ -->
   <section class="page">
-    <div class="pad" style="padding-top: 0.38in;">
+    <div class="pad" style="padding-top: 0.38in; padding-bottom: 0.4in; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
 
       <div>
         <span class="kicker">Content</span>
@@ -204,38 +193,9 @@
         </div>
       </div>
 
-      <div class="sec roomy">
-        <span class="kicker">Audience</span>
-        <h2>Audience Demographics</h2>
-        <div class="demo">
-          <div class="card">
-            <h3>Gender</h3>
-            <div class="gender">
-              <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
-                <circle cx="60" cy="60" r="50" stroke="#eeeae8"/>
-                <circle cx="60" cy="60" r="50" stroke="#161618" stroke-dasharray="300.85 400"/>
-                <circle cx="60" cy="60" r="50" stroke="#b06a75" stroke-dasharray="9.31 400" stroke-dashoffset="-302.85"/>
-              </svg>
-              <ul class="legend" id="gender">
-                <li><i style="background:#161618"></i>Male <b class="num">96.4%</b></li>
-                <li><i style="background:#b06a75"></i>Female <b class="num">3.6%</b></li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <h3>Age Distribution</h3>
-            <ul class="bars" id="age">
-              <li><span>18–24</span><b class="num">3.6%</b><span class="t"><i style="width:3.6%"></i></span></li>
-              <li><span>25–34</span><b class="num">17.7%</b><span class="t"><i style="width:17.7%"></i></span></li>
-              <li class="focus"><span>35–44</span><b class="num">33.6%</b><span class="t"><i style="width:33.6%"></i></span></li>
-              <li class="focus"><span>45–54</span><b class="num">29.1%</b><span class="t"><i style="width:29.1%"></i></span></li>
-              <li><span>55–64</span><b class="num">12.5%</b><span class="t"><i style="width:12.5%"></i></span></li>
-              <li><span>65+</span><b class="num">3.5%</b><span class="t"><i style="width:3.5%"></i></span></li>
-            </ul>
-            <p class="callout"><b>62.7%</b> of the audience is between the ages of 35 and 54.</p>
-          </div>
-        </div>
-      </div>
+      <div>
+        <span class="kicker">Reach</span>
+        <h2>Global Audience &amp; Languages</h2>
       <div class="two">
         <div class="card">
           <h3>Global Audience</h3>
@@ -258,14 +218,9 @@
           </ul>
         </div>
       </div>
+      </div>
 
-    </div>
-    <div class="foot"><b>KATCCI.COM</b><span>Media &amp; Brand Partnerships · 2 / 3</span></div>
-  </section>
-
-  <!-- ═════════ PAGE 3 ═════════ -->
-  <section class="page">
-    <div class="pad" style="padding-top: 0.55in; padding-bottom: 0.4in; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
       <div class="presence">
         <figure><img src="img/range-target.jpg" alt="Nora at the range"></figure>
         <div>
@@ -274,7 +229,15 @@
           <p>KAT CCI combines professional instruction, safety education, authentic personality and lifestyle content. With a growing international audience and consistent short-form content performance, KAT CCI offers a distinctive voice across education, outdoor lifestyle and personal empowerment.</p>
         </div>
       </div>
+      </div>
 
+    </div>
+    <div class="foot"><b>KATCCI.COM</b><span>Media &amp; Brand Partnerships · 2 / 3</span></div>
+  </section>
+
+  <!-- ═════════ PAGE 3 ═════════ -->
+  <section class="page">
+    <div class="pad" style="padding-top: 0.55in; padding-bottom: 0.4in; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <span class="kicker">Ways to Work Together</span>
         <h2>Partnership Opportunities</h2>
